@@ -1,0 +1,46 @@
+name: Native host-profile sanitizer qualification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/native-host-profile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-profile:
+    name: Complete macOS sanitizer host profile
+    runs-on: macos-15
+    # Replay the complete profile independently of the long runtime prelude.
+    # Individual case and harness deadlines remain unchanged.
+    timeout-minutes: 180
+    env:
+      CC: clang
+      ASAN_OPTIONS: halt_on_error=1:detect_leaks=0
+      MallocNanoZone: '0'
+      UBSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install profile dependencies
+        run: |
+          for package in coreutils findutils gettext; do
+            brew list "$package" >/dev/null 2>&1 || brew install "$package"
+          done
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+      - name: Qualify complete host profile with ASan and UBSan
+        run: |
+          make clean
+          make -j2 test-host-profile CFLAGS='-std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-fsanitize=address,undefined'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: native-macos-host-profile-sanitizer
+          path: |
+            build/tests/*.json
+            build/host-profile/manifest.json
+          if-no-files-found: warn

@@ -18,7 +18,7 @@ jobs:
     # The prior sanitizer attempt reached signal contracts after 40 minutes,
     # before the complete selected host profile could start. Budget both parts;
     # each test retains its own unchanged deadline.
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       CC: clang
       ASAN_OPTIONS: halt_on_error=1:detect_leaks=0
