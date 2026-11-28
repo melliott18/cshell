@@ -1,0 +1,830 @@
+{
+  "head": "b5ac1ce7f2a7797f05d3d01c92f4650c32e29814",
+  "text_totals": {
+    "pass": 866,
+    "fail": 0,
+    "unavailable": 2
+  },
+  "language_totals": {
+    "PASS": 1089,
+    "FAIL": 0
+  },
+  "binary_sha256": "a6a29c706ca5ae29189c1057cd3744560ed248ca26427f2b690936d2554aea19",
+  "binary_identity_matches": true,
+  "source_identity_matches": true,
+  "tracked_sources_matched": 483,
+  "tracked_source_mismatches": [],
+  "generated_sources": [
+    "build/host-newgrp-provider.h",
+    "build/host-test-provider.h"
+  ],
+  "text_cleanup_fields": {
+    "('fixture_removed', 'True')": 866,
+    "('leader_reaped', 'True')": 50
+  },
+  "observer_cases": [
+    {
+      "id": "cat/write-termination",
+      "mode": "direct",
+      "pid": 71670,
+      "selected_image": "/bin/cat",
+      "verdict": "PASS",
+      "sampler_status": 0,
+      "valid_sampled_write": true,
+      "status": -15,
+      "stdout": {
+        "hex": ""
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "leader_reaped": true,
+      "fixture_removed": true,
+      "pipe_prefill_bytes": 65536,
+      "sample_sha256": "d866f1c37b74b620cc176226a6ee59c86294c84d618a043f5bd9a9d3456be509"
+    },
+    {
+      "id": "head/write-termination",
+      "mode": "direct",
+      "pid": 71876,
+      "selected_image": "/usr/bin/head",
+      "verdict": "PASS",
+      "sampler_status": 0,
+      "valid_sampled_write": true,
+      "status": -15,
+      "stdout": {
+        "hex": ""
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "leader_reaped": true,
+      "fixture_removed": true,
+      "pipe_prefill_bytes": 65536,
+      "sample_sha256": "33a9664168c1fd0d88e3239d2f415ec7f8121485417ff0735704c11a0281ad5f"
+    },
+    {
+      "id": "cmp/write-termination",
+      "mode": "direct",
+      "pid": 71883,
+      "selected_image": "/usr/bin/cmp",
+      "verdict": "PASS",
+      "sampler_status": 0,
+      "valid_sampled_write": true,
+      "status": -15,
+      "stdout": {
+        "hex": ""
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "leader_reaped": true,
+      "fixture_removed": true,
+      "pipe_prefill_bytes": 65536,
+      "sample_sha256": "a88446fe5f0ba408c54f361313c01734d0e8e9bbc9e7f25743086f8037e38b02"
+    },
+    {
+      "id": "cat/write-termination",
+      "mode": "exec",
+      "pid": 71890,
+      "selected_image": "/bin/cat",
+      "verdict": "PASS",
+      "sampler_status": 0,
+      "valid_sampled_write": true,
+      "status": -15,
+      "stdout": {
+        "hex": ""
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "leader_reaped": true,
+      "fixture_removed": true,
+      "pipe_prefill_bytes": 65536,
+      "sample_sha256": "d778fbc673f99284d37420cb3238ccc4113ac3219d991d435efbfccfdcfbd084"
+    },
+    {
+      "id": "head/write-termination",
+      "mode": "exec",
+      "pid": 71897,
+      "selected_image": "/usr/bin/head",
+      "verdict": "PASS",
+      "sampler_status": 0,
+      "valid_sampled_write": true,
+      "status": -15,
+      "stdout": {
+        "hex": ""
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "leader_reaped": true,
+      "fixture_removed": true,
+      "pipe_prefill_bytes": 65536,
+      "sample_sha256": "40bfa669a1c3c9c6b0b0027260bf6d60de9df988c4d0b42b26d5146a8c78ec72"
+    },
+    {
+      "id": "cmp/write-termination",
+      "mode": "exec",
+      "pid": 71904,
+      "selected_image": "/usr/bin/cmp",
+      "verdict": "PASS",
+      "sampler_status": 0,
+      "valid_sampled_write": true,
+      "status": -15,
+      "stdout": {
+        "hex": ""
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "leader_reaped": true,
+      "fixture_removed": true,
+      "pipe_prefill_bytes": 65536,
+      "sample_sha256": "285cc99e249d30a0369c95bca8f3525b8034629f892c89d9af33da73fc827d9f"
+    }
+  ],
+  "language_fixtures_removed": 1089,
+  "language_sanitizer": true,
+  "language_signal_rows": [
+    {
+      "id": "ed/signal-hup",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/build/host-profile/bin/ed",
+          "-s",
+          "original"
+        ],
+        "action": "hup",
+        "phase": "final-drain",
+        "signal": "SIGHUP",
+        "status": 0,
+        "stdout": "7265636f76657265640a",
+        "stderr": "",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          "ed.hup": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-hup",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/cshell",
+          "-c",
+          "exec ed -s original\n"
+        ],
+        "action": "hup",
+        "phase": "final-drain",
+        "signal": "SIGHUP",
+        "status": 0,
+        "stdout": "7265636f76657265640a",
+        "stderr": "",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          "ed.hup": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-hup",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/cshell",
+          "script"
+        ],
+        "action": "hup",
+        "phase": "final-drain",
+        "signal": "SIGHUP",
+        "status": 0,
+        "stdout": "7265636f76657265640a",
+        "stderr": "",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          "ed.hup": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-hup-home",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/build/host-profile/bin/ed",
+          "-s",
+          "original"
+        ],
+        "action": "hup-home",
+        "phase": "final-drain",
+        "signal": "SIGHUP",
+        "status": 0,
+        "stdout": "7265636f76657265640a",
+        "stderr": "65642e6875703a2049732061206469726563746f72790a",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "data",
+            "stream": "stderr",
+            "size": 23
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          ".home/ed.hup": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-hup-home",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/cshell",
+          "-c",
+          "exec ed -s original\n"
+        ],
+        "action": "hup-home",
+        "phase": "final-drain",
+        "signal": "SIGHUP",
+        "status": 0,
+        "stdout": "7265636f76657265640a",
+        "stderr": "65642e6875703a2049732061206469726563746f72790a",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "data",
+            "stream": "stderr",
+            "size": 23
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          ".home/ed.hup": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-hup-home",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/cshell",
+          "script"
+        ],
+        "action": "hup-home",
+        "phase": "final-drain",
+        "signal": "SIGHUP",
+        "status": 0,
+        "stdout": "7265636f76657265640a",
+        "stderr": "65642e6875703a2049732061206469726563746f72790a",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "data",
+            "stream": "stderr",
+            "size": 23
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          ".home/ed.hup": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-int",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/build/host-profile/bin/ed",
+          "-s",
+          "original"
+        ],
+        "action": "int",
+        "phase": "final-drain",
+        "signal": "SIGINT",
+        "status": 0,
+        "stdout": "7265636f76657265640a2a3f0a2a7265636f76657265640a",
+        "stderr": "",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "readiness",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "readiness",
+            "event": "data",
+            "stream": "stdout",
+            "size": 1
+          },
+          {
+            "phase": "signal-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "signal-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 3
+          },
+          {
+            "phase": "final-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          "saved": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-int",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/cshell",
+          "-c",
+          "exec ed -s original\n"
+        ],
+        "action": "int",
+        "phase": "final-drain",
+        "signal": "SIGINT",
+        "status": 0,
+        "stdout": "7265636f76657265640a2a3f0a2a7265636f76657265640a",
+        "stderr": "",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "readiness",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "readiness",
+            "event": "data",
+            "stream": "stdout",
+            "size": 1
+          },
+          {
+            "phase": "signal-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "signal-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 3
+          },
+          {
+            "phase": "final-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          "saved": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    },
+    {
+      "id": "ed/signal-int",
+      "verdict": "PASS",
+      "signal": {
+        "argv": [
+          "/Users/runner/work/cshell/cshell/cshell",
+          "script"
+        ],
+        "action": "int",
+        "phase": "final-drain",
+        "signal": "SIGINT",
+        "status": 0,
+        "stdout": "7265636f76657265640a2a3f0a2a7265636f76657265640a",
+        "stderr": "",
+        "reaped": true,
+        "incomplete": false,
+        "events": [
+          {
+            "phase": "initial-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "initial-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "readiness",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "readiness",
+            "event": "data",
+            "stream": "stdout",
+            "size": 1
+          },
+          {
+            "phase": "signal-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "signal-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 3
+          },
+          {
+            "phase": "final-response",
+            "event": "ready",
+            "streams": [
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-response",
+            "event": "data",
+            "stream": "stdout",
+            "size": 10
+          },
+          {
+            "phase": "final-drain",
+            "event": "ready",
+            "streams": [
+              "stderr",
+              "stdout"
+            ]
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stderr",
+            "size": 0
+          },
+          {
+            "phase": "final-drain",
+            "event": "eof",
+            "stream": "stdout",
+            "size": 0
+          }
+        ],
+        "files": {
+          "saved": "7265636f76657265640a"
+        }
+      },
+      "fixture_removed": true
+    }
+  ],
+  "harness_tests": {
+    "text": 21,
+    "languages": 13
+  }
+}

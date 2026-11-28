@@ -1,6 +1,6 @@
 # CSH-124: Supply remaining filesystem environments after ls output-error qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -115,3 +115,14 @@ were added. See [retained evidence and reproduction](../evidence/csh-124/README.
 No sanitizer, separately hosted native-Linux or hosted CI result is claimed.
 The scoped work is ready for review, pending integration of CSH-123.
 CSH-125 owns all remaining filesystem contracts and four retained conditions.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #263](https://github.com/melliott18/cshell/pull/263) and
+head `0d0fd9c22d64148a990cce86e364d2c681f37dad` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

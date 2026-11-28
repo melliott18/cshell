@@ -1,6 +1,6 @@
 # CSH-120: Supply remaining filesystem environments after ls hidden-entry qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -104,3 +104,14 @@ tests and live validation pass with 121 reservations. See
 This is a bounded implementation ready for review, stacked on unmerged
 CSH-119. No integration, full utility qualification, sanitizer or separately
 hosted native-Linux validation is claimed. CSH-121 retains all open contracts.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #255](https://github.com/melliott18/cshell/pull/255) and
+head `b095df647f246f8844cbae41df185f53be63e258` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

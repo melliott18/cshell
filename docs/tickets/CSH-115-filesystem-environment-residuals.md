@@ -1,6 +1,6 @@
 # CSH-115: Supply remaining filesystem environments after touch object qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -103,3 +103,14 @@ All four acceptance criteria are satisfied as bounded qualification plus explici
 residual dispositions. CSH-116 owns the remaining work; U-034/U-040 and all 21
 full utility contracts remain partial/open. This ticket is ready for review and
 is not yet integrated into main.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #245](https://github.com/melliott18/cshell/pull/245) and
+head `ed627f758297f068850aa9f2892172485813aa91` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

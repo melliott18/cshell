@@ -1,0 +1,9 @@
+Linux 8f946f8e6cb9 6.4.16-linuxkit #1 SMP PREEMPT Thu Nov 16 10:49:20 UTC 2023 aarch64 GNU/Linux
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+7b13be8f93df38fcf3f6efe025493c13c8560a2e4a6ed21fe04ac74506edaa32  tools/host-profile/test.c
+ca56c6d2434861e70b2db7e31d35095d4b6f80b246ab5dd0ccc96dedd6f6b493  tests/host_utilities.py
+c5b5bc878904c7e180c315ac8d808817629eef5c667ba1f0943b239cad29ba4b  tests/host_permissions.py

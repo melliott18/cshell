@@ -1,0 +1,225 @@
+{
+  "run": 46179334307,
+  "job": 141085103613,
+  "head_sha": "7a93bb390d379047d80a4e0d1a1c23698a28f48d",
+  "conclusion": "cancelled at original 120-minute job deadline",
+  "log_sha256": "4677b97cbc9e406d64b72e257701504a9169819328ef808b861aa0cd16862b02",
+  "artifact_id": 15281158148,
+  "artifact_uploaded_sha256": "2b71f388a23a01e543f70437a307ad8e179bd0d00081c3432e1ad93bf5b4a67c",
+  "source_verification": {
+    "recorded_files": 485,
+    "tracked_files_verified": 483,
+    "mismatches": [],
+    "generated_files": [
+      "build/host-newgrp-provider.h",
+      "build/host-test-provider.h"
+    ]
+  },
+  "signal_operand_coverage": {
+    "ordinary": {
+      "records": 768,
+      "unique": 768,
+      "coverage_exact": true,
+      "each_once": true
+    },
+    "sanitizer": {
+      "records": 768,
+      "unique": 768,
+      "coverage_exact": true,
+      "each_once": true
+    }
+  },
+  "artifact_results": {
+    "host-catalog-results.json": {
+      "records": 485,
+      "totals": {
+        "passed": 485,
+        "failed": 0
+      },
+      "verdicts": {
+        "PASS": 485
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "host-filesystem-allocation.json": {
+      "records": 240,
+      "totals": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "verdicts": {
+        "PASS": 240
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "host-filesystem-profile.json": {
+      "records": 16179,
+      "totals": {
+        "PASS": 16179,
+        "FAIL": 0
+      },
+      "verdicts": {
+        "PASS": 16179
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "host-formatted.json": {
+      "records": 794,
+      "totals": {
+        "PASS": 794,
+        "FAIL": 0
+      },
+      "verdicts": {
+        "PASS": 794
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "host-permissions-results.json": {
+      "records": 980,
+      "totals": {
+        "pass": 980,
+        "fail": 0
+      },
+      "verdicts": {
+        "PASS": 980
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "host-profile-results.json": {
+      "records": 1162,
+      "totals": {
+        "passed": 1162,
+        "failed": 0,
+        "gaps": 0
+      },
+      "verdicts": {
+        "PASS": 1162
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "host-terminal-effects.json": {
+      "records": 90,
+      "totals": {
+        "passed": 90,
+        "failed": 0
+      },
+      "verdicts": {
+        "PASS": 90
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "host-terminal-profile-results.json": {
+      "records": 665,
+      "totals": {
+        "passed": 665,
+        "failed": 0
+      },
+      "verdicts": {
+        "PASS": 665
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": null
+    },
+    "host-terminal-residuals.json": {
+      "records": 685,
+      "totals": {
+        "passed": 685,
+        "failed": 0
+      },
+      "verdicts": {
+        "PASS": 685
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": null
+    },
+    "host-utilities-results.json": {
+      "records": 796,
+      "totals": {
+        "passed": 784,
+        "failed": 0,
+        "gaps": 12
+      },
+      "verdicts": {
+        "PASS": 784,
+        "GAP": 12
+      },
+      "source_sha256": "bb8eab0d96df65005e90880d32d744f5d9a6e0d090e036d90d0c33cff37faf73",
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    },
+    "locale-pathname-results.json": {
+      "records": 0,
+      "totals": {
+        "passed": 50,
+        "failed": 0,
+        "skipped": 1
+      },
+      "verdicts": {},
+      "source_sha256": null,
+      "binary_sha256": "c8c46599fa2db65a49d70d255b5104a44772e3f54ef0df317321aa0e90ff80e4"
+    }
+  },
+  "result_lines": [
+    "2026-11-28T19:07:29.5142830Z Result: 1081 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:07:30.3513640Z Ran 13 tests in 0.280s",
+    "2026-11-28T19:13:26.4306310Z Ran 268 tests in 355.641s",
+    "2026-11-28T19:13:36.5043350Z Ran 7 tests in 5.259s",
+    "2026-11-28T19:15:10.7442430Z Result: 36 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:15:17.6748220Z Result: 784 passed, 0 failed, 12 gaps",
+    "2026-11-28T19:15:22.6278920Z Result: 49 passed, 0 failed, 2 skipped",
+    "2026-11-28T19:15:48.6347230Z Result: 207 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:16:13.1128250Z Result: 36 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:18:11.7819450Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:18:18.3593290Z Ran 10 tests in 0.562s",
+    "2026-11-28T19:19:05.1746730Z {\"PASS\": 240, \"FAIL\": 0}",
+    "2026-11-28T19:19:07.7968230Z Ran 10 tests in 2.443s",
+    "2026-11-28T19:20:09.0479570Z Result: 210 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:21:17.4258330Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:21:21.8216560Z Result: 14 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:21:31.7222640Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:22:56.2413780Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:22:56.4512010Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:22:56.6887230Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:22:56.8784180Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:22:57.1960760Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:22:57.3790700Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:24:32.6696680Z Result: 102 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:26:28.2593400Z Result: 30 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:26:31.2670510Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:27:37.3642580Z Result: 148 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:43:34.7971480Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:43:34.9782490Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:43:35.1224920Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:43:35.2561880Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:43:35.4071980Z Result: 1 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:43:41.4869040Z Result: 33 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:44:35.6012720Z Result: 2206 passed, 0 failed, 5 skipped (cases/capability groups)",
+    "2026-11-28T19:47:58.9871410Z {\"PASS\": 620, \"FAIL\": 0}",
+    "2026-11-28T19:48:03.9579520Z Result: 1081 passed, 0 failed, 0 skipped",
+    "2026-11-28T19:52:15.9059620Z Result: {'pass': 980, 'fail': 0}; missing providers: []",
+    "2026-11-28T19:52:16.4782860Z Ran 10 tests in 0.478s",
+    "2026-11-28T19:57:38.4094250Z Result: {'passed': 485, 'failed': 0}",
+    "2026-11-28T20:02:34.2317550Z Result: 1162 passed, 0 failed, 0 gaps",
+    "2026-11-28T20:11:25.9133240Z Result: 3950 passed, 0 failed, 0 skipped",
+    "2026-11-28T21:06:11.8195020Z {\"PASS\": 16179, \"FAIL\": 0}"
+  ],
+  "failures": [],
+  "workflow_errors": [
+    "2026-11-28T21:06:54.3552530Z ##[error]The operation was canceled."
+  ],
+  "incomplete_tail": {
+    "suite": "selected host text",
+    "passing_records": 332,
+    "languages_started": false
+  },
+  "expected_harness_diagnostics": [
+    "2026-11-28T19:18:18.0903410Z ..FAIL: missing provider: gencat"
+  ],
+  "expected_harness_diagnostics_note": "test_host_catalogs exercises missing-provider rejection; enclosing 10-test unittest run reports OK."
+}

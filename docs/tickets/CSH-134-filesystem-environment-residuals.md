@@ -1,6 +1,6 @@
 # CSH-134: Supply remaining filesystem environments after ls symbolic-link size qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -153,3 +153,14 @@ result is claimed.
 CSH-134 is ready for review, pending integration of CSH-133 / PR #281.
 CSH-135 / issue #282 owns all 21 remaining utility contracts and four retained
 conditions. U-034/U-040 remain partial.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #283](https://github.com/melliott18/cshell/pull/283) and
+head `e22f8c832c68952c9edd59ccaedfac7b5f88b292` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

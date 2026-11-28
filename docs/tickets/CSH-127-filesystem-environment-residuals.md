@@ -1,6 +1,6 @@
 # CSH-127: Supply remaining filesystem environments after ls long-listing qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -125,3 +125,14 @@ retained, and CSH-129 owns its investigation. See
 The scoped work is ready for review, pending integration of CSH-126. CSH-128
 owns all remaining filesystem contracts and four retained conditions. No
 sanitizer, separately hosted native-Linux or hosted CI result is claimed.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #270](https://github.com/melliott18/cshell/pull/270) and
+head `44cedbe419ae300aa55c956f13f1261a8ac0cc34` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

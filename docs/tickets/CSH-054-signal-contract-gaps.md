@@ -25,7 +25,7 @@ both final macOS runs. No shell defect, common root cause, or unsolvable
 condition is inferred merely from these elapsed-time failures. Existing
 case bounds and assertions remain enforced.
 
-- [ ] Diagnose the recurrent hosted exit-operand timeouts, retain failures and
+- [x] Diagnose the recurrent hosted exit-operand timeouts, retain failures and
   controlled evidence, and repair the demonstrated cause or document a scoped
   disposition before closing this follow-up.
 
@@ -36,6 +36,36 @@ The sanitizer signal suite reports 359 passed and two failed; normal-build
 cases and the identical-tree PR workflow pass. CSH-057 retention passes in both
 builds and workflows. These observations remain owned here and do not establish
 a common root cause or close this follow-up.
+
+## Scoped exit-operand repair: 2026-11-28
+
+CSH-136 retains the recurring hosted failures and replaces each sixteen-operand
+batch with independently bounded operand/mode fixtures. All 768 exact witnesses
+pass in ordinary and sanitizer builds on hosted macOS and Linux. Five-second
+case and 600-second suite deadlines remain unchanged. The local delay model
+demonstrates aggregation pressure without claiming the underlying hosted
+scheduler/ASan cause. See the [acceptance record](acceptance-review-2026-11-28.md)
+and [controlled evidence](../evidence/csh-136/signal-budget/README.md).
+This scoped disposition completes the exit-operand follow-up; separate historical
+transcript observations below keep this ticket open.
+
+## Still open: historical background-resume transcripts
+
+Issue #90's [September 26 report](https://github.com/melliott18/cshell/issues/90#issuecomment-5847148114)
+and [duplicate-run report](https://github.com/melliott18/cshell/issues/90#issuecomment-5847221145)
+retain separate background-resume transcript mismatches in runs 36248784353
+and 36249343939, plus the referenced earlier CSH-042 run 36220761709.
+The first two report 7,216 expected versus 7,328 and 7,440 captured bytes.
+The original failure diagnostic exposes only output prefixes; the complete
+extra text is unavailable in that diagnostic.
+
+Later CSH-057 and CSH-069 repairs/dispositions name different observations.
+They do not establish a common cause or close these exact reports. Passing
+current tests and the independent exit-operand repair do not discharge this
+remaining obligation. See the [retained review and original excerpt](../evidence/csh-136/signal-budget/historical-transcript-review.md).
+
+- [ ] Diagnose or explicitly disposition the three historical transcript
+  observations above with matching evidence, preserving their separate identities.
 
 ## Goal
 

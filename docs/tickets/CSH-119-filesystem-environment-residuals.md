@@ -1,6 +1,6 @@
 # CSH-119: Supply remaining filesystem environments after ls socket qualification
 
-- Status: in-progress
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -56,10 +56,10 @@ CSH-072 bounded witnesses. All four conditions remain open:
 
 ## Acceptance criteria
 
-- [ ] Supply each environment and a clause-derived independent oracle, or retain its explicit open disposition and next owner.
-- [ ] Require zero selected-profile allowances and exact provider/build provenance.
-- [ ] Record native/Linux output, status, effects, setup errors and cleanup separately; distinguish call-site/libc injection, kernel faults and actual filesystem exhaustion.
-- [ ] Update the current section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence.
+- [x] Supply each environment and a clause-derived independent oracle, or retain its explicit open disposition and next owner.
+- [x] Require zero selected-profile allowances and exact provider/build provenance.
+- [x] Record native/Linux output, status, effects, setup errors and cleanup separately; distinguish call-site/libc injection, kernel faults and actual filesystem exhaustion.
+- [x] Update the current section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence.
 
 ## Validation
 
@@ -99,3 +99,14 @@ Combined filesystem profiles pass 13,035 / 13,075 assertions with zero failures
 on native / Linux respectively; the evidence verifier passes.
 This ticket remains in-progress and its PR is a draft pending successful full
 host-profile validation. See [evidence](../evidence/csh-119/README.md).
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #253](https://github.com/melliott18/cshell/pull/253) and
+head `b9eb862fba1afa6d45a9a7675171a1943eeb962e` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

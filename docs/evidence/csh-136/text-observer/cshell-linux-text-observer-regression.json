@@ -1,0 +1,362 @@
+{
+  "image": "cshell-test:csh-129",
+  "uid": 10001,
+  "gid": 10001,
+  "shell": "/work/cshell",
+  "shell_sha256": "01db4d7d05f8d91402df59d7bb90debaf3c03b7fdd88f5066316a0b16574175d",
+  "source_files": {
+    "tests/host_text_observer.py": "0b30a8c3fe67b59d0bc4d3f2a6a37dae3279841027a8518f084da98253e5e624",
+    "tests/host_text_boundaries.py": "0c5b4662d1db88fcec318e2986ed5cdf54891fa7e81f834281f5ac9493e43baf",
+    "tests/test_host_text.py": "30e84b9b9ff3fdb0eca9c543a5ae604fce6ff72041e80d597049c45221fcaf0f"
+  },
+  "unit": {
+    "status": 0,
+    "stdout": "",
+    "stderr": ".....................\n----------------------------------------------------------------------\nRan 21 tests in 5.871s\n\nOK\n"
+  },
+  "cases": [
+    {
+      "id": "cat/read-termination",
+      "mode": "direct",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "FIFO writer open succeeded; no bytes supplied; writer held open",
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 18,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "cat/write-termination",
+      "mode": "direct",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "pipe_write",
+      "blocked_write": {
+        "observer": "Linux /proc/PID/wchan",
+        "state": "pipe_write"
+      },
+      "pipe_prefill_bytes": 65536,
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 19,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "head/read-termination",
+      "mode": "direct",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/head.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "FIFO writer open succeeded; no bytes supplied; writer held open",
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 20,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "head/write-termination",
+      "mode": "direct",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/head.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "pipe_write",
+      "blocked_write": {
+        "observer": "Linux /proc/PID/wchan",
+        "state": "pipe_write"
+      },
+      "pipe_prefill_bytes": 65536,
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 21,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "cmp/read-termination",
+      "mode": "direct",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cmp.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "FIFO writer open succeeded; no bytes supplied; writer held open",
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 22,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "cmp/write-termination",
+      "mode": "direct",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cmp.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "pipe_write",
+      "blocked_write": {
+        "observer": "Linux /proc/PID/wchan",
+        "state": "pipe_write"
+      },
+      "pipe_prefill_bytes": 65536,
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 23,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "cat/read-termination",
+      "mode": "exec",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "FIFO writer open succeeded; no bytes supplied; writer held open",
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 24,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "cat/write-termination",
+      "mode": "exec",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cat.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "pipe_write",
+      "blocked_write": {
+        "observer": "Linux /proc/PID/wchan",
+        "state": "pipe_write"
+      },
+      "pipe_prefill_bytes": 65536,
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 25,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "head/read-termination",
+      "mode": "exec",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/head.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "FIFO writer open succeeded; no bytes supplied; writer held open",
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 26,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "head/write-termination",
+      "mode": "exec",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/head.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "pipe_write",
+      "blocked_write": {
+        "observer": "Linux /proc/PID/wchan",
+        "state": "pipe_write"
+      },
+      "pipe_prefill_bytes": 65536,
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 27,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "cmp/read-termination",
+      "mode": "exec",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cmp.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "FIFO writer open succeeded; no bytes supplied; writer held open",
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 28,
+      "leader_reaped": true,
+      "fixture_removed": true
+    },
+    {
+      "id": "cmp/write-termination",
+      "mode": "exec",
+      "verdict": "PASS",
+      "condition": "U-040/other-interruptions",
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cmp.html",
+      "expected": {
+        "status": -15,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "handshake": "pipe_write",
+      "blocked_write": {
+        "observer": "Linux /proc/PID/wchan",
+        "state": "pipe_write"
+      },
+      "pipe_prefill_bytes": 65536,
+      "phase": "assertion",
+      "actual": {
+        "status": -15,
+        "stdout": {
+          "hex": ""
+        },
+        "stderr": {
+          "hex": ""
+        }
+      },
+      "pid": 29,
+      "leader_reaped": true,
+      "fixture_removed": true
+    }
+  ],
+  "fixture_root_removed": true
+}

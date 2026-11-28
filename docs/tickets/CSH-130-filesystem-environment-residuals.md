@@ -1,6 +1,6 @@
 # CSH-130: Supply remaining filesystem environments after ls date qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -134,3 +134,14 @@ CSH-130 is ready for review, pending integration of CSH-128. CSH-131 owns every
 remaining filesystem contract and the four retained conditions.
 
 See [retained evidence and reproduction](../evidence/csh-130/README.md).
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #275](https://github.com/melliott18/cshell/pull/275) and
+head `9eac8d43dfb9ba1d6b2b93e93d198a66114290de` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

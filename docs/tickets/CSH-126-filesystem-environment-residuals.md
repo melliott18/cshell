@@ -1,6 +1,6 @@
 # CSH-126: Supply remaining filesystem environments after ls stream-format qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -115,3 +115,14 @@ See [retained evidence and reproduction](../evidence/csh-126/README.md).
 The scoped work is ready for review, pending integration of CSH-125. CSH-127
 owns every remaining contract and the four retained conditions. No sanitizer,
 separately hosted native-Linux or hosted CI result is claimed.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #267](https://github.com/melliott18/cshell/pull/267) and
+head `9e611d4a342490bb2b545bbb5259d11d9242b6c9` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.
