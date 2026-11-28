@@ -1,0 +1,80 @@
+name: Native signal and sanitizer qualification
+
+on:
+  pull_request:
+    paths:
+      - 'tests/signal_contracts.py'
+      - 'tests/test_signal_contracts_harness.py'
+      - '.github/workflows/native-sanitizers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: Complete macOS sanitizer profile
+    runs-on: macos-15
+    # The prior sanitizer attempt reached signal contracts after 40 minutes,
+    # before the complete selected host profile could start. Budget both parts;
+    # each test retains its own unchanged deadline.
+    timeout-minutes: 180
+    env:
+      CC: clang
+      ASAN_OPTIONS: halt_on_error=1:detect_leaks=0
+      MallocNanoZone: '0'
+      UBSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install profile dependencies
+        run: |
+          for package in coreutils findutils gettext; do
+            brew list "$package" >/dev/null 2>&1 || brew install "$package"
+          done
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+      - name: Verify signal contracts with ordinary build
+        run: |
+          make -j2 cshell build/tests/execute_helper
+          python3 -m unittest discover -s tests -p test_signal_contracts_harness.py -v
+          python3 tests/signal_contracts.py ./cshell build/tests/execute_helper
+      - name: Qualify complete runtime and host profile with ASan and UBSan
+        run: |
+          make clean
+          make -j2 test test-pty test-host-profile CFLAGS='-std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-fsanitize=address,undefined'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: native-macos-sanitizer
+          path: |
+            build/tests/*.json
+            build/host-profile/manifest.json
+            build/retention-diagnostics/
+            build/retention-diagnostics-checks/
+          if-no-files-found: warn
+
+  linux-signals:
+    name: Linux signal contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CC: gcc
+      ASAN_OPTIONS: halt_on_error=1:detect_leaks=0
+      UBSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Verify ordinary signal contracts
+        run: |
+          make -j2 cshell build/tests/execute_helper
+          python3 -m unittest discover -s tests -p test_signal_contracts_harness.py -v
+          python3 tests/signal_contracts.py ./cshell build/tests/execute_helper
+      - name: Verify sanitizer signal contracts
+        run: |
+          make clean
+          make -j2 cshell build/tests/execute_helper CFLAGS='-std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-fsanitize=address,undefined'
+          python3 tests/signal_contracts.py ./cshell build/tests/execute_helper

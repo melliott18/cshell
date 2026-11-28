@@ -148,7 +148,7 @@ def signal_case(binary, path, selected, tool, kind, mode, fixture_root):
                                  stdin=subprocess.DEVNULL,stdout=writer)
                 from host_text_observer import observe_write
                 try:
-                    observation = observe_write(process,directory,deadline)
+                    observation = observe_write(process,directory,deadline,selected)
                 except NotImplementedError as error:
                     row.update(verdict='UNAVAILABLE',reason=str(error))
                     return row

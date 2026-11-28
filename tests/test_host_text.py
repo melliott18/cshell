@@ -245,6 +245,83 @@ class TextEvidenceTests(unittest.TestCase):
         self.assertTrue(any('unknown case' in error for error in validate(dangling)))
 
 
+class DarwinWriteObserverTests(unittest.TestCase):
+    SAMPLE = ('Process: cat [123]\nCall graph:\n'
+              '  20 write  (in libsystem_kernel.dylib) + 8\nTotal number in stack\n')
+
+    def observe_transition(self, report):
+        import subprocess
+        import time
+        from unittest.mock import Mock, patch
+        import host_text_observer as observer
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            launcher, provider = directory/'launcher', directory/'provider'
+            launcher.write_bytes(b'launcher')
+            provider.write_bytes(b'provider')
+            process = Mock(pid=123)
+            process.poll.return_value = None
+            original_exists, original_read = Path.exists, Path.read_bytes
+
+            def exists(path):
+                if str(path) == '/proc/self/wchan':
+                    return False
+                return str(path) == '/usr/bin/sample' or original_exists(path)
+
+            def read_bytes(path):
+                return b'controlled sampler' if str(path) == '/usr/bin/sample' else original_read(path)
+
+            def sample(argv, **kwargs):
+                # Attaching while proc_pidpath still names the launcher is the
+                # actual race: image identity alone cannot satisfy the oracle.
+                self.assertEqual(image.call_count, 2)
+                self.assertGreater(kwargs['timeout'], 0)
+                self.assertLessEqual(kwargs['timeout'], 4)
+                if report is not None:
+                    Path(argv[-1]).write_text(report)
+                return subprocess.CompletedProcess(argv, 0, b'', b'controlled sampler diagnostic')
+
+            with patch.object(Path, 'exists', exists), patch.object(Path, 'read_bytes', read_bytes), \
+                 patch.object(observer, 'darwin_process_path',
+                              side_effect=[str(launcher), str(provider), str(provider)]) as image, \
+                 patch.object(observer.subprocess, 'run', side_effect=sample), \
+                 patch.object(observer.time, 'sleep'):
+                return observer.observe_write(process, directory, time.monotonic()+5, provider)
+
+    def test_exec_rendezvous_precedes_sampling_and_preserves_write_attestation(self):
+        observation = self.observe_transition(self.SAMPLE)
+        self.assertEqual(observation['sample'], self.SAMPLE)
+        self.assertEqual(observation['sampler']['status'], 0)
+        for invalid in (self.SAMPLE.replace('[123]', '[124]'),
+                        self.SAMPLE.replace('20 write', '20 read'),
+                        self.SAMPLE.replace('20 write', '1 write'),
+                        self.SAMPLE.replace('Call graph:', 'Summary:')):
+            with self.subTest(report=invalid), self.assertRaisesRegex(RuntimeError, 'blocked in write'):
+                self.observe_transition(invalid)
+
+    def test_zero_sampler_status_without_report_is_failure_with_diagnostics(self):
+        with self.assertRaisesRegex(RuntimeError, 'no report.*controlled sampler diagnostic'):
+            self.observe_transition(None)
+
+    def test_wrong_image_cannot_extend_deadline_or_accept_exited_provider(self):
+        from unittest.mock import Mock, patch
+        import host_text_observer as observer
+        process = Mock(pid=123)
+        process.poll.return_value = None
+        with tempfile.TemporaryDirectory() as temporary:
+            launcher, provider = Path(temporary)/'launcher', Path(temporary)/'provider'
+            launcher.touch()
+            provider.touch()
+            with patch.object(observer, 'darwin_process_path', return_value=str(launcher)), \
+                 patch.object(observer.time, 'monotonic', side_effect=[0, 0, 1]), \
+                 patch.object(observer.time, 'sleep'):
+                with self.assertRaisesRegex(TimeoutError, 'image deadline'):
+                    observer.wait_for_selected_image(process, provider, .5)
+            process.poll.return_value = 0
+            with self.assertRaisesRegex(RuntimeError, 'exited before image rendezvous'):
+                observer.wait_for_selected_image(process, provider, 0)
+
+
 class TextProviderIntegrityTests(unittest.TestCase):
     @staticmethod
     def load_script(relative):
