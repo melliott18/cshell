@@ -1,0 +1,177 @@
+{
+  "conclusion": "success",
+  "databaseId": 46176357225,
+  "event": "pull_request",
+  "headSha": "dbde84dfab274224e1762b5f1eb7fbccd878e784",
+  "jobs": [
+    {
+      "completedAt": "2026-11-28T18:53:21Z",
+      "conclusion": "success",
+      "databaseId": 141075861122,
+      "name": "Docker sanitizer (full)",
+      "startedAt": "2026-11-28T18:31:53Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T18:31:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T18:31:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:32:15Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T18:31:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:32:56Z",
+          "conclusion": "success",
+          "name": "Build the current Linux source image",
+          "number": 3,
+          "startedAt": "2026-11-28T18:32:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:32:56Z",
+          "conclusion": "skipped",
+          "name": "Qualify controlled sanitizer credentials",
+          "number": 4,
+          "startedAt": "2026-11-28T18:32:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:12Z",
+          "conclusion": "success",
+          "name": "Qualify the complete unprivileged sanitizer profile",
+          "number": 5,
+          "startedAt": "2026-11-28T18:32:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:14Z",
+          "conclusion": "success",
+          "name": "Collect evidence and remove the owned container",
+          "number": 6,
+          "startedAt": "2026-11-28T18:53:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:19Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v7",
+          "number": 7,
+          "startedAt": "2026-11-28T18:53:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:20Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 14,
+          "startedAt": "2026-11-28T18:53:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:20Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-28T18:53:20Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46176357225/job/141075861122"
+    },
+    {
+      "completedAt": "2026-11-28T18:37:38Z",
+      "conclusion": "success",
+      "databaseId": 141075861324,
+      "name": "Docker sanitizer (controlled)",
+      "startedAt": "2026-11-28T18:32:02Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T18:32:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T18:32:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:32:22Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T18:32:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:33:08Z",
+          "conclusion": "success",
+          "name": "Build the current Linux source image",
+          "number": 3,
+          "startedAt": "2026-11-28T18:32:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:37:32Z",
+          "conclusion": "success",
+          "name": "Qualify controlled sanitizer credentials",
+          "number": 4,
+          "startedAt": "2026-11-28T18:33:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:37:32Z",
+          "conclusion": "skipped",
+          "name": "Qualify the complete unprivileged sanitizer profile",
+          "number": 5,
+          "startedAt": "2026-11-28T18:37:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:37:33Z",
+          "conclusion": "success",
+          "name": "Collect evidence and remove the owned container",
+          "number": 6,
+          "startedAt": "2026-11-28T18:37:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:37:35Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v7",
+          "number": 7,
+          "startedAt": "2026-11-28T18:37:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:37:35Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 14,
+          "startedAt": "2026-11-28T18:37:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:37:35Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-28T18:37:35Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46176357225/job/141075861324"
+    }
+  ],
+  "name": "Docker sanitizer qualification",
+  "status": "completed",
+  "url": "https://github.com/melliott18/cshell/actions/runs/46176357225"
+}

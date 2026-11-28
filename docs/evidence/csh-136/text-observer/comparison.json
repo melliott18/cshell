@@ -1,0 +1,55 @@
+{
+  "diagnosis": "Darwin sample attaches to cshell before exec installs the selected utility. Hosted sample returned zero without a report; local same-binary reproduction returned zero with a stale cshell startup report lacking the required blocked-write graph. Both remain strict failures.",
+  "binary_sha256": "119b1f0d802a960bbc0e6cca1935f163ba1a3213c21de4a364da8386975e03bf",
+  "same_binary": true,
+  "before": {
+    "direct:PASS": 3,
+    "exec:FAIL": 3
+  },
+  "after": {
+    "direct:PASS": 3,
+    "exec:PASS": 3
+  },
+  "after_case_seconds": {
+    "cat/write-termination/direct": 1.0691568329930305,
+    "head/write-termination/direct": 1.0566604170016944,
+    "cmp/write-termination/direct": 1.0626948340795934,
+    "cat/write-termination/exec": 1.3033826249884441,
+    "head/write-termination/exec": 1.1467685831012204,
+    "cmp/write-termination/exec": 1.1662794580915943
+  },
+  "full_text_totals": {
+    "pass": 866,
+    "fail": 0,
+    "unavailable": 2
+  },
+  "harness_tests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "source_hashes": {
+    "tests/host_text_observer.py": "0b30a8c3fe67b59d0bc4d3f2a6a37dae3279841027a8518f084da98253e5e624",
+    "tests/host_text_boundaries.py": "0c5b4662d1db88fcec318e2986ed5cdf54891fa7e81f834281f5ac9493e43baf",
+    "tests/test_host_text.py": "30e84b9b9ff3fdb0eca9c543a5ae604fce6ff72041e80d597049c45221fcaf0f"
+  },
+  "files": {
+    "before.json": "fa36117e2774c83763780fd97602d67ca468f3df407357a536cd385c29f03129",
+    "test_host_text-after.py": "30e84b9b9ff3fdb0eca9c543a5ae604fce6ff72041e80d597049c45221fcaf0f",
+    "observer-before.py": "364e60c7a8e412711548c6cf4c6db72e48f8e9fba8fc0e2a100fb958fa8b0544",
+    "boundaries-after.py": "0c5b4662d1db88fcec318e2986ed5cdf54891fa7e81f834281f5ac9493e43baf",
+    "boundaries-before.py": "f4920030d24c5fb3c08af70448658963ee852a2bfef5f815f78ea54f27936d7a",
+    "after.json": "4baf1b79be2e15f0c3aceb9f32f51fbba0468adb852ca9227432c3e3e223ed63",
+    "observer-after.py": "0b30a8c3fe67b59d0bc4d3f2a6a37dae3279841027a8518f084da98253e5e624",
+    "before-transition.json": "8c71923cbd24ff650b2640af60636f6cb284794e09ffcf19ed19fed7549c5221",
+    "full-text-after.log": "26de854f4b0f78dbd0ca8a3dee250fb49f705215f72417a230472840dd8e28dc",
+    "full-text-after.json": "731200db948c3320912aac6802ea3468e0e31052f1617f17aff13859dae57bd1"
+  },
+  "all_targeted_cleanup_complete": true,
+  "unchanged_contracts": [
+    "5-second shared case deadline",
+    "sampled owned PID and at least two write syscall frames",
+    "full private pipe without drains",
+    "SIGTERM termination status -15 and empty output",
+    "leader reaping and fixture removal"
+  ]
+}

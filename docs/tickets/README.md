@@ -255,4 +255,11 @@ CSH-037 is the final audit, not the first testing milestone.
 New IDs must first be reserved in the [shared allocation ledger](../../CONTRIBUTING.md#reserve-a-ticket-number).
 Do not calculate the next ID from this index or a worktree snapshot.
 
+### Integration maintenance
+
+| Ticket | Deliverable | Depends on | GitHub |
+| --- | --- | --- | --- |
 | [CSH-136](CSH-136-shared-ci.md) | Repair shared CI blockers and verify stacked integration | None | [#284](https://github.com/melliott18/cshell/issues/284) |
+
+The [2026-11-28 integration acceptance](acceptance-review-2026-11-28.md) records
+the completed CSH-115–134/136 stack, shared CI repairs and ten remaining owners.

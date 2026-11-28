@@ -1,6 +1,6 @@
 # CSH-133: Supply remaining filesystem environments after ls size-sort qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -138,3 +138,14 @@ hosted CI or separately hosted native-Linux result is claimed.
 CSH-133 is ready for review, pending integration of CSH-132 / PR #279.
 CSH-134 / issue #280 owns all 21 remaining utility contracts and the four
 retained conditions. U-034/U-040 remain partial.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #281](https://github.com/melliott18/cshell/pull/281) and
+head `58a2b547c2f414e5fb34fa9d7f44146730bf636b` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

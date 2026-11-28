@@ -1,6 +1,6 @@
 # CSH-132: Supply remaining filesystem environments after ls change-time qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -136,3 +136,14 @@ after collecting evidence.
 
 CSH-132 is ready for review, pending integration of CSH-131. CSH-133 / issue #278
 owns every remaining filesystem contract and the four retained conditions.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #279](https://github.com/melliott18/cshell/pull/279) and
+head `5fcae6867fc0bb6e4c5c3fe44037bcbd8d23fb4a` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

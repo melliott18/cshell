@@ -1,6 +1,6 @@
 # CSH-129: Investigate intermittent ed SIGINT response capture
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -98,3 +98,14 @@ reclassifying the initial full-suite failure. Ticket and live identity checks
 pass.
 
 The branch is ready for review; `done` remains gated on integration.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #273](https://github.com/melliott18/cshell/pull/273) and
+head `82664b8dc21b1d4da5f61f07a14c64fed8a421f6` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-074. Completion does not imply general utility-family or POSIX compliance.

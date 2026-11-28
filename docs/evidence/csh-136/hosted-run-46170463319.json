@@ -1,0 +1,776 @@
+{
+  "conclusion": "failure",
+  "databaseId": 46170463319,
+  "event": "pull_request",
+  "headSha": "73c284a37f0d39c873c3aacb670a83f236a01ae5",
+  "jobs": [
+    {
+      "completedAt": "2026-11-28T17:32:08Z",
+      "conclusion": "success",
+      "databaseId": 141057472974,
+      "name": "Disposable host services (Linux)",
+      "startedAt": "2026-11-28T17:28:57Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T17:29:00Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T17:28:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:29:22Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T17:29:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:29:24Z",
+          "conclusion": "success",
+          "name": "Check service harness failure handling",
+          "number": 3,
+          "startedAt": "2026-11-28T17:29:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:32:03Z",
+          "conclusion": "success",
+          "name": "Qualify isolated service effects",
+          "number": 4,
+          "startedAt": "2026-11-28T17:29:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:32:05Z",
+          "conclusion": "success",
+          "name": "Retain strict results and cleanup evidence",
+          "number": 5,
+          "startedAt": "2026-11-28T17:32:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:32:05Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 10,
+          "startedAt": "2026-11-28T17:32:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:32:05Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "startedAt": "2026-11-28T17:32:05Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46170463319/job/141057472974"
+    },
+    {
+      "completedAt": "2026-11-28T17:41:43Z",
+      "conclusion": "success",
+      "databaseId": 141057473147,
+      "name": "Application container",
+      "startedAt": "2026-11-28T17:30:59Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T17:31:00Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T17:31:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:20Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T17:31:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:42Z",
+          "conclusion": "success",
+          "name": "Build and check runtime under container restrictions",
+          "number": 3,
+          "startedAt": "2026-11-28T17:31:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:32:21Z",
+          "conclusion": "success",
+          "name": "Build Pipeline test image",
+          "number": 4,
+          "startedAt": "2026-11-28T17:31:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:40Z",
+          "conclusion": "success",
+          "name": "Run application-owned tests under Pipeline restrictions",
+          "number": 5,
+          "startedAt": "2026-11-28T17:32:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:40Z",
+          "conclusion": "success",
+          "name": "Collect application test reports",
+          "number": 6,
+          "startedAt": "2026-11-28T17:41:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:41Z",
+          "conclusion": "success",
+          "name": "Retain application test reports",
+          "number": 7,
+          "startedAt": "2026-11-28T17:41:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:41Z",
+          "conclusion": "success",
+          "name": "Remove application test container",
+          "number": 8,
+          "startedAt": "2026-11-28T17:41:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:41Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 16,
+          "startedAt": "2026-11-28T17:41:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:41Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-28T17:41:41Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46170463319/job/141057473147"
+    },
+    {
+      "completedAt": "2026-11-28T17:50:06Z",
+      "conclusion": "success",
+      "databaseId": 141057473195,
+      "name": "Host language contracts (macos-15)",
+      "startedAt": "2026-11-28T17:37:55Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T17:37:56Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T17:37:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:38:20Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T17:37:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:38:20Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v6",
+          "number": 3,
+          "startedAt": "2026-11-28T17:38:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:38:20Z",
+          "conclusion": "skipped",
+          "name": "Supply Linux profile and locale",
+          "number": 4,
+          "startedAt": "2026-11-28T17:38:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:38:28Z",
+          "conclusion": "success",
+          "name": "Supply macOS profile",
+          "number": 5,
+          "startedAt": "2026-11-28T17:38:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:43Z",
+          "conclusion": "success",
+          "name": "Qualify native language contracts",
+          "number": 6,
+          "startedAt": "2026-11-28T17:38:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:46Z",
+          "conclusion": "success",
+          "name": "Qualify Darwin formatter allocation recovery",
+          "number": 7,
+          "startedAt": "2026-11-28T17:41:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:49:59Z",
+          "conclusion": "success",
+          "name": "Qualify language contracts with sanitizers",
+          "number": 8,
+          "startedAt": "2026-11-28T17:41:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:50:00Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 9,
+          "startedAt": "2026-11-28T17:49:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:50:01Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v6",
+          "number": 17,
+          "startedAt": "2026-11-28T17:50:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:50:01Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 18,
+          "startedAt": "2026-11-28T17:50:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:50:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-28T17:50:01Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46170463319/job/141057473195"
+    },
+    {
+      "completedAt": "2026-11-28T18:23:33Z",
+      "conclusion": "failure",
+      "databaseId": 141057473243,
+      "name": "Docker (Linux)",
+      "startedAt": "2026-11-28T17:31:01Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T17:31:03Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T17:31:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:20Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T17:31:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:04Z",
+          "conclusion": "success",
+          "name": "Build Linux image and test replacement APIs, cshell runtime, and selected behavior",
+          "number": 3,
+          "startedAt": "2026-11-28T17:31:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:12Z",
+          "conclusion": "success",
+          "name": "Test cshell and selected terminal behavior in Linux image",
+          "number": 4,
+          "startedAt": "2026-11-28T17:41:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:59:44Z",
+          "conclusion": "success",
+          "name": "Qualify host utilities in Linux image",
+          "number": 5,
+          "startedAt": "2026-11-28T17:41:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:00:03Z",
+          "conclusion": "success",
+          "name": "Test harness failure handling in Linux image",
+          "number": 6,
+          "startedAt": "2026-11-28T17:59:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:19:43Z",
+          "conclusion": "success",
+          "name": "Qualify controlled host identities and private devices",
+          "number": 7,
+          "startedAt": "2026-11-28T18:00:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:19:54Z",
+          "conclusion": "success",
+          "name": "Test host probe timeout ownership",
+          "number": 8,
+          "startedAt": "2026-11-28T18:19:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:19:54Z",
+          "conclusion": "success",
+          "name": "Test unequal invocation identities in Linux image",
+          "number": 9,
+          "startedAt": "2026-11-28T18:19:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:23:31Z",
+          "conclusion": "failure",
+          "name": "Check controlled host helpers with ASan and UBSan",
+          "number": 10,
+          "startedAt": "2026-11-28T18:19:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:23:31Z",
+          "conclusion": "skipped",
+          "name": "Check Linux build with ASan and UBSan",
+          "number": 11,
+          "startedAt": "2026-11-28T18:23:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:23:31Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 22,
+          "startedAt": "2026-11-28T18:23:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:23:31Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-11-28T18:23:31Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46170463319/job/141057473243"
+    },
+    {
+      "completedAt": "2026-11-28T17:36:11Z",
+      "conclusion": "success",
+      "databaseId": 141057473244,
+      "name": "Host language contracts (ubuntu-24.04)",
+      "startedAt": "2026-11-28T17:31:02Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T17:31:05Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T17:31:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:19Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T17:31:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:19Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v6",
+          "number": 3,
+          "startedAt": "2026-11-28T17:31:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:56Z",
+          "conclusion": "success",
+          "name": "Supply Linux profile and locale",
+          "number": 4,
+          "startedAt": "2026-11-28T17:31:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:56Z",
+          "conclusion": "skipped",
+          "name": "Supply macOS profile",
+          "number": 5,
+          "startedAt": "2026-11-28T17:31:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:33:47Z",
+          "conclusion": "success",
+          "name": "Qualify native language contracts",
+          "number": 6,
+          "startedAt": "2026-11-28T17:31:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:33:47Z",
+          "conclusion": "skipped",
+          "name": "Qualify Darwin formatter allocation recovery",
+          "number": 7,
+          "startedAt": "2026-11-28T17:33:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:36:09Z",
+          "conclusion": "success",
+          "name": "Qualify language contracts with sanitizers",
+          "number": 8,
+          "startedAt": "2026-11-28T17:33:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:36:09Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 9,
+          "startedAt": "2026-11-28T17:36:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:36:10Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v6",
+          "number": 17,
+          "startedAt": "2026-11-28T17:36:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:36:10Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 18,
+          "startedAt": "2026-11-28T17:36:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:36:10Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-28T17:36:10Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46170463319/job/141057473244"
+    },
+    {
+      "completedAt": "2026-11-28T18:05:27Z",
+      "conclusion": "success",
+      "databaseId": 141057473255,
+      "name": "Native (ubuntu-24.04, gcc)",
+      "startedAt": "2026-11-28T17:31:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T17:31:05Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T17:31:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:19Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T17:31:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:20Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v6",
+          "number": 3,
+          "startedAt": "2026-11-28T17:31:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:51Z",
+          "conclusion": "success",
+          "name": "Install Linux build dependencies",
+          "number": 4,
+          "startedAt": "2026-11-28T17:31:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:31:51Z",
+          "conclusion": "skipped",
+          "name": "Install macOS profile dependencies",
+          "number": 5,
+          "startedAt": "2026-11-28T17:31:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:34:20Z",
+          "conclusion": "success",
+          "name": "Supply shared locales and catalogs for dependent tracks",
+          "number": 6,
+          "startedAt": "2026-11-28T17:31:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:34:22Z",
+          "conclusion": "success",
+          "name": "Build",
+          "number": 7,
+          "startedAt": "2026-11-28T17:34:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:40:50Z",
+          "conclusion": "success",
+          "name": "Test replacement APIs, cshell runtime, and selected behavior",
+          "number": 8,
+          "startedAt": "2026-11-28T17:34:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:40:51Z",
+          "conclusion": "success",
+          "name": "Test cshell terminal behavior and selected terminal suite",
+          "number": 9,
+          "startedAt": "2026-11-28T17:40:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:52:06Z",
+          "conclusion": "success",
+          "name": "Qualify host utilities and rerun runtime with selected PATH",
+          "number": 10,
+          "startedAt": "2026-11-28T17:40:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:52:23Z",
+          "conclusion": "success",
+          "name": "Test harness failure handling",
+          "number": 11,
+          "startedAt": "2026-11-28T17:52:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:05:24Z",
+          "conclusion": "success",
+          "name": "Check replacement modules and cshell runtime with ASan and UBSan",
+          "number": 12,
+          "startedAt": "2026-11-28T17:52:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:05:25Z",
+          "conclusion": "success",
+          "name": "Preserve retention timing and stack diagnostics",
+          "number": 13,
+          "startedAt": "2026-11-28T18:05:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:05:25Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v6",
+          "number": 25,
+          "startedAt": "2026-11-28T18:05:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:05:25Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 26,
+          "startedAt": "2026-11-28T18:05:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:05:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "startedAt": "2026-11-28T18:05:25Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46170463319/job/141057473255"
+    },
+    {
+      "completedAt": "2026-11-28T18:53:47Z",
+      "conclusion": "failure",
+      "databaseId": 141057473259,
+      "name": "Native (macos-15, clang)",
+      "startedAt": "2026-11-28T17:40:53Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-28T17:40:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-28T17:40:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "startedAt": "2026-11-28T17:40:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:23Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v6",
+          "number": 3,
+          "startedAt": "2026-11-28T17:41:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:23Z",
+          "conclusion": "skipped",
+          "name": "Install Linux build dependencies",
+          "number": 4,
+          "startedAt": "2026-11-28T17:41:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:41:36Z",
+          "conclusion": "success",
+          "name": "Install macOS profile dependencies",
+          "number": 5,
+          "startedAt": "2026-11-28T17:41:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:46:57Z",
+          "conclusion": "success",
+          "name": "Supply shared locales and catalogs for dependent tracks",
+          "number": 6,
+          "startedAt": "2026-11-28T17:41:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:46:59Z",
+          "conclusion": "success",
+          "name": "Build",
+          "number": 7,
+          "startedAt": "2026-11-28T17:46:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:55:57Z",
+          "conclusion": "success",
+          "name": "Test replacement APIs, cshell runtime, and selected behavior",
+          "number": 8,
+          "startedAt": "2026-11-28T17:46:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T17:55:59Z",
+          "conclusion": "success",
+          "name": "Test cshell terminal behavior and selected terminal suite",
+          "number": 9,
+          "startedAt": "2026-11-28T17:55:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:11:52Z",
+          "conclusion": "success",
+          "name": "Qualify host utilities and rerun runtime with selected PATH",
+          "number": 10,
+          "startedAt": "2026-11-28T17:55:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:12:21Z",
+          "conclusion": "success",
+          "name": "Test harness failure handling",
+          "number": 11,
+          "startedAt": "2026-11-28T18:11:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:39Z",
+          "conclusion": "failure",
+          "name": "Check replacement modules and cshell runtime with ASan and UBSan",
+          "number": 12,
+          "startedAt": "2026-11-28T18:12:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:41Z",
+          "conclusion": "success",
+          "name": "Preserve retention timing and stack diagnostics",
+          "number": 13,
+          "startedAt": "2026-11-28T18:53:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:41Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@v6",
+          "number": 25,
+          "startedAt": "2026-11-28T18:53:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:42Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 26,
+          "startedAt": "2026-11-28T18:53:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-28T18:53:45Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "startedAt": "2026-11-28T18:53:42Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/melliott18/cshell/actions/runs/46170463319/job/141057473259"
+    }
+  ],
+  "name": "Tests",
+  "status": "completed",
+  "url": "https://github.com/melliott18/cshell/actions/runs/46170463319"
+}

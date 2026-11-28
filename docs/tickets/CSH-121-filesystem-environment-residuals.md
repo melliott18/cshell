@@ -1,6 +1,6 @@
 # CSH-121: Supply remaining filesystem environments after recursive ls qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -112,3 +112,14 @@ No hosted CI, sanitizer or separately hosted native-Linux result is claimed.
 The scoped work is ready for review, with the native broad-run limitation
 explicitly retained and integration dependent on the unmerged CSH-120 stack.
 CSH-122 owns every remaining filesystem contract and all four retained conditions.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #257](https://github.com/melliott18/cshell/pull/257) and
+head `a960541ed3885020bb184c67b5bee7dda46a876f` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

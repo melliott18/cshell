@@ -1,6 +1,6 @@
 # CSH-123: Supply remaining filesystem environments after literal and quoted ls filename qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -106,3 +106,14 @@ were added. See [retained evidence and reproduction](../evidence/csh-123/README.
 No sanitizer, separately hosted native-Linux or hosted CI result is claimed.
 The scoped work is ready for review, pending integration of CSH-122.
 CSH-124 owns every remaining filesystem contract and all four retained conditions.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #261](https://github.com/melliott18/cshell/pull/261) and
+head `7d94d87fd4bec77cada7aae97d1fc96daaade925` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

@@ -1,6 +1,6 @@
 # CSH-125: Supply remaining filesystem environments after ls UTF-8 qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -113,3 +113,14 @@ and cleanup. No allowances or provider changes were introduced. See
 The scoped work is ready for review, pending integration of CSH-124. CSH-126
 owns all remaining contracts and four retained conditions. No sanitizer,
 separately hosted native-Linux or hosted CI result is claimed.
+
+## Integration acceptance: 2026-11-28
+
+Original [PR #265](https://github.com/melliott18/cshell/pull/265) and
+head `330c8c32e1aff794479442225f22c583782ad497` are preserved in
+[aggregate PR #287](https://github.com/melliott18/cshell/pull/287), merged as
+`58207c1d4f0ba486ca1779abfc94f30ec5fd6a95`. The [combined acceptance record](acceptance-review-2026-11-28.md)
+records reviewed scope, source-specific native/Linux ordinary and sanitizer
+validation, strict cleanup, and retained historical failures. This ticket's
+finite increment is complete; broader residual obligations remain owned by
+CSH-135. Completion does not imply general utility-family or POSIX compliance.

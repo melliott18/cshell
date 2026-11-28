@@ -1,0 +1,17 @@
+{
+  "status": "superseded_cancelled",
+  "reason": "Duplicate local full sanitizer run stopped after hosted full and controlled Docker sanitizer jobs passed. Local full run is not claimed passing.",
+  "controlled_utilities": {
+    "passed": 2281,
+    "failed": 0,
+    "gaps": 0
+  },
+  "controlled_permissions": {
+    "passed": 1072,
+    "failed": 0
+  },
+  "hosted_run": 46176357225,
+  "stopped_at_utc": "2026-11-28T19:00:28.885273+00:00",
+  "local_full_exit_status": 143,
+  "owned_container_removed": true
+}

@@ -1,0 +1,357 @@
+{
+  "binary_sha256": "119b1f0d802a960bbc0e6cca1935f163ba1a3213c21de4a364da8386975e03bf",
+  "platform": "macOS-14.8.7-arm64-arm-64bit",
+  "limits": {
+    "case_seconds": 5,
+    "suite_seconds": 600,
+    "output_bytes": 65536
+  },
+  "compiler": "Apple clang version 15.0.0 (clang-1500.3.9.4)\nTarget: arm64-apple-darwin23.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+  "source": {
+    "/Users/mitchell/Projects/cshell/src/ast.c": "3291b111de7bd1d320a3227835515f1556bc1781fd3d13e35de0220d3e14f099",
+    "/Users/mitchell/Projects/cshell/src/stack.c": "b0aa558bdb49d964d16a9ccf664dfb933c07c5aa50572ab4929fdb932517f007",
+    "/Users/mitchell/Projects/cshell/src/utility.c": "717e595e80506b2c8b64913713c7a967d984ce27fbe8a2460da60177e0568dab",
+    "/Users/mitchell/Projects/cshell/src/traps.c": "17893d737520934ddc2e87f120769162a27e3ae1ceca45f9294dfe88307a228c",
+    "/Users/mitchell/Projects/cshell/src/state.c": "a80156ba4764cd5759ef4f7b4a0bb40046af855c3fd57494afff79230fc56ba1",
+    "/Users/mitchell/Projects/cshell/src/execute.c": "a4bfd606ad33bcde15c9eed64d52d39ac360aeb405aaff44a344cc410d6451d4",
+    "/Users/mitchell/Projects/cshell/src/lexer.c": "46e79b1d5a3fe11ddb36e48e44ffe0e92746761964dcc6f12f5f4ec8333c2484",
+    "/Users/mitchell/Projects/cshell/src/pathname.c": "2fcd850994b8715cbd1f64298306c5be554c04bfdf55e0f91ac120f4019468a1",
+    "/Users/mitchell/Projects/cshell/src/arithmetic.c": "363357cc9cd058b67deba9b07f4e3b929cecd484152b4858a319e084d14cbac0",
+    "/Users/mitchell/Projects/cshell/src/quote.c": "ec4fba0a8ffb0168155620178b7aec778e3fc9b9ea097cf5e80166607af9b18b",
+    "/Users/mitchell/Projects/cshell/src/input.c": "e029a1c225f3f9a335a7aece89492825103dc69a4387b984a526bb0f2118fb37",
+    "/Users/mitchell/Projects/cshell/src/main.c": "9f5ba5aa825deac1a2f5301b757476dd50c3410359773bdccba88869e4057fbd",
+    "/Users/mitchell/Projects/cshell/src/invocation.c": "0a02152e17bc302a4235976fe549fdbff18b4593cf96e64223e62d0e89c1bbde",
+    "/Users/mitchell/Projects/cshell/src/jobs.c": "3bc523830082029d418a2a1d7c8efccc29bf5ccf853b0913654b1b4f0d494657",
+    "/Users/mitchell/Projects/cshell/src/prepare.c": "edc11215dfb54eed668cca8b26f755d1308dfc66206daacbf9cdca0eda9d5411",
+    "/Users/mitchell/Projects/cshell/src/redirect.c": "fb20ebb87da3691bd90170078c6b707240a235112c1abb01d07965c9b73864c7",
+    "/Users/mitchell/Projects/cshell/src/alias.c": "f12dfb9647bf37096ff7b2b7ff4a78cb0fee610955af16aa0f5d84aa12cdb7af",
+    "/Users/mitchell/Projects/cshell/src/builtin.c": "f8b6140834111890c2002a469c0716098caaca93bc6a09249f34512547a5c33f",
+    "/Users/mitchell/Projects/cshell/src/parser.c": "19555c938839c9795080b4c664728ddbf868713fc08b110840dc8fab3070549a",
+    "/Users/mitchell/Projects/cshell/src/fields.c": "602fd8de139c6cb455e840927bc17403f6a720e4546233176134f15145a6d8bd",
+    "/Users/mitchell/Projects/cshell/src/expand.c": "3c6dda4e0556e9e5fe67fea47a25cc899480b8a049fa2fe6212d2a8c40ebdbc6",
+    "/Users/mitchell/Projects/cshell/src/character.c": "e954be51f1ed90d1bc75de64fdac2ec6226e556b731fefac9e8e73485a2e75e3"
+  },
+  "results": [
+    {
+      "batch": 16,
+      "name": "16:0:string",
+      "seconds": 5.026437749969773,
+      "errors": [
+        "timeout after 5s (last output at 4.564s; no output for 0.438s; 18 bytes captured; process group killed)",
+        "status: expected 0, got -9",
+        "stdout: expected b'0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n' (38 bytes), got b'0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n' (18 captured bytes)"
+      ]
+    },
+    {
+      "batch": 16,
+      "name": "16:0:file",
+      "seconds": 5.025742708006874,
+      "errors": [
+        "timeout after 5s (last output at 4.590s; no output for 0.412s; 20 bytes captured; process group killed)",
+        "status: expected 0, got -9",
+        "stdout: expected b'0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n' (38 bytes), got b'0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n' (20 captured bytes)"
+      ]
+    },
+    {
+      "batch": 16,
+      "name": "16:0:stdin",
+      "seconds": 5.041437624953687,
+      "errors": [
+        "timeout after 5s (last output at 4.637s; no output for 0.364s; 20 bytes captured; process group killed)",
+        "status: expected 0, got -9",
+        "stdout: expected b'0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n' (38 bytes), got b'0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n' (20 captured bytes)"
+      ]
+    },
+    {
+      "batch": 1,
+      "name": "1:0:string",
+      "seconds": 0.6285368750104681,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:0:file",
+      "seconds": 0.5444263750687242,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:0:stdin",
+      "seconds": 0.5607607079437003,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:1:string",
+      "seconds": 0.5398249590070918,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:1:file",
+      "seconds": 0.5607182079693303,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:1:stdin",
+      "seconds": 0.5492383750388399,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:2:string",
+      "seconds": 0.5379838750232011,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:2:file",
+      "seconds": 0.5417644589906558,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:2:stdin",
+      "seconds": 0.5408021250041202,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:3:string",
+      "seconds": 0.550467082997784,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:3:file",
+      "seconds": 0.5565713329706341,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:3:stdin",
+      "seconds": 0.5601237920345739,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:4:string",
+      "seconds": 0.5383723750710487,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:4:file",
+      "seconds": 0.5339997090632096,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:4:stdin",
+      "seconds": 0.5377639590296894,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:5:string",
+      "seconds": 0.5785990000003949,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:5:file",
+      "seconds": 0.5505372080951929,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:5:stdin",
+      "seconds": 0.541659125010483,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:6:string",
+      "seconds": 0.534222292015329,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:6:file",
+      "seconds": 0.5325675000203773,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:6:stdin",
+      "seconds": 0.5584795420290902,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:7:string",
+      "seconds": 0.5320672079687938,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:7:file",
+      "seconds": 0.5259818750200793,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:7:stdin",
+      "seconds": 0.5297707080608234,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:8:string",
+      "seconds": 0.5234297499991953,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:8:file",
+      "seconds": 0.5283491660375148,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:8:stdin",
+      "seconds": 0.5312266671098769,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:9:string",
+      "seconds": 0.5363435830222443,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:9:file",
+      "seconds": 0.5287426250288263,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:9:stdin",
+      "seconds": 0.5250860840314999,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:10:string",
+      "seconds": 0.5291276249336079,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:10:file",
+      "seconds": 0.5241652919212356,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:10:stdin",
+      "seconds": 0.526599874952808,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:11:string",
+      "seconds": 0.535800207988359,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:11:file",
+      "seconds": 0.5245905409101397,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:11:stdin",
+      "seconds": 0.5407496249536052,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:12:string",
+      "seconds": 0.5440790000138804,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:12:file",
+      "seconds": 0.5305443330435082,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:12:stdin",
+      "seconds": 0.5434017919469625,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:13:string",
+      "seconds": 0.5497758750570938,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:13:file",
+      "seconds": 0.5540280409622937,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:13:stdin",
+      "seconds": 0.5570057911099866,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:14:string",
+      "seconds": 0.5381014159647748,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:14:file",
+      "seconds": 0.5370829160092399,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:14:stdin",
+      "seconds": 0.5502210829872638,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:15:string",
+      "seconds": 0.5454759169369936,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:15:file",
+      "seconds": 0.5263466669712216,
+      "errors": []
+    },
+    {
+      "batch": 1,
+      "name": "1:15:stdin",
+      "seconds": 0.5233319170074537,
+      "errors": []
+    }
+  ],
+  "model": "Controlled 350ms delay per external printf; demonstrates aggregation mechanism, not a reproduction of hosted scheduling.",
+  "wrapper_sha256": "700dca10d8a0f7e858eede5b96ffac7c441b87b1b44dfd4d526171fb38bb4b22",
+  "build_command": "cc -pthread -D_POSIX_C_SOURCE=200809L -Iinclude -std=c99 -Wall -Wextra -Wpedantic -Wshadow -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer src/*.c -o /tmp/cshell-csh054-sanitizer/cshell"
+}
