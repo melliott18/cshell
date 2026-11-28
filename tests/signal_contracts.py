@@ -64,12 +64,13 @@ def main():
         'sub:1\n', status=7)
     # All selected signal-derived statuses are <=255 (128 + host signal).
     # Thus the >256 signal-termination clause has no operands in this policy.
-    # Keep each case below the normal five-second bound even with sanitizer
-    # fork/exec startup under load; each batch still checks every exact status.
-    for start in range(0, 256, 16):
-        add(f'exit operands {start} through {start + 15}',
-            ''.join(f'(exit {n}); printf "%s\\n" "$?"\n' for n in range(start, start + 16)),
-            ''.join(f'{n}\n' for n in range(start, start + 16)))
+    # Each operand is an independent contract. Do not aggregate fork/exec
+    # startup for sixteen operands into one five-second case: hosted Darwin
+    # ASan runs retained correct prefixes while exhausting that shared budget.
+    # Keep the existing per-case and whole-suite limits and every input mode.
+    for operand in range(256):
+        add(f'exit operand {operand}',
+            f'(exit {operand}); printf "%s\\n" "$?"\n', f'{operand}\n')
     add('mixed invalid trap operands continue',
         "trap ':' USR1 CSH_BAD USR2; echo $?; trap -p USR1 CSH_BAD USR2\n",
         "1\ntrap -- ':' USR1\ntrap -- ':' USR2\n",
