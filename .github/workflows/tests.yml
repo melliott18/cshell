@@ -16,8 +16,9 @@ jobs:
   native:
     name: Native (${{ matrix.os }}, ${{ matrix.cc }})
     runs-on: ${{ matrix.os }}
-    # Native macOS continued making progress in sanitizer runtime tests at
-    # 45 minutes. Preserve per-case deadlines and budget the complete job.
+    # Darwin ordinary qualification takes about 32 minutes; sanitizer runtime
+    # prerequisites alone took another 41 minutes before the full host profile.
+    # Preserve per-case deadlines and budget both complete configurations.
     timeout-minutes: ${{ matrix.timeout }}
     strategy:
       fail-fast: false
@@ -28,7 +29,7 @@ jobs:
             timeout: 60
           - os: macos-15
             cc: clang
-            timeout: 90
+            timeout: 150
     env:
       CC: ${{ matrix.cc }}
     steps:
