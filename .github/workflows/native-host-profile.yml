@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - '.github/workflows/native-host-profile.yml'
+      - 'tests/host_text_observer.py'
+      - 'tests/host_text_boundaries.py'
+      - 'tests/test_host_text.py'
   workflow_dispatch:
     inputs:
       scope:
@@ -79,6 +82,7 @@ jobs:
           make -j2 cshell host-profile build/tests/host_ed_faults CFLAGS='-std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-fsanitize=address,undefined'
       - name: Qualify complete text and language tail
         run: |
+          python3 -m unittest discover -s tests -p 'test_host_text.py'
           python3 tests/host_text.py ./cshell --path "$PWD/build/host-profile/bin:$(getconf PATH)" --boundaries --record build/tests/host-text-results.json
           python3 -m unittest discover -s tests -p 'test_host_languages.py'
           python3 tests/host_languages.py ./cshell --path "$PWD/build/host-profile/bin:$(getconf PATH)" --ed-faults build/tests/host_ed_faults --record build/tests/host-languages-profile-results.json --sanitizer
