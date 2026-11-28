@@ -5,6 +5,12 @@ on:
     paths:
       - '.github/workflows/native-host-profile.yml'
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Profile portion to replay
+        type: choice
+        options: [tail, full]
+        default: tail
 
 permissions:
   contents: read
@@ -12,6 +18,7 @@ permissions:
 jobs:
   macos-profile:
     name: Complete macOS sanitizer host profile
+    if: github.event_name == 'workflow_dispatch' && inputs.scope == 'full'
     runs-on: macos-15
     # Replay the complete profile independently of the long runtime prelude.
     # Individual case and harness deadlines remain unchanged.
@@ -42,5 +49,45 @@ jobs:
           name: native-macos-host-profile-sanitizer
           path: |
             build/tests/*.json
+            build/host-profile/manifest.json
+          if-no-files-found: warn
+
+  macos-tail:
+    name: macOS sanitizer text and language tail
+    if: github.event_name != 'workflow_dispatch' || inputs.scope == 'tail'
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      CC: clang
+      ASAN_OPTIONS: halt_on_error=1:detect_leaks=0
+      MallocNanoZone: '0'
+      UBSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install profile dependencies
+        run: |
+          for package in coreutils findutils gettext; do
+            brew list "$package" >/dev/null 2>&1 || brew install "$package"
+          done
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+      - name: Build sanitizer runtime and selected providers
+        run: |
+          make clean
+          make -j2 cshell host-profile build/tests/host_ed_faults CFLAGS='-std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-fsanitize=address,undefined'
+      - name: Qualify complete text and language tail
+        run: |
+          python3 tests/host_text.py ./cshell --path "$PWD/build/host-profile/bin:$(getconf PATH)" --boundaries --record build/tests/host-text-results.json
+          python3 -m unittest discover -s tests -p 'test_host_languages.py'
+          python3 tests/host_languages.py ./cshell --path "$PWD/build/host-profile/bin:$(getconf PATH)" --ed-faults build/tests/host_ed_faults --record build/tests/host-languages-profile-results.json --sanitizer
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: native-macos-profile-tail-sanitizer
+          path: |
+            build/tests/host-text-results.json
+            build/tests/host-languages-profile-results.json
             build/host-profile/manifest.json
           if-no-files-found: warn
