@@ -232,3 +232,5 @@ The [CSH-012 requirement, defect, platform and documentation review](docs/confor
 `make test-host-filesystem-ls-names` checks CSH-122 literal and `-q` C-locale filename rendering, inode/type columns, original-name sorting, preserved objects and cleanup in all four execution modes.
 
 `make test-host-filesystem-ls-output` checks CSH-123 independently armed `ls` stdout errors, preserved private objects and cleanup in all four execution modes.
+
+`make test-host-filesystem-ls-ctime-links` checks CSH-135 measured link and referent change-time sorting, -H/-L selection and exact long fields in all four execution modes. See [CSH-135 evidence](docs/evidence/csh-135/README.md).

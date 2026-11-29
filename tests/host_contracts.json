@@ -60,9 +60,9 @@
       }
     },
     {
-      "ticket": "CSH-135",
-      "path": "docs/tickets/CSH-135-filesystem-environment-residuals.md",
-      "title": "Supply remaining filesystem environments after ls symbolic-link time qualification",
+      "ticket": "CSH-137",
+      "path": "docs/tickets/CSH-137-filesystem-environment-residuals.md",
+      "title": "Supply remaining filesystem environments after ls symbolic-link change-time qualification",
       "utilities": [
         "basename",
         "dirname",

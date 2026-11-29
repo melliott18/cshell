@@ -1,0 +1,11 @@
+[
+  {
+    "argv": [
+      "make",
+      "test-host-profile"
+    ],
+    "status": 0,
+    "seconds": 639.9111486659967,
+    "log": "linux-recovery.log"
+  }
+]

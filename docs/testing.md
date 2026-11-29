@@ -2033,3 +2033,5 @@ CSH-134 supplies 72 ls cases / 288 assertions for symbolic-link modification/acc
 [Native/Linux evidence and reproduction](evidence/csh-134/README.md). Remaining contracts stay with [CSH-135](tickets/CSH-135-filesystem-environment-residuals.md); U-034/U-040 remain partial.
 
 `make test-host-filesystem-ls-time-links` runs the 288 strict focused assertions.
+
+`make test-host-filesystem-ls-ctime-links` checks CSH-135 measured link and referent change-time sorting, -H/-L selection and exact long fields in all four execution modes. See [CSH-135 evidence](evidence/csh-135/README.md).
