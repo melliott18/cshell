@@ -234,3 +234,5 @@ The [CSH-012 requirement, defect, platform and documentation review](docs/confor
 `make test-host-filesystem-ls-output` checks CSH-123 independently armed `ls` stdout errors, preserved private objects and cleanup in all four execution modes.
 
 `make test-host-filesystem-ls-ctime-links` checks CSH-135 measured link and referent change-time sorting, -H/-L selection and exact long fields in all four execution modes. See [CSH-135 evidence](docs/evidence/csh-135/README.md).
+
+`make test-host-filesystem-ls-nanosecond-links` checks exact subsecond symbolic-link/referent time sorting in all four execution modes. See [CSH-137 evidence](docs/evidence/csh-137/README.md).

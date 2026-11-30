@@ -2035,3 +2035,5 @@ CSH-134 supplies 72 ls cases / 288 assertions for symbolic-link modification/acc
 `make test-host-filesystem-ls-time-links` runs the 288 strict focused assertions.
 
 `make test-host-filesystem-ls-ctime-links` checks CSH-135 measured link and referent change-time sorting, -H/-L selection and exact long fields in all four execution modes. See [CSH-135 evidence](evidence/csh-135/README.md).
+
+`make test-host-filesystem-ls-nanosecond-links` selects the CSH-137 exact nanosecond symbolic-link/referent timestamp witnesses. Setup fails if exact timestamps cannot be represented; no precision fallback or provider allowance is used.

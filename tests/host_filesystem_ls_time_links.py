@@ -1,4 +1,4 @@
-"""CSH-134: time sorting uses link or referent timestamps under -H/-L.
+"""CSH-134/137: time sorting uses link or referent timestamps under -H/-L.
 
 Authored link and referent access/modification dates yield distinct orders. Only private
 acyclic file links, C collation and old UTC dates are qualified.
@@ -54,6 +54,15 @@ def cases():
                                    ticket='CSH-134', out='ls-time-links', env={'TZ': 'UTC0'},
                                    ls_time_links=dict(clock=clock, graph=graph, form=form,
                                                       follow=follow, reverse=reverse))
+
+
+def nanosecond_cases():
+    """Keep the CSH-134 day-spaced rows unchanged; add distinct CSH-137 IDs."""
+    for row in cases():
+        row['id'] = row['id'].replace('time-links-', 'nanosecond-links-', 1)
+        row['ticket'] = 'CSH-137'
+        row['ls_time_links']['precision'] = 'nanoseconds'
+        yield row
 
 
 def follows(spec):
@@ -124,15 +133,16 @@ def setup(directory, row):
         raise OSError('time-link account names must be distinct printable ASCII')
     # stat/readlink probes can update link atime. Stamp only after those probes,
     # then use lstat exclusively until the provider runs.
+    scale = 1 if row['ls_time_links'].get('precision') == 'nanoseconds' else DAY
     for name in TIMES['mtime']:
-        stamp(root / name, STAMP + TIMES['atime'][name] * DAY,
-              STAMP + TIMES['mtime'][name] * DAY)
+        stamp(root / name, STAMP + TIMES['atime'][name] * scale,
+              STAMP + TIMES['mtime'][name] * scale)
     before = measurements(root, names)
     timestamps = {name: dict(atime_ns=(root / name).lstat().st_atime_ns,
                              mtime_ns=(root / name).lstat().st_mtime_ns)
                   for name in TIMES['mtime']}
     return dict(spec=row['ls_time_links'], before=before, referents=referents, timestamps=timestamps,
-                entries=entries, owners=owners, groups=groups,
+                timestamp_step_ns=scale, entries=entries, owners=owners, groups=groups,
                 uid=os.getuid(), euid=os.geteuid(), unit_bytes=1024,
                 probe='pre-exec authored bytes/link lengths, lstat metadata/blocks, stat referent identity and exact old UTC timestamps')
 
@@ -155,7 +165,7 @@ def output_matches(environment, output):
         group = str(info['gid']) if numeric else environment['groups'][path]
         fields = [re.escape(stat.filemode(info['mode']).encode()) + rb'[+@.]?',
                   str(info['nlink']).encode(), re.escape(owner.encode()), re.escape(group.encode()),
-                  str(info['size']).encode(), b'Jan', str(2 + TIMES[spec['clock']][path]).encode(), b'2000', (prefix + name).encode()]
+                  str(info['size']).encode(), b'Jan', str(2 if spec.get('precision') == 'nanoseconds' else 2 + TIMES[spec['clock']][path]).encode(), b'2000', (prefix + name).encode()]
         pattern += rb'[ \t]+'.join(fields)
         if not follows(spec):
             pattern += b' -> ' + re.escape(LINKS[name].encode())
