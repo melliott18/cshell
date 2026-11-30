@@ -128,7 +128,7 @@ Privileged provisioning requires an isolated runner; prompts require owned PTYs.
 
 CSH-137 adds 72 ls cases / 288 assertions for one-nanosecond modification/access-time differences on symbolic links and regular referents. Directory entries and reverse-authored operands cross physical/-H/-L selection, equal-time C-name ties, reversal and short/named/numeric long listings. Exact nofollow utime/lstat readback after all traversal probes must establish the authored nanoseconds before provider exec. Long dates remain January 2, 2000 UTC; the sorting oracle requires subsecond order. Exact channels/status, unchanged metadata including ctime and regular-file atime, bytes/link text/entries and cleanup are required. Selected providers are unchanged. Other timestamp resolutions, dangling/cyclic links, arbitrary graphs, clocks/ranges, non-C collation, terminal layouts and resource failures remain open under CSH-137; utility/libc/platform vendors retain implementation ownership.
 
-All remaining entries above retain CSH-137 as their explicit qualification owner. This change does not close full filesystem contracts or change vendor implementation ownership. The branch is stacked on CSH-135 (`15c5b9d`), whose integration remains a merge prerequisite.
+All remaining entries above retain CSH-137 as their explicit qualification owner. This change does not close full filesystem contracts or change vendor implementation ownership. The branch is stacked on CSH-135 (`15c5b9d`), integrated through PR #290 at `c94944b`; the dependency is satisfied.
 
 Validation records: [CSH-137 evidence](../evidence/csh-137/README.md).
 
@@ -151,3 +151,5 @@ command statuses, outputs, effects and cleanup are retained in the evidence.
 All unresolved contracts keep the explicit CSH-137 qualification owner and
 per-utility environment/reason above; vendors retain implementation ownership.
 This bounded implementation is review-ready, not a full POSIX qualification.
+
+CSH-135 was integrated through [PR #290](https://github.com/melliott18/cshell/pull/290) on 2026-11-30. Its merge was incorporated without implementation changes before publishing this branch.
