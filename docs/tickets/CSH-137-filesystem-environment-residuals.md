@@ -144,7 +144,7 @@ Stock full audits retain 1,213 native and 578 Linux failures; stock provider
 audits retain 16 and eight. Exactly 48 native failures are new (-H operand
 nanosecond sorting). The combined evidence verifier preserves every predecessor
 expectation/failure identity and checks exact provenance, nanosecond probes and
-cleanup. No validation retry or allowance was introduced. The 24 ticket tests
+cleanup. No local validation retry or allowance was introduced. The 24 ticket tests
 and offline/live identity checks pass. Full logs, source/build identities,
 command statuses, outputs, effects and cleanup are retained in the evidence.
 
@@ -153,3 +153,9 @@ per-utility environment/reason above; vendors retain implementation ownership.
 This bounded implementation is review-ready, not a full POSIX qualification.
 
 CSH-135 was integrated through [PR #290](https://github.com/melliott18/cshell/pull/290) on 2026-11-30. Its merge was incorporated without implementation changes before publishing this branch.
+
+Hosted publication found that the filesystem job's 20-minute budget expired
+after successful selected qualification and during the final stock-provider
+audit. The workflow budget is now 30 minutes, preserving all per-case limits
+and assertions. The original timeout evidence is retained in the CSH-137
+evidence directory.

@@ -84,7 +84,7 @@ failures. The Linux evidence verifier confirms unchanged predecessor
 expectations and failure identities, exact source/provider hashes, unchanged
 ls binary hash, limits, independently read-back nanoseconds and cleanup. The
 validation container has been removed; fixture and report mounts were each
-limited to 512 MiB. No validation retry was needed.
+limited to 512 MiB. No local validation retry was needed.
 
 Native macOS 14.8.7 arm64 (UID 501/GID 20) completed all 56 required targets
 with status 0. The complete filesystem profile passed 16,611 assertions,
@@ -101,10 +101,26 @@ expectations and failure identities remain unchanged. The combined verifier
 passes for both platforms, including exact coverage, actual source and provider
 hashes, unchanged ls binaries, independent timestamp probes and cleanup.
 Native fixtures are removed; the Linux validation container is removed. No
-validation retry, assertion relaxation or provider change was required.
+local validation retry, assertion relaxation or provider change was required.
 
 The 24 ticket-registry tests and offline/live identity checks pass with 137
 shared reservations. CSH-137 is ready for review on
 `test/CSH-137-filesystem-environments`; CSH-135 remains the integration
 prerequisite. All 21 utility residuals and four original conditions remain
 explicitly open under CSH-137.
+
+## Hosted publication budget
+
+The initial hosted filesystem job on Ubuntu 24.04,
+[run 46483449197 / job 142076620788](https://github.com/melliott18/cshell/actions/runs/46483449197/job/142076620788),
+passed provider build/harness validation and the complete selected filesystem
+qualification. Its full stock audit finished, but the 20-minute job deadline
+interrupted the final stock-provider audit. GitHub explicitly reports that
+the maximum execution time was exceeded. The original job metadata, annotations
+and complete compressed log are retained here as `hosted-linux-initial-*` and
+`hosted-linux-initial.log.gz`.
+
+The filesystem workflow budget is increased from 20 to 30 minutes for both
+platforms. No per-case deadline, fixture assertion, provider or allowance changes.
+The original local evidence remains valid and unchanged; this workflow-only
+change gives the complete selected and stock runs time to retain their reports.
