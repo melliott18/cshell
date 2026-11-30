@@ -1,11 +1,11 @@
 # CSH-135: Supply remaining filesystem environments after ls symbolic-link time qualification
 
-- Status: backlog
+- Status: review
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-134
-- Branch: Assigned when work starts
+- Branch: test/CSH-135-filesystem-environments
 - Issue: [#282](https://github.com/melliott18/cshell/issues/282)
 
 ## Goal
@@ -13,6 +13,24 @@
 Own the individually open contracts after CSH-134. Preserve the existing
 CSH-072/080/084/085/086/087/088/089/090/091 assertions, exact selected-provider provenance and stock
 failures. Utility/libc/platform vendors retain implementation ownership.
+
+## Implementation
+
+Adds `tests/host_filesystem_ls_ctime_links.py` and the focused
+`make test-host-filesystem-ls-ctime-links` target. The 36 cases run directly and
+through all three cshell input modes, giving 144 assertions per platform.
+Independent nofollow utime/lstat ordering distinguishes link and referent change
+times; recent UTC guards, selected long fields and unchanged private objects are
+required. Seven harness regressions cover output, mutation, setup failure,
+coarse clocks, changed clock categories, exec failure, timeout and cleanup.
+
+[CSH-135 evidence](../evidence/csh-135/README.md) records reproduction and results.
+All 21 residual utility contracts and the four original U-040 conditions retain
+explicit open dispositions under [CSH-137](CSH-137-filesystem-environment-residuals.md)
+/ [issue #289](https://github.com/melliott18/cshell/issues/289). The successor was
+reserved through the shared registry. U-034/U-040 remain partial; utility, libc
+and platform vendors retain implementation ownership. Historical evidence,
+selected provider code/pins/flags and stock expectations are unchanged.
 
 ## Individual open dispositions
 
@@ -85,6 +103,13 @@ expectations and stock failure identities remain unchanged; see
 [CSH-134 evidence](../evidence/csh-134/README.md), including the separately
 retained native text-observer failure and unchanged successful retry.
 
+CSH-135 supplies 36 ls cases / 144 assertions for symbolic-link status-change-time sorting on directory entries and reverse-authored operands. Strict nofollow utime/lstat ordering preserves authored access/modification dates while distinguishing physical, -H and -L selection, shared-referent C-name ties and reversal. Short, named and numeric long listings require exact selected fields and measured 1024-byte directory totals. Before/after recent UTC clock guards, unchanged metadata including ctime and regular-file atime, bytes, link texts, entries and cleanup are required. Selected providers are unchanged. Symlink access times may change during traversal. Dangling or cyclic links, other graphs, arbitrary timestamp resolutions, clock changes and boundaries, non-C collation, terminal layouts and resource failures remain unqualified.
+
+CSH-135 retains 24 additional stock Apple ls failures for -H operand
+change-time sorting. The selected GNU provider passes all 144 new assertions on
+both platforms. See [CSH-135 evidence](../evidence/csh-135/README.md) for exact
+provenance, the retained Linux harness failure and unchanged successful retry.
+
 ## Retained conditions
 
 Keep the original CSH-064 evidence and reasons immutable, and preserve the
@@ -97,10 +122,10 @@ CSH-072 bounded witnesses. All four conditions remain open:
 
 ## Acceptance criteria
 
-- [ ] Supply each environment and a clause-derived independent oracle, or retain its explicit open disposition and next owner.
-- [ ] Require zero selected-profile allowances and exact provider/build provenance.
-- [ ] Record native/Linux output, status, effects, setup errors and cleanup separately; distinguish call-site/libc injection, kernel faults and actual filesystem exhaustion.
-- [ ] Update the current section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence.
+- [x] Supply each environment and a clause-derived independent oracle, or retain its explicit open disposition and next owner.
+- [x] Require zero selected-profile allowances and exact provider/build provenance.
+- [x] Record native/Linux output, status, effects, setup errors and cleanup separately; distinguish call-site/libc injection, kernel faults and actual filesystem exhaustion.
+- [x] Update the current section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence.
 
 ## Validation
 
@@ -109,10 +134,45 @@ test-host-filesystem-provider-audit test-host-filesystem-residual
 test-host-filesystem-isolated test-host-filesystem-interactive
 test-host-filesystem-decisions test-host-filesystem-metadata
 test-host-filesystem-recursive test-host-filesystem-path-limits test-host-filesystem-cwd
-test-host-filesystem-creation test-host-filesystem-output test-host-filesystem-cwd-logical test-host-filesystem-magic test-host-filesystem-calendar test-host-filesystem-reference test-host-filesystem-datetime test-host-filesystem-timezone test-host-filesystem-day-rules test-host-filesystem-transition-times test-host-filesystem-magic-strings test-host-filesystem-magic-messages test-host-filesystem-magic-types test-host-filesystem-magic-defaults test-host-filesystem-link-bytes test-host-filesystem-omitted-who test-host-filesystem-parent-graphs test-host-filesystem-removal test-host-filesystem-link-graphs test-host-filesystem-link-permissions test-host-filesystem-touch-permissions test-host-filesystem-touch-current test-host-filesystem-touch-objects test-host-filesystem-ls-blocks test-host-filesystem-ls-totals test-host-filesystem-ls-identity test-host-filesystem-ls-sockets test-host-filesystem-ls-visibility test-host-filesystem-ls-recursive test-host-filesystem-ls-operands test-host-filesystem-ls-names test-host-filesystem-ls-output test-host-filesystem-ls-utf8 test-host-filesystem-ls-stream test-host-filesystem-ls-long test-host-filesystem-ls-modes test-host-filesystem-ls-dates test-host-filesystem-ls-times test-host-filesystem-ls-ctime test-host-filesystem-ls-size test-host-filesystem-ls-size-links test-host-filesystem-ls-time-links` on native macOS and Linux as an unprivileged
+test-host-filesystem-creation test-host-filesystem-output test-host-filesystem-cwd-logical test-host-filesystem-magic test-host-filesystem-calendar test-host-filesystem-reference test-host-filesystem-datetime test-host-filesystem-timezone test-host-filesystem-day-rules test-host-filesystem-transition-times test-host-filesystem-magic-strings test-host-filesystem-magic-messages test-host-filesystem-magic-types test-host-filesystem-magic-defaults test-host-filesystem-link-bytes test-host-filesystem-omitted-who test-host-filesystem-parent-graphs test-host-filesystem-removal test-host-filesystem-link-graphs test-host-filesystem-link-permissions test-host-filesystem-touch-permissions test-host-filesystem-touch-current test-host-filesystem-touch-objects test-host-filesystem-ls-blocks test-host-filesystem-ls-totals test-host-filesystem-ls-identity test-host-filesystem-ls-sockets test-host-filesystem-ls-visibility test-host-filesystem-ls-recursive test-host-filesystem-ls-operands test-host-filesystem-ls-names test-host-filesystem-ls-output test-host-filesystem-ls-utf8 test-host-filesystem-ls-stream test-host-filesystem-ls-long test-host-filesystem-ls-modes test-host-filesystem-ls-dates test-host-filesystem-ls-times test-host-filesystem-ls-ctime test-host-filesystem-ls-size test-host-filesystem-ls-size-links test-host-filesystem-ls-time-links test-host-filesystem-ls-ctime-links` on native macOS and Linux as an unprivileged
 fixture identity. Retain separate nonzero stock `make test-host-filesystem-audit`
 and stock `tests/host_filesystem.py --extended-only --provider-audit` records.
 Add bounded setup/failure/timeout cleanup regressions for new environments.
 Use only private disposable filesystems and credentials. Never fill the host
 volume or use protected mounts; `/dev/full` is not filesystem exhaustion.
 Privileged provisioning requires an isolated runner; prompts require owned PTYs.
+
+## Validation result — 2026-11-28
+
+Selected filesystem profiles pass **16,323 assertions on native macOS 14.8.7
+arm64** (UID 501/GID 20) and **16,395 on Docker Linux arm64/glibc 2.36**
+(UID/GID 10001), with zero failures. All 144 new assertions pass on each platform.
+Both complete filesystem harnesses pass 275 tests; ownership harnesses pass 13.
+General host profiles pass 1,162 assertions with zero gaps. Native text passes
+866 assertions with two existing unavailable capacity witnesses, and native
+languages pass 1,089 assertions. The 24 ticket-registry tests and offline/live
+identity checks pass with 137 shared reservations.
+
+All 55 native Make targets passed in one invocation. The initial Linux command
+returned 2 for the single existing inventory timeout-test failure described below;
+its focused targets and stock audits completed. The unchanged inventory harness
+and the skipped general profile passed through the explicit `make test-host-profile`
+recovery. Original and recovery logs/statuses are retained separately. No source,
+provider, assertion, allowance or limit changes were made between attempts.
+
+Stock full audits retain 1,165 native and 578 Linux failures; stock provider audits
+retain 16 and eight. Exactly 24 native failures are new: -H operand change-time
+sorting. Every predecessor expectation and stock failure identity is preserved.
+The combined verifier passes for both platforms, checking exact case/mode coverage,
+actual source/provider provenance, unchanged ls hashes, limits, independent clock
+and timestamp probes, channel/status results and cleanup. All 187 tracked shell
+and provider source files match the integration baseline recorded in
+`implementation-baseline.json`.
+
+Native fixtures are removed. Both Linux fixture/report tmpfs limits remained
+512 MiB. Validation containers and the temporary recovery image are removed after
+collection. Raw builds and provider manifests are retained; no sanitizer, hosted
+CI or separately hosted native-Linux result is claimed.
+
+CSH-135 is ready for review. CSH-137 / issue #289 owns all 21 remaining utility
+contracts and four retained conditions. U-034/U-040 remain partial.
