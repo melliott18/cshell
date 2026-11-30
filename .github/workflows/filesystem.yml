@@ -19,7 +19,9 @@ jobs:
   filesystem:
     name: Filesystem (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    # The complete selected and stock audits exceeded 20 minutes in CSH-137.
+    # Keep per-case limits strict while allowing both platforms to retain reports.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:

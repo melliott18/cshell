@@ -1,11 +1,11 @@
 # CSH-137: Supply remaining filesystem environments after ls symbolic-link change-time qualification
 
-- Status: backlog
+- Status: review
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-135
-- Branch: Assigned when work starts
+- Branch: `test/CSH-137-filesystem-environments`
 - Issue: [#289](https://github.com/melliott18/cshell/issues/289)
 
 ## Goal
@@ -104,10 +104,10 @@ CSH-072 bounded witnesses. All four conditions remain open:
 
 ## Acceptance criteria
 
-- [ ] Supply each environment and a clause-derived independent oracle, or retain its explicit open disposition and next owner.
-- [ ] Require zero selected-profile allowances and exact provider/build provenance.
-- [ ] Record native/Linux output, status, effects, setup errors and cleanup separately; distinguish call-site/libc injection, kernel faults and actual filesystem exhaustion.
-- [ ] Update the current section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence.
+- [x] Supply each environment and a clause-derived independent oracle, or retain its explicit open disposition and next owner.
+- [x] Require zero selected-profile allowances and exact provider/build provenance.
+- [x] Record native/Linux output, status, effects, setup errors and cleanup separately; distinguish call-site/libc injection, kernel faults and actual filesystem exhaustion.
+- [x] Update the current section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence.
 
 ## Validation
 
@@ -116,10 +116,46 @@ test-host-filesystem-provider-audit test-host-filesystem-residual
 test-host-filesystem-isolated test-host-filesystem-interactive
 test-host-filesystem-decisions test-host-filesystem-metadata
 test-host-filesystem-recursive test-host-filesystem-path-limits test-host-filesystem-cwd
-test-host-filesystem-creation test-host-filesystem-output test-host-filesystem-cwd-logical test-host-filesystem-magic test-host-filesystem-calendar test-host-filesystem-reference test-host-filesystem-datetime test-host-filesystem-timezone test-host-filesystem-day-rules test-host-filesystem-transition-times test-host-filesystem-magic-strings test-host-filesystem-magic-messages test-host-filesystem-magic-types test-host-filesystem-magic-defaults test-host-filesystem-link-bytes test-host-filesystem-omitted-who test-host-filesystem-parent-graphs test-host-filesystem-removal test-host-filesystem-link-graphs test-host-filesystem-link-permissions test-host-filesystem-touch-permissions test-host-filesystem-touch-current test-host-filesystem-touch-objects test-host-filesystem-ls-blocks test-host-filesystem-ls-totals test-host-filesystem-ls-identity test-host-filesystem-ls-sockets test-host-filesystem-ls-visibility test-host-filesystem-ls-recursive test-host-filesystem-ls-operands test-host-filesystem-ls-names test-host-filesystem-ls-output test-host-filesystem-ls-utf8 test-host-filesystem-ls-stream test-host-filesystem-ls-long test-host-filesystem-ls-modes test-host-filesystem-ls-dates test-host-filesystem-ls-times test-host-filesystem-ls-ctime test-host-filesystem-ls-size test-host-filesystem-ls-size-links test-host-filesystem-ls-time-links test-host-filesystem-ls-ctime-links` on native macOS and Linux as an unprivileged
+test-host-filesystem-creation test-host-filesystem-output test-host-filesystem-cwd-logical test-host-filesystem-magic test-host-filesystem-calendar test-host-filesystem-reference test-host-filesystem-datetime test-host-filesystem-timezone test-host-filesystem-day-rules test-host-filesystem-transition-times test-host-filesystem-magic-strings test-host-filesystem-magic-messages test-host-filesystem-magic-types test-host-filesystem-magic-defaults test-host-filesystem-link-bytes test-host-filesystem-omitted-who test-host-filesystem-parent-graphs test-host-filesystem-removal test-host-filesystem-link-graphs test-host-filesystem-link-permissions test-host-filesystem-touch-permissions test-host-filesystem-touch-current test-host-filesystem-touch-objects test-host-filesystem-ls-blocks test-host-filesystem-ls-totals test-host-filesystem-ls-identity test-host-filesystem-ls-sockets test-host-filesystem-ls-visibility test-host-filesystem-ls-recursive test-host-filesystem-ls-operands test-host-filesystem-ls-names test-host-filesystem-ls-output test-host-filesystem-ls-utf8 test-host-filesystem-ls-stream test-host-filesystem-ls-long test-host-filesystem-ls-modes test-host-filesystem-ls-dates test-host-filesystem-ls-times test-host-filesystem-ls-ctime test-host-filesystem-ls-size test-host-filesystem-ls-size-links test-host-filesystem-ls-time-links test-host-filesystem-ls-ctime-links test-host-filesystem-ls-nanosecond-links` on native macOS and Linux as an unprivileged
 fixture identity. Retain separate nonzero stock `make test-host-filesystem-audit`
 and stock `tests/host_filesystem.py --extended-only --provider-audit` records.
 Add bounded setup/failure/timeout cleanup regressions for new environments.
 Use only private disposable filesystems and credentials. Never fill the host
 volume or use protected mounts; `/dev/full` is not filesystem exhaustion.
 Privileged provisioning requires an isolated runner; prompts require owned PTYs.
+
+## Implemented bounded scope
+
+CSH-137 adds 72 ls cases / 288 assertions for one-nanosecond modification/access-time differences on symbolic links and regular referents. Directory entries and reverse-authored operands cross physical/-H/-L selection, equal-time C-name ties, reversal and short/named/numeric long listings. Exact nofollow utime/lstat readback after all traversal probes must establish the authored nanoseconds before provider exec. Long dates remain January 2, 2000 UTC; the sorting oracle requires subsecond order. Exact channels/status, unchanged metadata including ctime and regular-file atime, bytes/link text/entries and cleanup are required. Selected providers are unchanged. Other timestamp resolutions, dangling/cyclic links, arbitrary graphs, clocks/ranges, non-C collation, terminal layouts and resource failures remain open under CSH-137; utility/libc/platform vendors retain implementation ownership.
+
+All remaining entries above retain CSH-137 as their explicit qualification owner. This change does not close full filesystem contracts or change vendor implementation ownership. The branch is stacked on CSH-135 (`15c5b9d`), integrated through PR #290 at `c94944b`; the dependency is satisfied.
+
+Validation records: [CSH-137 evidence](../evidence/csh-137/README.md).
+
+## Validation result — 2026-11-30
+
+All 56 required targets pass on native macOS 14.8.7 arm64 (UID 501/GID 20)
+and Docker Linux arm64/glibc 2.36 (UID/GID 10001). Full selected filesystem
+profiles pass 16,611 and 16,683 assertions respectively, with zero failures.
+All 288 new assertions pass in both the full and focused profiles. Both
+filesystem harnesses pass 279 tests; ownership harnesses pass 13.
+
+Stock full audits retain 1,213 native and 578 Linux failures; stock provider
+audits retain 16 and eight. Exactly 48 native failures are new (-H operand
+nanosecond sorting). The combined evidence verifier preserves every predecessor
+expectation/failure identity and checks exact provenance, nanosecond probes and
+cleanup. No local validation retry or allowance was introduced. The 24 ticket tests
+and offline/live identity checks pass. Full logs, source/build identities,
+command statuses, outputs, effects and cleanup are retained in the evidence.
+
+All unresolved contracts keep the explicit CSH-137 qualification owner and
+per-utility environment/reason above; vendors retain implementation ownership.
+This bounded implementation is review-ready, not a full POSIX qualification.
+
+CSH-135 was integrated through [PR #290](https://github.com/melliott18/cshell/pull/290) on 2026-11-30. Its merge was incorporated without implementation changes before publishing this branch.
+
+Hosted publication found that the filesystem job's 20-minute budget expired
+after successful selected qualification and during the final stock-provider
+audit. The workflow budget is now 30 minutes, preserving all per-case limits
+and assertions. The original timeout evidence is retained in the CSH-137
+evidence directory.

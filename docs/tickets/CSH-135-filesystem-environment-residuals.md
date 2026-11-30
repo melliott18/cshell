@@ -1,6 +1,6 @@
 # CSH-135: Supply remaining filesystem environments after ls symbolic-link time qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -176,3 +176,9 @@ CI or separately hosted native-Linux result is claimed.
 
 CSH-135 is ready for review. CSH-137 / issue #289 owns all 21 remaining utility
 contracts and four retained conditions. U-034/U-040 remain partial.
+
+## Integration — 2026-11-30
+
+Merged through [PR #290](https://github.com/melliott18/cshell/pull/290) at
+`c94944b439e5c2dfa98e67e29c6a4fe3e417b507`, after every hosted check passed.
+CSH-137 retains the unresolved qualification contracts.
