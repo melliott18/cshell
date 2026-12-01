@@ -142,6 +142,7 @@ Foundation, front-end implementation, roadmap maintenance, and test infrastructu
 | [CSH-134](CSH-134-filesystem-environment-residuals.md) | Supply remaining filesystem environments after ls symbolic-link size qualification | [CSH-133](CSH-133-filesystem-environment-residuals.md) | [#280](https://github.com/melliott18/cshell/issues/280) |
 | [CSH-135](CSH-135-filesystem-environment-residuals.md) | Supply remaining filesystem environments after ls symbolic-link time qualification | [CSH-134](CSH-134-filesystem-environment-residuals.md) | [#282](https://github.com/melliott18/cshell/issues/282) |
 | [CSH-137](CSH-137-filesystem-environment-residuals.md) | Supply remaining filesystem environments after ls symbolic-link change-time qualification | [CSH-135](CSH-135-filesystem-environment-residuals.md) | [#289](https://github.com/melliott18/cshell/issues/289) |
+| [CSH-138](CSH-138-ls-sort-precedence.md) | Qualify ls size and time sorting option precedence | [CSH-137](CSH-137-filesystem-environment-residuals.md) | [#292](https://github.com/melliott18/cshell/issues/292) |
 
 ## Child implementation tickets
 

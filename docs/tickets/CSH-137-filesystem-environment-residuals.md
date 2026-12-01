@@ -159,3 +159,9 @@ after successful selected qualification and during the final stock-provider
 audit. The workflow budget is now 30 minutes, preserving all per-case limits
 and assertions. The original timeout evidence is retained in the CSH-137
 evidence directory.
+
+## Bounded continuation
+
+[CSH-138](CSH-138-ls-sort-precedence.md) owns the next bounded `ls -S`/`-t`
+option-precedence matrix. All other residual contracts and per-utility
+environments above remain explicitly owned by CSH-137.

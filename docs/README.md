@@ -102,3 +102,7 @@ retained failing vendor reproducers. Full utility contracts remain open.
 
 The [2026-11-28 stack integration acceptance](tickets/acceptance-review-2026-11-28.md)
 records shared CI repairs, source-specific validation and remaining ticket scope.
+
+[CSH-138 ls sorting precedence](evidence/csh-138/README.md) records the bounded
+size/time option-order witnesses. U-034/U-040 remain partial; all other CSH-137
+filesystem residuals retain their existing ownership.

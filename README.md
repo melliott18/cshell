@@ -236,3 +236,7 @@ The [CSH-012 requirement, defect, platform and documentation review](docs/confor
 `make test-host-filesystem-ls-ctime-links` checks CSH-135 measured link and referent change-time sorting, -H/-L selection and exact long fields in all four execution modes. See [CSH-135 evidence](docs/evidence/csh-135/README.md).
 
 `make test-host-filesystem-ls-nanosecond-links` checks exact subsecond symbolic-link/referent time sorting in all four execution modes. See [CSH-137 evidence](docs/evidence/csh-137/README.md).
+
+`make test-host-filesystem-ls-sort-precedence` checks CSH-138 last-option
+precedence for `ls -S`/`-t` on links and referents, in direct execution and all
+three shell modes. See [CSH-138 evidence](docs/evidence/csh-138/README.md).

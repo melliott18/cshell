@@ -65,6 +65,29 @@ def nanosecond_cases():
         yield row
 
 
+def precedence_cases():
+    """CSH-138: conflicting size/time keys expose the last -S/-t switch."""
+    for switches in ('St', 'tS', 'StS', 'tSt'):
+        for row in cases():
+            spec = row['ls_time_links']
+            if spec['clock'] != 'mtime':
+                continue
+            row['id'] = row['id'].replace('time-links-mtime-', 'sort-precedence-' + switches + '-', 1)
+            row['ticket'] = 'CSH-138'
+            index = row['args'].index('-t')
+            row['args'][index:index + 1] = ['-' + option for option in switches]
+            spec['sort_precedence'] = switches
+            yield row
+
+
+def timestamp_ranks(spec):
+    # The earlier day/nanosecond cases retain their original ranks. New mtime
+    # ranks oppose the size order for BOTH physical links and their referents.
+    if 'sort_precedence' in spec:
+        return dict(mtime=TIMES['atime'], atime=TIMES['atime'])
+    return TIMES
+
+
 def follows(spec):
     return spec['follow'] == 'L' or (spec['follow'] == 'H' and spec['graph'] == 'operands')
 
@@ -74,8 +97,13 @@ def selected_path(spec, name):
 
 
 def ordered_names(spec):
-    ranks = TIMES[spec['clock']]
-    names = sorted(NAMES, key=lambda n: (-ranks[selected_path(spec, n)], n))
+    if spec.get('sort_precedence', '').endswith('S'):
+        keys = {n: len(FILES[LINKS[n].rsplit('/', 1)[1]]) if follows(spec) else len(LINKS[n])
+                for n in NAMES}
+    else:
+        ranks = timestamp_ranks(spec)[spec['clock']]
+        keys = {n: ranks[selected_path(spec, n)] for n in NAMES}
+    names = sorted(NAMES, key=lambda n: (-keys[n], n))
     return list(reversed(names)) if spec['reverse'] else names
 
 
@@ -134,9 +162,10 @@ def setup(directory, row):
     # stat/readlink probes can update link atime. Stamp only after those probes,
     # then use lstat exclusively until the provider runs.
     scale = 1 if row['ls_time_links'].get('precision') == 'nanoseconds' else DAY
+    ranks = timestamp_ranks(row['ls_time_links'])
     for name in TIMES['mtime']:
-        stamp(root / name, STAMP + TIMES['atime'][name] * scale,
-              STAMP + TIMES['mtime'][name] * scale)
+        stamp(root / name, STAMP + ranks['atime'][name] * scale,
+              STAMP + ranks['mtime'][name] * scale)
     before = measurements(root, names)
     timestamps = {name: dict(atime_ns=(root / name).lstat().st_atime_ns,
                              mtime_ns=(root / name).lstat().st_mtime_ns)
@@ -165,7 +194,7 @@ def output_matches(environment, output):
         group = str(info['gid']) if numeric else environment['groups'][path]
         fields = [re.escape(stat.filemode(info['mode']).encode()) + rb'[+@.]?',
                   str(info['nlink']).encode(), re.escape(owner.encode()), re.escape(group.encode()),
-                  str(info['size']).encode(), b'Jan', str(2 if spec.get('precision') == 'nanoseconds' else 2 + TIMES[spec['clock']][path]).encode(), b'2000', (prefix + name).encode()]
+                  str(info['size']).encode(), b'Jan', str(2 if spec.get('precision') == 'nanoseconds' else 2 + timestamp_ranks(spec)[spec['clock']][path]).encode(), b'2000', (prefix + name).encode()]
         pattern += rb'[ \t]+'.join(fields)
         if not follows(spec):
             pattern += b' -> ' + re.escape(LINKS[name].encode())
