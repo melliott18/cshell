@@ -536,3 +536,7 @@ See [CSH-135 evidence](evidence/csh-135/README.md). CSH-137 retains all 21 utili
 CSH-137 adds 72 ls cases / 288 assertions for one-nanosecond modification/access-time differences on symbolic links and regular referents. Directory entries and reverse-authored operands cross physical/-H/-L selection, equal-time C-name ties, reversal and short/named/numeric long listings. Exact nofollow utime/lstat readback after all traversal probes must establish the authored nanoseconds before provider exec. Long dates remain January 2, 2000 UTC; the sorting oracle requires subsecond order. Exact channels/status, unchanged metadata including ctime and regular-file atime, bytes/link text/entries and cleanup are required. Selected providers are unchanged. Other timestamp resolutions, dangling/cyclic links, arbitrary graphs, clocks/ranges, non-C collation, terminal layouts and resource failures remain open under CSH-137; utility/libc/platform vendors retain implementation ownership.
 
 See [CSH-137 evidence](evidence/csh-137/README.md). U-034/U-040 remain partial; all 21 utility residuals and four retained conditions remain explicitly owned by CSH-137.
+
+[CSH-138 ls sorting precedence](evidence/csh-138/README.md) records the bounded
+size/time option-order witnesses. U-034/U-040 remain partial; all other CSH-137
+filesystem residuals retain their existing ownership.
