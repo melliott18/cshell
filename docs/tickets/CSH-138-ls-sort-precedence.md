@@ -1,12 +1,24 @@
 # CSH-138: Qualify ls size and time sorting option precedence
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-137
 - Branch: `test/CSH-138-ls-sort-precedence`
 - Issue: [#292](https://github.com/melliott18/cshell/issues/292)
+
+## Closure and residual handoff — 2026-12-02
+
+Accepted for the documented bounded scope and integrated through
+[PR #293](https://github.com/melliott18/cshell/pull/293) at `35fe3e3`.
+[CSH-139](CSH-139-filesystem-environment-residuals.md) ([#294](https://github.com/melliott18/cshell/issues/294))
+now owns all 21 remaining utility contracts and all four retained U-040
+conditions, including work left by both CSH-137 and CSH-138. Every existing
+per-utility environment, reason, assertion and strict stock failure is retained.
+This explicit handoff supersedes earlier statements below assigning residuals
+to CSH-137. Closure does not establish full filesystem qualification;
+U-034/U-040 remain partial and vendor implementation ownership is unchanged.
 
 ## Goal
 
@@ -16,7 +28,7 @@ Qualify the next bounded portion of CSH-137's remaining ls sorting switches: las
 
 Add 144 cases / 576 assertions crossing -S -t, -t -S, -S -t -S and -t -S -t; directory entries and reverse-authored operands; physical/-H/-L selection; short/named/numeric long listings; and reversal. Author conflicting size and modification-time orders and equal-key C-name ties. Require measured link/referent metadata, exact old UTC dates, 1024-byte directory totals, unchanged objects and cleanup. Use the retained POSIX Issue 8 ls OPTIONS mutually-exclusive-set rule and -S/-t/-r/-H/-L plus STDOUT.
 
-Other sorting interactions (including -u/-c with -S), dangling/cyclic links, arbitrary graphs, timestamp resolutions/boundaries, non-C collation, terminal formatting and resource failures remain unqualified. All other CSH-137 residuals and their per-utility environments remain explicitly owned by CSH-137; this ticket owns only this bounded matrix. Vendor implementation ownership is unchanged.
+Other sorting interactions (including -u/-c with -S), dangling/cyclic links, arbitrary graphs, timestamp resolutions/boundaries, non-C collation, terminal formatting and resource failures remain unqualified. All other CSH-137 residuals and their per-utility environments now belong to CSH-139; this ticket owns only this bounded matrix. Vendor implementation ownership is unchanged.
 
 ## Acceptance criteria
 
@@ -50,5 +62,5 @@ failures, with exactly 96 new Apple -H sorting failures and no selected allowanc
 All cases require cleanup; no validation retry was introduced. No C source or
 provider-source change, sanitizer result, or hosted CI result is claimed.
 
-This ticket is ready for review, not integrated. Other contracts and their
-per-utility environment/reason remain under CSH-137; U-034/U-040 remain partial.
+This ticket is integrated through PR #293. Other contracts and their
+per-utility environment/reason now belong to CSH-139; U-034/U-040 remain partial.

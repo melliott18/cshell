@@ -1,12 +1,24 @@
 # CSH-137: Supply remaining filesystem environments after ls symbolic-link change-time qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-135
 - Branch: `test/CSH-137-filesystem-environments`
 - Issue: [#289](https://github.com/melliott18/cshell/issues/289)
+
+## Closure and residual handoff — 2026-12-02
+
+Accepted for the documented bounded scope and integrated through
+[PR #291](https://github.com/melliott18/cshell/pull/291) at `9539c95`.
+[CSH-139](CSH-139-filesystem-environment-residuals.md) ([#294](https://github.com/melliott18/cshell/issues/294))
+now owns all 21 remaining utility contracts and all four retained U-040
+conditions, including work left by both CSH-137 and CSH-138. Every existing
+per-utility environment, reason, assertion and strict stock failure is retained.
+This explicit handoff supersedes earlier statements below assigning residuals
+to CSH-137. Closure does not establish full filesystem qualification;
+U-034/U-040 remain partial and vendor implementation ownership is unchanged.
 
 ## Goal
 
@@ -164,4 +176,4 @@ evidence directory.
 
 [CSH-138](CSH-138-ls-sort-precedence.md) owns the next bounded `ls -S`/`-t`
 option-precedence matrix. All other residual contracts and per-utility
-environments above remain explicitly owned by CSH-137.
+environments above now belong to CSH-139 through the closure handoff.
