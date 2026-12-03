@@ -240,3 +240,7 @@ The [CSH-012 requirement, defect, platform and documentation review](docs/confor
 `make test-host-filesystem-ls-sort-precedence` checks CSH-138 last-option
 precedence for `ls -S`/`-t` on links and referents, in direct execution and all
 three shell modes. See [CSH-138 evidence](docs/evidence/csh-138/README.md).
+
+`make test-host-filesystem-ls-time-selectors` checks CSH-139 time-selector/sort-key
+interactions on links and referents in all four execution modes. See
+[CSH-139 evidence](docs/evidence/csh-139/README.md).

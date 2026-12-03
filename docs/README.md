@@ -105,4 +105,9 @@ records shared CI repairs, source-specific validation and remaining ticket scope
 
 [CSH-138 ls sorting precedence](evidence/csh-138/README.md) records the bounded
 size/time option-order witnesses. U-034/U-040 remain partial; all remaining filesystem
-residuals now belong to [CSH-139](tickets/CSH-139-filesystem-environment-residuals.md).
+residuals now belong to [CSH-140](tickets/CSH-140-filesystem-environment-residuals.md).
+
+CSH-139 adds the bounded ls time-selector/sort-key matrix and selected GNU
+provider repair. See [CSH-139 evidence](evidence/csh-139/README.md).
+All other filesystem environments remain with [CSH-140](tickets/CSH-140-filesystem-environment-residuals.md);
+U-034/U-040 remain partial.

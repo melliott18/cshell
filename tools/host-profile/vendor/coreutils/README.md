@@ -41,3 +41,14 @@ operands. Existing root protection, traversal, non-interactive shortcuts and
 normal error handling remain in place. This is a local provider repair, not an
 upstream acceptance claim. Both platforms select the same pinned patched source;
 stock Apple/GNU results are retained separately without allowances.
+
+## ls time-selector and sort-key precedence (CSH-139)
+
+`ls-time-selector-sort.patch` makes a later `-u` or `-c` restore time sorting
+when `-t` has been specified and `-S` currently selects size sorting. Issue 8
+ls OPTIONS explicitly makes these selectors compete with `-S` in that case.
+Without `-t`, size sorting is retained. The last `-u`/`-c` still selects the
+long-format timestamp independently of the final sort key. The shared build
+applies this local repair; the manifest records its digest. The upstream 9.7
+archive stays unchanged. This is not an upstream acceptance claim. Apple and
+GNU stock failures are retained as strict failures with no allowances.
