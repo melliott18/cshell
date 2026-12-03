@@ -18,6 +18,7 @@ PY
 tar -xJf "$archive" -C "$source_dir" --strip-components=1
 (cd "$source_dir" && patch -p1 < "$root/tools/host-profile/vendor/coreutils/cp-decline-status.patch")
 (cd "$source_dir" && patch -p1 < "$root/tools/host-profile/vendor/coreutils/rm-parent-prompt.patch")
+(cd "$source_dir" && patch -p1 < "$root/tools/host-profile/vendor/coreutils/ls-time-selector-sort.patch")
 cd "$build_dir"
 "$source_dir/configure" --disable-nls --disable-acl --without-selinux --without-libgmp > configure.log 2>&1 || { tail -80 configure.log; exit 1; }
 # Automake's direct program target omits generated gnulib headers. Build the

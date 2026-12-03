@@ -1,0 +1,34 @@
+--- a/src/ls.c
++++ b/src/ls.c
+@@ -1963,6 +1963,8 @@
+   int hide_control_chars_opt = -1;
+   int quoting_style_opt = -1;
+   int sort_opt = -1;
++  /* POSIX.1-2024: with -t present, a later -c/-u also overrides -S. */
++  bool time_sort_specified = false;
+   ptrdiff_t tabsize_opt = -1;
+   ptrdiff_t width_opt = -1;
+ 
+@@ -1986,6 +1988,8 @@
+           break;
+ 
+         case 'c':
++          if (time_sort_specified && sort_opt == sort_size)
++            sort_opt = sort_time;
+           time_type = time_ctime;
+           explicit_time = true;
+           break;
+@@ -2057,10 +2061,13 @@
+           break;
+ 
+         case 't':
++          time_sort_specified = true;
+           sort_opt = sort_time;
+           break;
+ 
+         case 'u':
++          if (time_sort_specified && sort_opt == sort_size)
++            sort_opt = sort_time;
+           time_type = time_atime;
+           explicit_time = true;
+           break;

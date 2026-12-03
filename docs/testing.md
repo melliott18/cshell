@@ -2041,3 +2041,15 @@ CSH-134 supplies 72 ls cases / 288 assertions for symbolic-link modification/acc
 `make test-host-filesystem-ls-sort-precedence` checks CSH-138 last-option
 precedence for `ls -S`/`-t` on links and referents, in direct execution and all
 three shell modes. See [CSH-138 evidence](evidence/csh-138/README.md).
+
+### ls time-selector/sort-key interactions (CSH-139)
+
+`make test-host-filesystem-ls-time-selectors` checks 576 cases / 2304 assertions
+for sixteen -u/-c/-S/-t sequences, including selectors following -S while -t
+is present, both last-selector orders, size ordering with independent long dates,
+and no-t controls. Private symlinks/referents cross physical/-H/-L selection,
+operands/directory entries, short/named/numeric formats and reversal.
+Pre-exec size and timestamp probes supply the oracle; exact output, unchanged
+objects and cleanup are mandatory. The selected GNU provider has the CSH-139
+source repair; stock mismatches remain strict. See [evidence](evidence/csh-139/README.md)
+for reproduction and residual ownership. U-034/U-040 remain partial.

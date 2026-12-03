@@ -217,7 +217,8 @@ def provision(destination, gnu_bin=None, text_bin=None, catalog_bin=None, cc="cc
         archive_sha256=manifest['executables']['cp']['source']['archive_sha256'],
         configure=manifest['executables']['cp']['source']['configure'],
         build_targets=['src/ls'], log='build/host-coreutils-build/ls.log',
-        scope='unmodified ls from the shared pinned source build')
+        patch_sha256=hashlib.sha256((ROOT / 'tools/host-profile/vendor/coreutils/ls-time-selector-sort.patch').read_bytes()).hexdigest(),
+        scope='CSH-139 ls time-selector/sort-key precedence repair in the shared pinned source build')
     manifest['executables']['touch']['source'] = dict(
         version='GNU coreutils 9.7 + IANA tzcode 2025b',
         coreutils_archive_sha256=manifest['executables']['cp']['source']['archive_sha256'],

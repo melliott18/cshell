@@ -1,0 +1,854 @@
+[
+  {
+    "id": "ls/time-selectors-tSu-operands-1-physical-forward",
+    "mode": "direct",
+    "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html",
+    "expected": {
+      "id": "ls/time-selectors-tSu-operands-1-physical-forward",
+      "utility": "ls",
+      "args": [
+        "-1",
+        "-t",
+        "-S",
+        "-u",
+        "-k",
+        "-d",
+        "time-links/links/delta",
+        "time-links/links/charlie",
+        "time-links/links/bravo",
+        "time-links/links/alpha"
+      ],
+      "stdout": "ls-time-selectors",
+      "stderr": {
+        "hex": ""
+      },
+      "status": 0,
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html",
+      "ticket": "CSH-139",
+      "env": {
+        "TZ": "UTC0"
+      },
+      "ls_selectors": {
+        "graph": "operands",
+        "form": "1",
+        "follow": "physical",
+        "reverse": false,
+        "switches": "tSu"
+      }
+    },
+    "phase": "assertion",
+    "verdict": "FAIL",
+    "ls_selectors_environment": {
+      "spec": {
+        "graph": "operands",
+        "form": "1",
+        "follow": "physical",
+        "reverse": false,
+        "switches": "tSu"
+      },
+      "before": {
+        "targets": {
+          "device": 16777234,
+          "inode": 666792786,
+          "blocks": 0,
+          "size": 160,
+          "mode": 16877,
+          "nlink": 5,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741191196917,
+          "ctime_ns": 1796321741191196917
+        },
+        "links": {
+          "device": 16777234,
+          "inode": 666792787,
+          "blocks": 0,
+          "size": 192,
+          "mode": 16877,
+          "nlink": 6,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741191592459,
+          "ctime_ns": 1796321741191592459
+        },
+        "targets/a": {
+          "device": 16777234,
+          "inode": 666792788,
+          "blocks": 8,
+          "size": 19,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741198824635,
+          "atime_ns": 946857600000000000
+        },
+        "targets/bbbbbbb": {
+          "device": 16777234,
+          "inode": 666792789,
+          "blocks": 8,
+          "size": 3,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741198873885,
+          "atime_ns": 946944000000000000
+        },
+        "targets/ccc": {
+          "device": 16777234,
+          "inode": 666792790,
+          "blocks": 8,
+          "size": 7,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741198850177,
+          "atime_ns": 947030400000000000
+        },
+        "links/alpha": {
+          "device": 16777234,
+          "inode": 666792791,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741198731218
+        },
+        "links/bravo": {
+          "device": 16777234,
+          "inode": 666792792,
+          "blocks": 0,
+          "size": 18,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741198702593
+        },
+        "links/charlie": {
+          "device": 16777234,
+          "inode": 666792793,
+          "blocks": 0,
+          "size": 14,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741198590885
+        },
+        "links/delta": {
+          "device": 16777234,
+          "inode": 666792794,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741198668760
+        }
+      },
+      "referents": {
+        "alpha": {
+          "device": 16777234,
+          "inode": 666792788,
+          "size": 19
+        },
+        "bravo": {
+          "device": 16777234,
+          "inode": 666792789,
+          "size": 3
+        },
+        "charlie": {
+          "device": 16777234,
+          "inode": 666792790,
+          "size": 7
+        },
+        "delta": {
+          "device": 16777234,
+          "inode": 666792788,
+          "size": 19
+        }
+      },
+      "timestamps": {
+        "targets/a": {
+          "atime_ns": 946857600000000000,
+          "mtime_ns": 947030400000000000
+        },
+        "targets/bbbbbbb": {
+          "atime_ns": 946944000000000000,
+          "mtime_ns": 946857600000000000
+        },
+        "targets/ccc": {
+          "atime_ns": 947030400000000000,
+          "mtime_ns": 946944000000000000
+        },
+        "links/alpha": {
+          "atime_ns": 947030400000000000,
+          "mtime_ns": 946857600000000000
+        },
+        "links/bravo": {
+          "atime_ns": 946944000000000000,
+          "mtime_ns": 947030400000000000
+        },
+        "links/charlie": {
+          "atime_ns": 946857600000000000,
+          "mtime_ns": 946944000000000000
+        },
+        "links/delta": {
+          "atime_ns": 947030400000000000,
+          "mtime_ns": 946857600000000000
+        }
+      },
+      "timestamp_step_ns": 86400000000000,
+      "entries": {
+        "targets": [
+          "a",
+          "bbbbbbb",
+          "ccc"
+        ],
+        "links": [
+          "alpha",
+          "bravo",
+          "charlie",
+          "delta"
+        ]
+      },
+      "owners": {
+        "targets": "mitchell",
+        "links": "mitchell",
+        "targets/a": "mitchell",
+        "targets/bbbbbbb": "mitchell",
+        "targets/ccc": "mitchell",
+        "links/alpha": "mitchell",
+        "links/bravo": "mitchell",
+        "links/charlie": "mitchell",
+        "links/delta": "mitchell"
+      },
+      "groups": {
+        "targets": "staff",
+        "links": "staff",
+        "targets/a": "staff",
+        "targets/bbbbbbb": "staff",
+        "targets/ccc": "staff",
+        "links/alpha": "staff",
+        "links/bravo": "staff",
+        "links/charlie": "staff",
+        "links/delta": "staff"
+      },
+      "uid": 501,
+      "euid": 501,
+      "unit_bytes": 1024,
+      "probe": "pre-exec nofollow utime/lstat strict link/referent ctime order, unchanged authored atime/mtime, inode aliases and recent UTC clock guard; authored size, atime, mtime and ctime orders distinguish selector/sort precedence",
+      "ctimes": {
+        "links/charlie": 1796321741198590885,
+        "links/delta": 1796321741198668760,
+        "links/bravo": 1796321741198702593,
+        "links/alpha": 1796321741198731218,
+        "targets/a": 1796321741198824635,
+        "targets/ccc": 1796321741198850177,
+        "targets/bbbbbbb": 1796321741198873885
+      },
+      "clock_before_ns": 1796321741199487000
+    },
+    "invocation": {
+      "stdin": "",
+      "env": {
+        "PATH": "/bin:/usr/bin",
+        "TZ": "UTC0",
+        "LC_ALL": "C"
+      },
+      "args": [
+        "-1",
+        "-t",
+        "-S",
+        "-u",
+        "-k",
+        "-d",
+        "time-links/links/delta",
+        "time-links/links/charlie",
+        "time-links/links/bravo",
+        "time-links/links/alpha"
+      ]
+    },
+    "executable": "/bin/ls",
+    "fixture": "/Users/mitchell/.codex/worktrees/csh-139-ls-time-selectors/cshell/build/csh139-tmp/tmprlnf6mi_/csh-filesystem-23bypevy",
+    "captured": {
+      "status": 0,
+      "stdout": {
+        "hex": "74696d652d6c696e6b732f6c696e6b732f627261766f0a74696d652d6c696e6b732f6c696e6b732f636861726c69650a74696d652d6c696e6b732f6c696e6b732f616c7068610a74696d652d6c696e6b732f6c696e6b732f64656c74610a"
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "capture_errors": []
+    },
+    "ls_selectors_observed": {
+      "measurements": {
+        "targets": {
+          "device": 16777234,
+          "inode": 666792786,
+          "blocks": 0,
+          "size": 160,
+          "mode": 16877,
+          "nlink": 5,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741191196917,
+          "ctime_ns": 1796321741191196917
+        },
+        "links": {
+          "device": 16777234,
+          "inode": 666792787,
+          "blocks": 0,
+          "size": 192,
+          "mode": 16877,
+          "nlink": 6,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741191592459,
+          "ctime_ns": 1796321741191592459
+        },
+        "targets/a": {
+          "device": 16777234,
+          "inode": 666792788,
+          "blocks": 8,
+          "size": 19,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741198824635,
+          "atime_ns": 946857600000000000
+        },
+        "targets/bbbbbbb": {
+          "device": 16777234,
+          "inode": 666792789,
+          "blocks": 8,
+          "size": 3,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741198873885,
+          "atime_ns": 946944000000000000
+        },
+        "targets/ccc": {
+          "device": 16777234,
+          "inode": 666792790,
+          "blocks": 8,
+          "size": 7,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741198850177,
+          "atime_ns": 947030400000000000
+        },
+        "links/alpha": {
+          "device": 16777234,
+          "inode": 666792791,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741198731218
+        },
+        "links/bravo": {
+          "device": 16777234,
+          "inode": 666792792,
+          "blocks": 0,
+          "size": 18,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741198702593
+        },
+        "links/charlie": {
+          "device": 16777234,
+          "inode": 666792793,
+          "blocks": 0,
+          "size": 14,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741198590885
+        },
+        "links/delta": {
+          "device": 16777234,
+          "inode": 666792794,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741198668760
+        }
+      },
+      "clock_after_ns": 1796321741206508000
+    },
+    "actual": {
+      "status": 0,
+      "stdout": {
+        "hex": "74696d652d6c696e6b732f6c696e6b732f627261766f0a74696d652d6c696e6b732f6c696e6b732f636861726c69650a74696d652d6c696e6b732f6c696e6b732f616c7068610a74696d652d6c696e6b732f6c696e6b732f64656c74610a"
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "effects": {}
+    },
+    "errors": [
+      "stdout mismatch"
+    ],
+    "cleanup": true
+  },
+  {
+    "id": "ls/time-selectors-tSu-operands-1-physical-forward",
+    "mode": "direct",
+    "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html",
+    "expected": {
+      "id": "ls/time-selectors-tSu-operands-1-physical-forward",
+      "utility": "ls",
+      "args": [
+        "-1",
+        "-t",
+        "-S",
+        "-u",
+        "-k",
+        "-d",
+        "time-links/links/delta",
+        "time-links/links/charlie",
+        "time-links/links/bravo",
+        "time-links/links/alpha"
+      ],
+      "stdout": "ls-time-selectors",
+      "stderr": {
+        "hex": ""
+      },
+      "status": 0,
+      "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/ls.html",
+      "ticket": "CSH-139",
+      "env": {
+        "TZ": "UTC0"
+      },
+      "ls_selectors": {
+        "graph": "operands",
+        "form": "1",
+        "follow": "physical",
+        "reverse": false,
+        "switches": "tSu"
+      }
+    },
+    "phase": "assertion",
+    "verdict": "FAIL",
+    "ls_selectors_environment": {
+      "spec": {
+        "graph": "operands",
+        "form": "1",
+        "follow": "physical",
+        "reverse": false,
+        "switches": "tSu"
+      },
+      "before": {
+        "targets": {
+          "device": 16777234,
+          "inode": 666792816,
+          "blocks": 0,
+          "size": 160,
+          "mode": 16877,
+          "nlink": 5,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741216784825,
+          "ctime_ns": 1796321741216784825
+        },
+        "links": {
+          "device": 16777234,
+          "inode": 666792817,
+          "blocks": 0,
+          "size": 192,
+          "mode": 16877,
+          "nlink": 6,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741218035160,
+          "ctime_ns": 1796321741218035160
+        },
+        "targets/a": {
+          "device": 16777234,
+          "inode": 666792818,
+          "blocks": 8,
+          "size": 19,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741221066164,
+          "atime_ns": 946857600000000000
+        },
+        "targets/bbbbbbb": {
+          "device": 16777234,
+          "inode": 666792819,
+          "blocks": 8,
+          "size": 3,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741221796540,
+          "atime_ns": 946944000000000000
+        },
+        "targets/ccc": {
+          "device": 16777234,
+          "inode": 666792820,
+          "blocks": 8,
+          "size": 7,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741221087580,
+          "atime_ns": 947030400000000000
+        },
+        "links/alpha": {
+          "device": 16777234,
+          "inode": 666792821,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741221041830
+        },
+        "links/bravo": {
+          "device": 16777234,
+          "inode": 666792822,
+          "blocks": 0,
+          "size": 18,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741221014664
+        },
+        "links/charlie": {
+          "device": 16777234,
+          "inode": 666792823,
+          "blocks": 0,
+          "size": 14,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741220953205
+        },
+        "links/delta": {
+          "device": 16777234,
+          "inode": 666792824,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741220988497
+        }
+      },
+      "referents": {
+        "alpha": {
+          "device": 16777234,
+          "inode": 666792818,
+          "size": 19
+        },
+        "bravo": {
+          "device": 16777234,
+          "inode": 666792819,
+          "size": 3
+        },
+        "charlie": {
+          "device": 16777234,
+          "inode": 666792820,
+          "size": 7
+        },
+        "delta": {
+          "device": 16777234,
+          "inode": 666792818,
+          "size": 19
+        }
+      },
+      "timestamps": {
+        "targets/a": {
+          "atime_ns": 946857600000000000,
+          "mtime_ns": 947030400000000000
+        },
+        "targets/bbbbbbb": {
+          "atime_ns": 946944000000000000,
+          "mtime_ns": 946857600000000000
+        },
+        "targets/ccc": {
+          "atime_ns": 947030400000000000,
+          "mtime_ns": 946944000000000000
+        },
+        "links/alpha": {
+          "atime_ns": 947030400000000000,
+          "mtime_ns": 946857600000000000
+        },
+        "links/bravo": {
+          "atime_ns": 946944000000000000,
+          "mtime_ns": 947030400000000000
+        },
+        "links/charlie": {
+          "atime_ns": 946857600000000000,
+          "mtime_ns": 946944000000000000
+        },
+        "links/delta": {
+          "atime_ns": 947030400000000000,
+          "mtime_ns": 946857600000000000
+        }
+      },
+      "timestamp_step_ns": 86400000000000,
+      "entries": {
+        "targets": [
+          "a",
+          "bbbbbbb",
+          "ccc"
+        ],
+        "links": [
+          "alpha",
+          "bravo",
+          "charlie",
+          "delta"
+        ]
+      },
+      "owners": {
+        "targets": "mitchell",
+        "links": "mitchell",
+        "targets/a": "mitchell",
+        "targets/bbbbbbb": "mitchell",
+        "targets/ccc": "mitchell",
+        "links/alpha": "mitchell",
+        "links/bravo": "mitchell",
+        "links/charlie": "mitchell",
+        "links/delta": "mitchell"
+      },
+      "groups": {
+        "targets": "staff",
+        "links": "staff",
+        "targets/a": "staff",
+        "targets/bbbbbbb": "staff",
+        "targets/ccc": "staff",
+        "links/alpha": "staff",
+        "links/bravo": "staff",
+        "links/charlie": "staff",
+        "links/delta": "staff"
+      },
+      "uid": 501,
+      "euid": 501,
+      "unit_bytes": 1024,
+      "probe": "pre-exec nofollow utime/lstat strict link/referent ctime order, unchanged authored atime/mtime, inode aliases and recent UTC clock guard; authored size, atime, mtime and ctime orders distinguish selector/sort precedence",
+      "ctimes": {
+        "links/charlie": 1796321741220953205,
+        "links/delta": 1796321741220988497,
+        "links/bravo": 1796321741221014664,
+        "links/alpha": 1796321741221041830,
+        "targets/a": 1796321741221066164,
+        "targets/ccc": 1796321741221087580,
+        "targets/bbbbbbb": 1796321741221796540
+      },
+      "clock_before_ns": 1796321741223267000
+    },
+    "invocation": {
+      "stdin": "",
+      "env": {
+        "PATH": "/bin:/usr/bin",
+        "TZ": "UTC0",
+        "LC_ALL": "C"
+      },
+      "args": [
+        "-1",
+        "-t",
+        "-S",
+        "-u",
+        "-k",
+        "-d",
+        "time-links/links/delta",
+        "time-links/links/charlie",
+        "time-links/links/bravo",
+        "time-links/links/alpha"
+      ]
+    },
+    "executable": "/Users/mitchell/.codex/worktrees/csh-138/cshell/build/host-ls",
+    "fixture": "/Users/mitchell/.codex/worktrees/csh-139-ls-time-selectors/cshell/build/csh139-tmp/tmp6u56iekb/csh-filesystem-g4897cmh",
+    "captured": {
+      "status": 0,
+      "stdout": {
+        "hex": "74696d652d6c696e6b732f6c696e6b732f627261766f0a74696d652d6c696e6b732f6c696e6b732f636861726c69650a74696d652d6c696e6b732f6c696e6b732f616c7068610a74696d652d6c696e6b732f6c696e6b732f64656c74610a"
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "capture_errors": []
+    },
+    "ls_selectors_observed": {
+      "measurements": {
+        "targets": {
+          "device": 16777234,
+          "inode": 666792816,
+          "blocks": 0,
+          "size": 160,
+          "mode": 16877,
+          "nlink": 5,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741216784825,
+          "ctime_ns": 1796321741216784825
+        },
+        "links": {
+          "device": 16777234,
+          "inode": 666792817,
+          "blocks": 0,
+          "size": 192,
+          "mode": 16877,
+          "nlink": 6,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 1796321741218035160,
+          "ctime_ns": 1796321741218035160
+        },
+        "targets/a": {
+          "device": 16777234,
+          "inode": 666792818,
+          "blocks": 8,
+          "size": 19,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741221066164,
+          "atime_ns": 946857600000000000
+        },
+        "targets/bbbbbbb": {
+          "device": 16777234,
+          "inode": 666792819,
+          "blocks": 8,
+          "size": 3,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741221796540,
+          "atime_ns": 946944000000000000
+        },
+        "targets/ccc": {
+          "device": 16777234,
+          "inode": 666792820,
+          "blocks": 8,
+          "size": 7,
+          "mode": 33184,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741221087580,
+          "atime_ns": 947030400000000000
+        },
+        "links/alpha": {
+          "device": 16777234,
+          "inode": 666792821,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741221041830
+        },
+        "links/bravo": {
+          "device": 16777234,
+          "inode": 666792822,
+          "blocks": 0,
+          "size": 18,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 947030400000000000,
+          "ctime_ns": 1796321741221014664
+        },
+        "links/charlie": {
+          "device": 16777234,
+          "inode": 666792823,
+          "blocks": 0,
+          "size": 14,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946944000000000000,
+          "ctime_ns": 1796321741220953205
+        },
+        "links/delta": {
+          "device": 16777234,
+          "inode": 666792824,
+          "blocks": 0,
+          "size": 12,
+          "mode": 41453,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "mtime_ns": 946857600000000000,
+          "ctime_ns": 1796321741220988497
+        }
+      },
+      "clock_after_ns": 1796321741295351000
+    },
+    "actual": {
+      "status": 0,
+      "stdout": {
+        "hex": "74696d652d6c696e6b732f6c696e6b732f627261766f0a74696d652d6c696e6b732f6c696e6b732f636861726c69650a74696d652d6c696e6b732f6c696e6b732f616c7068610a74696d652d6c696e6b732f6c696e6b732f64656c74610a"
+      },
+      "stderr": {
+        "hex": ""
+      },
+      "effects": {}
+    },
+    "errors": [
+      "stdout mismatch"
+    ],
+    "cleanup": true
+  }
+]
