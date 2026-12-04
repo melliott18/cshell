@@ -57,6 +57,7 @@ import host_filesystem_ls_ctime as ls_ctime
 import host_filesystem_ls_time_links as ls_time_links
 import host_filesystem_ls_ctime_links as ls_ctime_links
 import host_filesystem_ls_selectors as ls_selectors
+import host_filesystem_ls_dangling as ls_dangling
 import host_filesystem_ls_size_links as ls_size_links
 import host_filesystem_ls_size as ls_size
 import host_filesystem_output as output_cases
@@ -114,6 +115,8 @@ def stdout_matches(expected, output, directory, cwd, row):
 
 
 def stderr_matches(row, output, provider=None):
+    if row['stderr'] == 'ls-dangling-diagnostics':
+        return ls_dangling.diagnostics_match(row, output, provider)
     if row['stderr'] == 'path-limit-diagnostics':
         return path_limits.diagnostics_match(row, output)
     if row['stderr'] == 'dd-records':
@@ -239,6 +242,9 @@ def run_case(binary, providers, search_path, row, mode, fixture_root, utf8, time
         ls_names_environment = ls_names.setup(directory, row)
         if ls_names_environment is not None:
             record['ls_names_environment'] = serial(ls_names_environment)
+        ls_dangling_environment = ls_dangling.setup(directory, row)
+        if ls_dangling_environment is not None:
+            record['ls_dangling_environment'] = serial(ls_dangling_environment)
         ls_operands_environment = ls_operands.setup(directory, row)
         if ls_operands_environment is not None:
             record['ls_operands_environment'] = serial(ls_operands_environment)
@@ -500,6 +506,10 @@ def run_case(binary, providers, search_path, row, mode, fixture_root, utf8, time
         errors.extend(names_errors)
         if names_observed is not None:
             record['ls_names_observed'] = names_observed
+        dangling_errors, dangling_observed = ls_dangling.verify(directory, ls_dangling_environment)
+        errors.extend(dangling_errors)
+        if dangling_observed is not None:
+            record['ls_dangling_observed'] = dangling_observed
         operands_errors, operands_observed = ls_operands.verify(directory, ls_operands_environment)
         errors.extend(operands_errors)
         if operands_observed is not None:
@@ -573,7 +583,8 @@ def run_case(binary, providers, search_path, row, mode, fixture_root, utf8, time
         errors.extend(effects)
         if not match(row['status'], status):
             errors.append('status mismatch')
-        stdout_ok = (ls_selectors.output_matches(ls_selectors_environment, output['stdout'])
+        stdout_ok = (ls_dangling.output_matches(ls_dangling_environment, output['stdout'])
+                     if row['stdout'] == 'ls-dangling' else ls_selectors.output_matches(ls_selectors_environment, output['stdout'])
                      if row['stdout'] == 'ls-time-selectors' else ls_ctime_links.output_matches(ls_ctime_links_environment, output['stdout'])
                      if row['stdout'] == 'ls-ctime-links' else ls_time_links.output_matches(ls_time_links_environment, output['stdout'])
                      if row['stdout'] == 'ls-time-links' else ls_size_links.output_matches(ls_size_links_environment, output['stdout'])
@@ -635,6 +646,7 @@ def main():
     parser.add_argument('--audit', action='store_true')
     parser.add_argument('--sanitizer', action='store_true')
     parser.add_argument('--provider-audit', action='store_true', help='Require cycle/archive/fault provider contracts; all are mandatory in the selected profile')
+    parser.add_argument('--ls-dangling-only', action='store_true', help='Select CSH-140 dangling link listings and errors')
     parser.add_argument('--ls-time-selectors-only', action='store_true', help='Select CSH-139 ls time-selector/sort-key interactions')
     parser.add_argument('--ls-sort-precedence-only', action='store_true', help='Select CSH-138 ls size/time sorting option precedence')
     parser.add_argument('--ls-nanosecond-links-only', action='store_true', help='Select CSH-137 ls symlink nanosecond sorting')
@@ -705,7 +717,9 @@ def main():
             pass
     locale.setlocale(locale.LC_CTYPE, previous)
     rows = [row for row in extended_cases() if args.provider_audit or not row.get('provider_audit')]
-    if args.ls_time_selectors_only:
+    if args.ls_dangling_only:
+        rows = list(ls_dangling.cases())
+    elif args.ls_time_selectors_only:
         rows = list(ls_selectors.cases())
     elif args.ls_sort_precedence_only:
         rows = list(ls_time_links.precedence_cases())
@@ -816,7 +830,7 @@ def main():
     elif args.remaining_only:
         rows = list(remaining_cases())
     elif not args.extended_only:
-        rows = list(cases()) + list(terminal_cases()) + (list(audit_cases()) if args.audit else []) + rows + list(remaining_cases()) + list(residual.cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases()) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases()) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases())
+        rows = list(cases()) + list(terminal_cases()) + (list(audit_cases()) if args.audit else []) + rows + list(remaining_cases()) + list(residual.cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases()) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases()) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases()) + list(ls_dangling.cases())
     records = []
     for row in rows:
         for mode in row.get('modes', ('direct', 'string', 'file', 'stdin')):
@@ -826,8 +840,8 @@ def main():
             if record['verdict'] != 'PASS':
                 print(json.dumps(record), flush=True)
     totals = {key: sum(r['verdict'] == key for r in records) for key in ('PASS', 'FAIL')}
-    result = dict(ticket='CSH-139', predecessor='CSH-138', scope='bounded subset plus required-contract audit' if args.audit else 'bounded subset',
-                  full_contracts_qualified=False, selection='ls-time-selectors' if args.ls_time_selectors_only else 'ls-sort-precedence' if args.ls_sort_precedence_only else 'ls-nanosecond-links' if args.ls_nanosecond_links_only else 'ls-ctime-links' if args.ls_ctime_links_only else 'ls-time-links' if args.ls_time_links_only else 'ls-size-links' if args.ls_size_links_only else 'ls-size' if args.ls_size_only else 'ls-ctime' if args.ls_ctime_only else 'ls-times' if args.ls_times_only else 'ls-dates' if args.ls_dates_only else 'ls-modes' if args.ls_modes_only else 'ls-long' if args.ls_long_only else 'ls-stream' if args.ls_stream_only else 'ls-utf8' if args.ls_utf8_only else 'ls-output' if args.ls_output_only else 'ls-names' if args.ls_names_only else 'ls-operands' if args.ls_operands_only else 'ls-recursive' if args.ls_recursive_only else 'ls-visibility' if args.ls_visibility_only else 'ls-sockets' if args.ls_sockets_only else 'ls-identity' if args.ls_identity_only else 'ls-totals' if args.ls_totals_only else 'ls-blocks' if args.ls_blocks_only else 'touch-objects' if args.touch_objects_only else 'touch-current' if args.touch_current_only else 'touch-permissions' if args.touch_permissions_only else 'link-permissions' if args.link_permissions_only else 'link-graphs' if args.link_graphs_only else 'removal' if args.removal_only else 'parent-graphs' if args.parent_graphs_only else 'omitted-who' if args.omitted_who_only else 'link-bytes' if args.link_bytes_only else 'magic-defaults' if args.magic_defaults_only else 'magic-types' if args.magic_types_only else 'magic-messages' if args.magic_messages_only else 'magic-strings' if args.magic_strings_only else 'transition-times' if args.transition_times_only else 'day-rules' if args.day_rules_only else 'timezone' if args.timezone_only else 'datetime' if args.datetime_only else 'reference' if args.reference_only else 'calendar' if args.calendar_only else 'magic' if args.magic_only else 'cwd-logical' if args.cwd_logical_only else 'output' if args.output_only else 'creation' if args.creation_only else 'cwd' if args.cwd_only else 'path-limits' if args.path_limits_only else 'recursive' if args.recursive_only else 'metadata' if args.metadata_only else 'decisions' if args.decisions_only else 'interactive' if args.interactive_only else 'isolated' if args.isolated_only else 'residual' if args.residual_only else 'remaining' if args.remaining_only else 'extensions' if args.extended_only else 'full declared subset', provider_audit=args.provider_audit,
+    result = dict(ticket='CSH-140', predecessor='CSH-139', scope='bounded subset plus required-contract audit' if args.audit else 'bounded subset',
+                  full_contracts_qualified=False, selection='ls-dangling' if args.ls_dangling_only else 'ls-time-selectors' if args.ls_time_selectors_only else 'ls-sort-precedence' if args.ls_sort_precedence_only else 'ls-nanosecond-links' if args.ls_nanosecond_links_only else 'ls-ctime-links' if args.ls_ctime_links_only else 'ls-time-links' if args.ls_time_links_only else 'ls-size-links' if args.ls_size_links_only else 'ls-size' if args.ls_size_only else 'ls-ctime' if args.ls_ctime_only else 'ls-times' if args.ls_times_only else 'ls-dates' if args.ls_dates_only else 'ls-modes' if args.ls_modes_only else 'ls-long' if args.ls_long_only else 'ls-stream' if args.ls_stream_only else 'ls-utf8' if args.ls_utf8_only else 'ls-output' if args.ls_output_only else 'ls-names' if args.ls_names_only else 'ls-operands' if args.ls_operands_only else 'ls-recursive' if args.ls_recursive_only else 'ls-visibility' if args.ls_visibility_only else 'ls-sockets' if args.ls_sockets_only else 'ls-identity' if args.ls_identity_only else 'ls-totals' if args.ls_totals_only else 'ls-blocks' if args.ls_blocks_only else 'touch-objects' if args.touch_objects_only else 'touch-current' if args.touch_current_only else 'touch-permissions' if args.touch_permissions_only else 'link-permissions' if args.link_permissions_only else 'link-graphs' if args.link_graphs_only else 'removal' if args.removal_only else 'parent-graphs' if args.parent_graphs_only else 'omitted-who' if args.omitted_who_only else 'link-bytes' if args.link_bytes_only else 'magic-defaults' if args.magic_defaults_only else 'magic-types' if args.magic_types_only else 'magic-messages' if args.magic_messages_only else 'magic-strings' if args.magic_strings_only else 'transition-times' if args.transition_times_only else 'day-rules' if args.day_rules_only else 'timezone' if args.timezone_only else 'datetime' if args.datetime_only else 'reference' if args.reference_only else 'calendar' if args.calendar_only else 'magic' if args.magic_only else 'cwd-logical' if args.cwd_logical_only else 'output' if args.output_only else 'creation' if args.creation_only else 'cwd' if args.cwd_only else 'path-limits' if args.path_limits_only else 'recursive' if args.recursive_only else 'metadata' if args.metadata_only else 'decisions' if args.decisions_only else 'interactive' if args.interactive_only else 'isolated' if args.isolated_only else 'residual' if args.residual_only else 'remaining' if args.remaining_only else 'extensions' if args.extended_only else 'full declared subset', provider_audit=args.provider_audit,
                   unavailable_capabilities=[] if platform.system() == 'Linux' else ['Linux virtual-device ENOSPC'],
                   path=args.path, providers=providers, platform=platform.platform(),
                   libc=platform.libc_ver(), utf8_locale=utf8, uid=os.getuid(), gid=os.getgid(), groups=os.getgroups(),

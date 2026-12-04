@@ -5,7 +5,7 @@
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-139
-- Branch: Assigned when implementation starts
+- Branch: `test/CSH-140-ls-dangling-links`
 - Issue: [#296](https://github.com/melliott18/cshell/issues/296)
 
 ## Goal
@@ -17,14 +17,26 @@ resolve this dependency. U-034/U-040 remain partial. Utility/libc/platform
 vendors retain implementation ownership. Preserve all predecessor assertions,
 provider/build provenance, strict stock failures and historical evidence.
 
-## Next bounded implementation
+## Bounded implementation
 
-Prioritize dangling symbolic links in ls operand and directory-entry listings,
-physical/-H/-L behavior, diagnostics and continuation. Establish the exact
-clause-derived matrix and independent lstat/stat error probes first; include
-C-name ordering, long fields, direct execution and all three shell modes.
-This is planned scope, not existing qualification. Other permutations, graphs,
-locales and resource environments remain explicitly unqualified.
+Implementation proceeds in a separate worktree stacked on CSH-139 commit
+`6d1601e`. The ticket remains blocked for acceptance until CSH-139 integrates;
+this work does not merge or close its prerequisite.
+
+The new `test-host-filesystem-ls-dangling` target supplies 180 cases / 720
+assertions for missing-final, missing-prefix and chained dangling links with
+valid file/link controls. Operand and directory-entry lists cross physical,
+-H, -L, -H -L and -L -H selection, inode/short and named/numeric long formats,
+plain/-F/-p indicators and reversal. Kernel probes establish ENOENT and link
+versus referent identity independently of the provider. See the
+[evidence and clause matrix](../evidence/csh-140/README.md).
+
+Error-row placeholders, failed-operand omission and continued error output are
+explicit selected-provider policies; they are not POSIX-prescribed output
+bytes. Other errors, graphs, cycles, locales and resources remain open. All
+21 residual contracts and four retained conditions remain owned here. A
+successor must be reserved and linked before eventual closure, after the
+prerequisite and bounded implementation have been accepted.
 
 ## Individual open dispositions
 
@@ -68,16 +80,15 @@ All four conditions remain open:
 
 ## Acceptance criteria
 
-- [ ] Supply the next bounded environment and a clause-derived independent oracle; retain each other open contract's environment, reason and successor owner.
-- [ ] Require zero selected-profile allowances, exact provider/build provenance and unchanged predecessor expectations/failure identities.
-- [ ] Record native macOS and unprivileged Linux commands, channels/status, effects, setup errors and cleanup; retain unsuccessful attempts.
-- [ ] Update the section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence or claiming full qualification.
+- [x] Supply the next bounded environment and a clause-derived independent oracle; retain each other open contract's environment, reason and successor owner.
+- [x] Require zero selected-profile allowances, exact provider/build provenance and unchanged predecessor expectations/failure identities.
+- [x] Record native macOS and unprivileged Linux commands, channels/status, effects, setup errors and cleanup; retain unsuccessful attempts.
+- [x] Update the section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence or claiming full qualification.
 - [ ] Before closing, reserve and link a successor through the shared registry, transfer all remaining contracts, and align Markdown and GitHub lifecycle state.
 
 ## Validation
 
-Run every selected target in `docs/evidence/csh-139/validate.py`, plus the new
-focused target, on native macOS and unprivileged Linux. Retain separate nonzero
+Run all 59 selected targets in `docs/evidence/csh-140/validate.py` on native macOS and unprivileged Linux. Retain separate nonzero
 stock `make test-host-filesystem-audit` and stock
 `tests/host_filesystem.py --extended-only --provider-audit` records.
 Add setup/failure/timeout cleanup regressions. Require unchanged predecessor
@@ -89,6 +100,30 @@ Run `make test-tickets` and `python3 tools/tickets.py check --live` before publi
 ## Handoff boundary
 
 The current per-utility ledger and section map preserve the complete remaining
-environments and reasons. This reservation adds no behavioral qualification.
+environments and reasons. The bounded implementation and its validation are recorded separately; no full-contract qualification is claimed.
 CSH-139's evidence must pass before its bounded result is accepted; this ticket
 cannot become ready until CSH-139 integrates. Historical evidence is immutable.
+
+## Implementation validation record
+
+The separate worktree adds 180 dangling-link cases / 720 assertions. Both
+focused targets pass; selected filesystem profiles pass 20,211 native macOS
+and 20,283 unprivileged Linux assertions with zero allowances. All 59 native
+selected targets pass. Linux completes every required recipe after an
+unchanged retry of one inherited immediate PID-reaping assertion and a
+rebuild of tmpfs-only test helpers omitted from the container snapshot.
+Original failures, nonzero statuses, recovery commands and helper hashes are
+retained; no source, provider, expectation or deadline was relaxed.
+
+The combined evidence verifier passes unchanged predecessor expectations and
+stock failure identities, exact provenance and cleanup. Stock full/provider
+audits retain 2,589/16 native and 1,154/eight Linux failures. The 293-test native
+harness, 292 initial Linux tests plus its one unchanged retry, six focused
+tests, ownership/section-map tests, 24 ticket tests and live identity checks
+pass. See [complete evidence](../evidence/csh-140/README.md) for commands,
+platforms, policy boundaries and unsuccessful attempts.
+
+Implementation is ready for stacked review; acceptance remains blocked by
+CSH-139 integration. The ticket remains open, owns every residual and cannot
+close before a reserved successor handoff. Hosted CI and sanitizer validation
+are not claimed by this local evidence.

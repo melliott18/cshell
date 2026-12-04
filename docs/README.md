@@ -111,3 +111,6 @@ CSH-139 adds the bounded ls time-selector/sort-key matrix and selected GNU
 provider repair. See [CSH-139 evidence](evidence/csh-139/README.md).
 All other filesystem environments remain with [CSH-140](tickets/CSH-140-filesystem-environment-residuals.md);
 U-034/U-040 remain partial.
+
+CSH-140 adds bounded dangling-link ls listings, independently probed ENOENT,
+link-following precedence and continued error output. See [CSH-140 evidence](evidence/csh-140/README.md).
