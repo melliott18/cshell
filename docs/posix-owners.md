@@ -137,3 +137,10 @@ The [current CSH-012 acceptance review](conformance-acceptance-review.md) record
 completed scoped tickets and the remaining milestone gates. Qualification
 ownership does not replace the original implementation owners in the table,
 promote U-034–U-037/U-040, or close the system-wide utility obligation.
+
+CSH-140 adds bounded dangling-link ls witnesses: 180 cases / 720 assertions
+cover missing-final/prefix and chained links, physical/-H/-L selection and
+precedence, C-name order, exact long fields, diagnostics and continuation.
+Error-row rendering is selected-provider policy. U-034/U-040 remain partial;
+all 21 residual contracts and four retained conditions retain CSH-140 ownership.
+Acceptance depends on CSH-139 integration. See [CSH-140 evidence](evidence/csh-140/README.md).

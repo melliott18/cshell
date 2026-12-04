@@ -2053,3 +2053,7 @@ Pre-exec size and timestamp probes supply the oracle; exact output, unchanged
 objects and cleanup are mandatory. The selected GNU provider has the CSH-139
 source repair; stock mismatches remain strict. See [evidence](evidence/csh-139/README.md)
 for reproduction and residual ownership. U-034/U-040 remain partial.
+
+`make test-host-filesystem-ls-dangling` checks independently probed dangling
+symlinks, link-following precedence, diagnostics and continuation in direct
+execution and all three shell modes. See [CSH-140 evidence](evidence/csh-140/README.md).

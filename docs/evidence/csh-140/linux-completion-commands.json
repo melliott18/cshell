@@ -1,0 +1,97 @@
+[
+  {
+    "argv": [
+      "make",
+      "build/tests/host_utility_helper",
+      "build/tests/host_printf_faults",
+      "build/tests/host_ed_faults",
+      "build/tests/host_paths_faults"
+    ],
+    "status": 0,
+    "seconds": 1.6742799590574577,
+    "log": "linux-completion-0.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_utilities.py",
+      "./cshell",
+      "build/tests/host_utility_helper",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--locale-path",
+      "/work/build/host-profile/locales-ce4eacced6b146dfab1c2dd984cfef78",
+      "--strict-gaps",
+      "--boundaries",
+      "--printf-faults",
+      "build/tests/host_printf_faults",
+      "--record",
+      "build/tests/host-profile-results.json"
+    ],
+    "status": 0,
+    "seconds": 6.270221169106662,
+    "log": "linux-completion-1.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--audit",
+      "--provider-audit",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--record",
+      "build/tests/host-filesystem-profile.json"
+    ],
+    "status": 0,
+    "seconds": 193.6008540459443,
+    "log": "linux-completion-2.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_text.py",
+      "./cshell",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--boundaries",
+      "--record",
+      "build/tests/host-text-results.json"
+    ],
+    "status": 0,
+    "seconds": 9.22276100399904,
+    "log": "linux-completion-3.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_host_languages.py"
+    ],
+    "status": 0,
+    "seconds": 4.900553503073752,
+    "log": "linux-completion-4.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_languages.py",
+      "./cshell",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--ed-faults",
+      "build/tests/host_ed_faults",
+      "--record",
+      "build/tests/host-languages-profile-results.json"
+    ],
+    "status": 0,
+    "seconds": 10.094306380022317,
+    "log": "linux-completion-5.log"
+  }
+]

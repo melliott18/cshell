@@ -545,3 +545,10 @@ CSH-139 adds the bounded ls time-selector/sort-key matrix and selected GNU
 provider repair. See [CSH-139 evidence](evidence/csh-139/README.md).
 All other filesystem environments remain with [CSH-140](tickets/CSH-140-filesystem-environment-residuals.md);
 U-034/U-040 remain partial.
+
+CSH-140 adds bounded dangling-link ls witnesses: 180 cases / 720 assertions
+cover missing-final/prefix and chained links, physical/-H/-L selection and
+precedence, C-name order, exact long fields, diagnostics and continuation.
+Error-row rendering is selected-provider policy. U-034/U-040 remain partial;
+all 21 residual contracts and four retained conditions retain CSH-140 ownership.
+Acceptance depends on CSH-139 integration. See [CSH-140 evidence](evidence/csh-140/README.md).
