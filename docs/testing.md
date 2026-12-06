@@ -2057,3 +2057,5 @@ for reproduction and residual ownership. U-034/U-040 remain partial.
 `make test-host-filesystem-ls-dangling` checks independently probed dangling
 symlinks, link-following precedence, diagnostics and continuation in direct
 execution and all three shell modes. See [CSH-140 evidence](evidence/csh-140/README.md).
+
+`make test-host-filesystem-ls-cyclic` checks CSH-141 self and mutual symbolic-link cycles, independent ELOOP probes, physical metadata and selected-provider error continuation in all four execution modes. See [CSH-141 evidence](evidence/csh-141/README.md).

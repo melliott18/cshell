@@ -1,0 +1,304 @@
+[
+    {
+        "Id": "63f5e6dd1086f92db99f8915b088a03fea95cb9a9709e7be85bf1633d1f531ac",
+        "Created": "2026-12-06T22:31:40.519531136Z",
+        "Path": "python3",
+        "Args": [
+            "docs/evidence/csh-141/validate.py",
+            "linux"
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 1,
+            "Error": "",
+            "StartedAt": "2026-12-06T22:31:41.133494928Z",
+            "FinishedAt": "2026-12-06T23:15:06.389319092Z"
+        },
+        "Image": "sha256:78737251d7b568e1b88cfdb03050e7417859381091358b85600a85376c53a817",
+        "ResolvConfPath": "/var/lib/docker/containers/63f5e6dd1086f92db99f8915b088a03fea95cb9a9709e7be85bf1633d1f531ac/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/63f5e6dd1086f92db99f8915b088a03fea95cb9a9709e7be85bf1633d1f531ac/hostname",
+        "HostsPath": "/var/lib/docker/containers/63f5e6dd1086f92db99f8915b088a03fea95cb9a9709e7be85bf1633d1f531ac/hosts",
+        "LogPath": "/var/lib/docker/containers/63f5e6dd1086f92db99f8915b088a03fea95cb9a9709e7be85bf1633d1f531ac/63f5e6dd1086f92db99f8915b088a03fea95cb9a9709e7be85bf1633d1f531ac-json.log",
+        "Name": "/cshell-csh141-validation",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "Tmpfs": {
+                "/tmp": "rw,exec,nosuid,size=512m",
+                "/work/build/tests": "rw,exec,nosuid,size=512m,uid=10001,gid=10001"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "/Users/mitchell/Projects/cshell/src",
+                    "Target": "/work/src",
+                    "ReadOnly": true
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/Users/mitchell/Projects/cshell/include",
+                    "Target": "/work/include",
+                    "ReadOnly": true
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/Users/mitchell/Projects/cshell/tools",
+                    "Target": "/work/tools",
+                    "ReadOnly": true
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/Users/mitchell/Projects/cshell/tests",
+                    "Target": "/work/tests",
+                    "ReadOnly": true
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/Users/mitchell/Projects/cshell/docs",
+                    "Target": "/work/docs",
+                    "ReadOnly": true
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/Users/mitchell/Projects/cshell/Makefile",
+                    "Target": "/work/Makefile",
+                    "ReadOnly": true
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/Users/mitchell/Projects/cshell/build/csh141-linux",
+                    "Target": "/work/build/csh141-validation"
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ],
+            "Init": true
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/d426e8df9c4cb66437a62ef793514dd5c207e852ac05108696c38c3ef544424e-init/diff:/var/lib/docker/overlay2/iu9gr06mb2bah2epypa45rp4l/diff:/var/lib/docker/overlay2/oan5li7jro7n8e8ubzq7jcuuy/diff:/var/lib/docker/overlay2/6awzvgh5amijageeu737y7lfw/diff:/var/lib/docker/overlay2/zmeagyozq7zml9rv2d1cc3sw3/diff:/var/lib/docker/overlay2/ooz602i6ggmkw2zrg5ocah6tl/diff:/var/lib/docker/overlay2/ac86mr54tklizjzza8tepdpfy/diff:/var/lib/docker/overlay2/zjfmqv14syqb7hr6hfps66bbb/diff:/var/lib/docker/overlay2/8ji7wkvb8o6wopbrmxgfaj52c/diff:/var/lib/docker/overlay2/qbz7d4x7070yygpub6fll0o26/diff:/var/lib/docker/overlay2/6aa8cufisy9tbkzcbfx20mzdv/diff:/var/lib/docker/overlay2/bbufmkvzula7g9dnpl7jodurp/diff:/var/lib/docker/overlay2/ljb8omlce1n8u80bzm000vltf/diff:/var/lib/docker/overlay2/umkh0fcoevmf2456q4d5x2539/diff:/var/lib/docker/overlay2/zktd1usrj9xkr5n3mw8awlgpr/diff:/var/lib/docker/overlay2/vmmezqeoiyrgnyd54afbwo3x7/diff:/var/lib/docker/overlay2/l2rl6nbdj81m60o49ii6edar4/diff:/var/lib/docker/overlay2/ov0otndn04f9k10rj679rbea1/diff:/var/lib/docker/overlay2/va41vvbbt9ab0jvi2hp7gb4it/diff:/var/lib/docker/overlay2/nppvmfld6nlx3wqtbulteiwv4/diff:/var/lib/docker/overlay2/nawebc1307jdjvv4l98zi53au/diff:/var/lib/docker/overlay2/4t2bgyi3xw3wdgizme4jzycta/diff:/var/lib/docker/overlay2/m3ru3ws1q8hxxx4ib3pelx5x0/diff:/var/lib/docker/overlay2/ltv8critej57t1fb3fd4bmxf2/diff:/var/lib/docker/overlay2/bsz7yjps84et5xblwo57shfse/diff:/var/lib/docker/overlay2/slgfvl1pja1lc2sxabdkxdaix/diff:/var/lib/docker/overlay2/lnwvy2nh71kj7oj1017sclu6e/diff:/var/lib/docker/overlay2/0uj56kbhe689n5qoh04jr6mjt/diff:/var/lib/docker/overlay2/ev42owi2kt00c4pmmy0k8qyb6/diff:/var/lib/docker/overlay2/ntywnhzz329irj5c5k4xutjpa/diff:/var/lib/docker/overlay2/ufc8awilnidbpbel8ygwdhkf2/diff:/var/lib/docker/overlay2/kyr1skkyk67sui448vd80wzeb/diff:/var/lib/docker/overlay2/7u7uobn1u6adi5z5cm6si57qm/diff:/var/lib/docker/overlay2/i3c6y4p5ju6di7y1xdotnpt5t/diff:/var/lib/docker/overlay2/xl4wvaexpmh6leeo2m4hqbajd/diff:/var/lib/docker/overlay2/qbh5gffzod520sy5a48wcm757/diff:/var/lib/docker/overlay2/3c4e5ed92fd98da5446f85835effc95da89296c5a04a72810fcfb088d13637b9/diff:/var/lib/docker/overlay2/2182lr9dh609pnp0vnvfco4yx/diff:/var/lib/docker/overlay2/yrizu20oh6dv3hbtw0z8zs4wu/diff:/var/lib/docker/overlay2/dgg416fpsw62y11fb2y9p5v4h/diff:/var/lib/docker/overlay2/pftbdh045lnrhtolqgcjfuhyj/diff:/var/lib/docker/overlay2/icolhx4o255xxub4nwvpjcahd/diff:/var/lib/docker/overlay2/pqejbl488264c6yfdlqz6xkca/diff:/var/lib/docker/overlay2/f1pakaut1hqdqcnjprc7lm46h/diff:/var/lib/docker/overlay2/lqsv5flvcn48eg3gd991jz0ga/diff:/var/lib/docker/overlay2/iefqaxflhpwzv0qt74ktkhlv2/diff:/var/lib/docker/overlay2/iqvttbtlvgvl0mbzo9hvwy2qd/diff:/var/lib/docker/overlay2/ojuzxihrckb12grpq88mxbd83/diff:/var/lib/docker/overlay2/fab9e28f64d082ac225a846a7d6b220598f7df24acbba5f83107bf000031294a/diff",
+                "MergedDir": "/var/lib/docker/overlay2/d426e8df9c4cb66437a62ef793514dd5c207e852ac05108696c38c3ef544424e/merged",
+                "UpperDir": "/var/lib/docker/overlay2/d426e8df9c4cb66437a62ef793514dd5c207e852ac05108696c38c3ef544424e/diff",
+                "WorkDir": "/var/lib/docker/overlay2/d426e8df9c4cb66437a62ef793514dd5c207e852ac05108696c38c3ef544424e/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/Users/mitchell/Projects/cshell/tools",
+                "Destination": "/work/tools",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/mitchell/Projects/cshell/tests",
+                "Destination": "/work/tests",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/mitchell/Projects/cshell/docs",
+                "Destination": "/work/docs",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/mitchell/Projects/cshell/Makefile",
+                "Destination": "/work/Makefile",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/mitchell/Projects/cshell/build/csh141-linux",
+                "Destination": "/work/build/csh141-validation",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/mitchell/Projects/cshell/src",
+                "Destination": "/work/src",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/Users/mitchell/Projects/cshell/include",
+                "Destination": "/work/include",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "63f5e6dd1086",
+            "Domainname": "",
+            "User": "cshell",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "python3",
+                "docs/evidence/csh-141/validate.py",
+                "linux"
+            ],
+            "Image": "cshell-test:csh-119",
+            "Volumes": null,
+            "WorkingDir": "/work",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "e3ed334692258adb4f04e9c5cc2df096e7989e2c926b27ede87535eb5569f2f4",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/e3ed33469225",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "c32d18ce9b0fde61eff5a31514e32f00f5be0a936065bfe05615880a188e6ac7",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "",
+                    "DriverOpts": null
+                }
+            }
+        }
+    }
+]

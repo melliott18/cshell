@@ -1,0 +1,111 @@
+[
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_host_filesystem.py",
+      "-k",
+      "test_cwd_timeout_reaps_provider_and_cleans_every_mode"
+    ],
+    "status": 0,
+    "seconds": 4.493186833104119,
+    "log": "native-recovery-0.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_text_contracts.py"
+    ],
+    "status": 0,
+    "seconds": 0.11130041698925197,
+    "log": "native-recovery-1.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_utilities.py",
+      "./cshell",
+      "build/tests/host_utility_helper",
+      "--path",
+      "/Users/mitchell/Projects/cshell/build/host-profile/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "--locale-path",
+      "/Users/mitchell/Projects/cshell/build/host-profile/locales",
+      "--strict-gaps",
+      "--boundaries",
+      "--printf-faults",
+      "build/tests/host_printf_faults",
+      "--record",
+      "build/tests/host-profile-results.json"
+    ],
+    "status": 0,
+    "seconds": 44.770374790998176,
+    "log": "native-recovery-2.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--audit",
+      "--provider-audit",
+      "--path",
+      "/Users/mitchell/Projects/cshell/build/host-profile/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "--record",
+      "build/tests/host-filesystem-profile.json"
+    ],
+    "status": 0,
+    "seconds": 591.3831166659947,
+    "log": "native-recovery-3.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_text.py",
+      "./cshell",
+      "--path",
+      "/Users/mitchell/Projects/cshell/build/host-profile/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "--boundaries",
+      "--record",
+      "build/tests/host-text-results.json"
+    ],
+    "status": 0,
+    "seconds": 42.456609290791675,
+    "log": "native-recovery-4.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_host_languages.py"
+    ],
+    "status": 0,
+    "seconds": 7.094398500164971,
+    "log": "native-recovery-5.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_languages.py",
+      "./cshell",
+      "--path",
+      "/Users/mitchell/Projects/cshell/build/host-profile/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "--ed-faults",
+      "build/tests/host_ed_faults",
+      "--record",
+      "build/tests/host-languages-profile-results.json"
+    ],
+    "status": 0,
+    "seconds": 35.99818591703661,
+    "log": "native-recovery-6.log"
+  }
+]

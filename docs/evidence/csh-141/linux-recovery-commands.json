@@ -1,0 +1,123 @@
+[
+  {
+    "argv": [
+      "make",
+      "build/tests/host_utility_helper",
+      "build/tests/host_printf_faults",
+      "build/tests/host_ed_faults",
+      "build/tests/host_paths_faults"
+    ],
+    "status": 0,
+    "seconds": 1.3554947508964688,
+    "log": "linux-recovery-0.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_host_filesystem.py",
+      "-k",
+      "test_ls_output_exec_failure_and_timeout_cleanup"
+    ],
+    "status": 0,
+    "seconds": 4.42928129399661,
+    "log": "linux-recovery-1.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_text_contracts.py"
+    ],
+    "status": 0,
+    "seconds": 0.07673629198689014,
+    "log": "linux-recovery-2.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_utilities.py",
+      "./cshell",
+      "build/tests/host_utility_helper",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--locale-path",
+      "/work/build/host-profile/locales-3902cbc673794a20b4d6deb0cf817156",
+      "--strict-gaps",
+      "--boundaries",
+      "--printf-faults",
+      "build/tests/host_printf_faults",
+      "--record",
+      "build/tests/host-profile-results.json"
+    ],
+    "status": 0,
+    "seconds": 6.726846044999547,
+    "log": "linux-recovery-3.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--audit",
+      "--provider-audit",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--record",
+      "build/tests/host-filesystem-profile.json"
+    ],
+    "status": 0,
+    "seconds": 232.62396047997754,
+    "log": "linux-recovery-4.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_text.py",
+      "./cshell",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--boundaries",
+      "--record",
+      "build/tests/host-text-results.json"
+    ],
+    "status": 0,
+    "seconds": 9.08683696296066,
+    "log": "linux-recovery-5.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_host_languages.py"
+    ],
+    "status": 0,
+    "seconds": 4.909256710088812,
+    "log": "linux-recovery-6.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_languages.py",
+      "./cshell",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--ed-faults",
+      "build/tests/host_ed_faults",
+      "--record",
+      "build/tests/host-languages-profile-results.json"
+    ],
+    "status": 0,
+    "seconds": 10.868034422048368,
+    "log": "linux-recovery-7.log"
+  }
+]

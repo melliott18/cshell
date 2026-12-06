@@ -145,6 +145,7 @@ Foundation, front-end implementation, roadmap maintenance, and test infrastructu
 | [CSH-138](CSH-138-ls-sort-precedence.md) | Qualify ls size and time sorting option precedence | [CSH-137](CSH-137-filesystem-environment-residuals.md) | [#292](https://github.com/melliott18/cshell/issues/292) |
 | [CSH-139](CSH-139-filesystem-environment-residuals.md) | Supply remaining filesystem environments after ls sorting-precedence qualification | [CSH-137](CSH-137-filesystem-environment-residuals.md), [CSH-138](CSH-138-ls-sort-precedence.md) | [#294](https://github.com/melliott18/cshell/issues/294) |
 | [CSH-140](CSH-140-filesystem-environment-residuals.md) | Supply remaining filesystem environments after ls time-selector qualification | [CSH-139](CSH-139-filesystem-environment-residuals.md) | [#296](https://github.com/melliott18/cshell/issues/296) |
+| [CSH-141](CSH-141-ls-cyclic-links.md) | Qualify ls cyclic-link failures and retain filesystem residuals | [CSH-140](CSH-140-filesystem-environment-residuals.md) | [#299](https://github.com/melliott18/cshell/issues/299) |
 
 ## Child implementation tickets
 
