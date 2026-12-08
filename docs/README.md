@@ -118,3 +118,4 @@ link-following precedence and continued error output. See [CSH-140 evidence](evi
 `make test-host-filesystem-ls-cyclic` checks CSH-141 self and mutual symbolic-link cycles, independent ELOOP probes, physical metadata and selected-provider error continuation in all four execution modes. See [CSH-141 evidence](evidence/csh-141/README.md).
 
 - [CSH-142 link-resolution-limit evidence](evidence/csh-142/README.md)
+- [CSH-143 validation completion](evidence/csh-143/README.md)

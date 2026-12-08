@@ -147,6 +147,7 @@ Foundation, front-end implementation, roadmap maintenance, and test infrastructu
 | [CSH-140](CSH-140-filesystem-environment-residuals.md) | Supply remaining filesystem environments after ls time-selector qualification | [CSH-139](CSH-139-filesystem-environment-residuals.md) | [#296](https://github.com/melliott18/cshell/issues/296) |
 | [CSH-141](CSH-141-ls-cyclic-links.md) | Qualify ls cyclic-link failures and retain filesystem residuals | [CSH-140](CSH-140-filesystem-environment-residuals.md) | [#299](https://github.com/melliott18/cshell/issues/299) |
 | [CSH-142](CSH-142-ls-link-limits.md) | Qualify ls link-resolution limits and retain filesystem residuals | [CSH-141](CSH-141-ls-cyclic-links.md) | [#301](https://github.com/melliott18/cshell/issues/301) |
+| [CSH-143](CSH-143-validation-completion.md) | Complete CSH-142 Linux validation and retain acceptance blockers | [CSH-142](CSH-142-ls-link-limits.md) | [#303](https://github.com/melliott18/cshell/issues/303) |
 
 ## Child implementation tickets
 
