@@ -42,9 +42,10 @@ kernel-wide interference. A separate mount namespace alone does not isolate it.
 
 ## Validation path
 
-`linux.sh` pins the original CSH-142/143 provider image by its image ID. Run it
-on a disposable VM's Docker engine after image loading and all other setup have
-finished. Only source/document inputs are mounted read-only; fixtures and reports
+`linux.sh` defaults to the original CSH-142/143 image ID and accepts an explicit
+`CSH144_IMAGE` for a separately recorded rebuild. Run it on a disposable VM's
+Docker engine after all image preparation and other setup have finished. The
+evidence verifier still requires identical shell and selected ls binary hashes. Only source/document inputs are mounted read-only; fixtures and reports
 use the same two 512 MiB tmpfs mounts and UID/GID 10001 as CSH-143. The writable
 report directory must be owned by that numeric identity on a native Linux host.
 The container uses no network. Do not run mount-churn diagnostics concurrently
@@ -72,24 +73,37 @@ from its PATH and failed before dependent tests. Its log is retained separately.
 A later native harness was interrupted by host ENOSPC during the provider-image
 copy. Its logs, including the incomplete command record, are also retained.
 Only this task's temporary export and disposable VM were removed to recover
-capacity. The replacement transfer streams the image instead of storing duplicate
-multi-gigabyte tar files on both hosts. The original Docker image and unrelated
-VMs and containers are unchanged.
+capacity. A replacement streaming export failed because the existing Docker Desktop
+filesystem was read-only. That failure is retained. The second disposable VM
+builds the repository Dockerfile and pinned providers directly, avoiding duplicate
+multi-gigabyte exports. The rebuilt shell is byte-identical to the predecessor;
+provider identity is checked by the final verifier. No shared daemon restart or
+host filesystem repair is part of this validation.
 
 A three-graph check run concurrently with image loading recorded one failure;
 that record remains `isolated-graphs-during-image-load.json` and is not a passing
-closing control. A permission-denied diagnostic launch produced no stat evidence.
+closing control. A permission-denied diagnostic launch produced no stat evidence. The first
+Linux suite attempt omitted the retained accounting inputs explicitly listed in
+`.dockerignore`, so inventory and ownership checks failed. It was stopped and
+retained as `csh144-linux-incomplete`; adding those unchanged files made both
+checks pass before the fresh, separately retained full run.
 
 ## Reproduction
 
 Reserve sufficient disk capacity before provisioning. This task uses Multipass
 Ubuntu 24.04 with four CPUs, 4 GiB RAM and a disposable disk. Install Docker only
-inside that VM, stream the pinned image into its engine, and copy the repository
-inputs. No host Docker daemon changes are required. Then, from the VM checkout:
+inside that VM and copy the repository inputs with `COPYFILE_DISABLE=1 tar` to
+avoid macOS metadata sidecars. Include every accounting document explicitly
+listed in `.dockerignore`, even when omitting the rest of the large evidence
+archive. Build the `development` Docker target, run
+`make -j4 cshell host-profile build/tests/host_utility_helper` in a preparation
+container, and commit that completed container to a private validation image.
+Record its inspect metadata and pass its immutable image ID as `CSH144_IMAGE`.
+No host Docker daemon changes are required. Then, from the VM checkout:
 
 ```sh
 sudo install -d -o 10001 -g 10001 build/csh144-linux
-sudo sh docs/evidence/csh-144/linux.sh
+sudo env CSH144_IMAGE=sha256:RECORDED_IMAGE_ID sh docs/evidence/csh-144/linux.sh
 sudo docker inspect cshell-csh144-validation > build/csh144-container-final.json
 ```
 
@@ -114,3 +128,6 @@ qualification run. Run `compare_graphs.py 100000` as UID 10001 without churn for
 the quiet controls. This diagnostic deliberately uses the observed Linux
 40-link boundary; the actual qualification continues to measure its boundary
 independently on each platform.
+
+The filesystem CI workflow also runs the 14 driver/evidence safeguard regressions
+on both Ubuntu and macOS before the existing qualification steps.

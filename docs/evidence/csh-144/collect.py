@@ -18,7 +18,7 @@ def retain(source, destination):
 
 if __name__ == '__main__':
     for name in ('csh144-linux', 'csh144-validation', 'csh144-native-build-failure',
-                 'csh144-native-capacity-failure'):
+                 'csh144-native-capacity-failure', 'csh144-linux-incomplete'):
         source_dir = ROOT / 'build' / name
         if not source_dir.exists():
             continue

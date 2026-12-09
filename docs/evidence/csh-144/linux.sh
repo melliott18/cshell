@@ -1,7 +1,7 @@
 #!/bin/sh
 # Execute on the isolated VM's Docker engine; do not restart a shared daemon.
-set -eu
-image=sha256:78737251d7b568e1b88cfdb03050e7417859381091358b85600a85376c53a817
+set -euC
+image=${CSH144_IMAGE:-sha256:78737251d7b568e1b88cfdb03050e7417859381091358b85600a85376c53a817}
 output="$PWD/build/csh144-linux"
 mkdir -p "$output"
 docker image inspect "$image" > build/csh144-image.json

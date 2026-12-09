@@ -1,5 +1,7 @@
 """Fail-closed validation orchestration; no real workload is retried."""
 from pathlib import Path
+import os
+import subprocess
 from types import SimpleNamespace
 from unittest.mock import patch
 import tempfile
@@ -9,6 +11,23 @@ import validate
 
 
 class Validation(unittest.TestCase):
+    def test_launcher_does_not_replace_retained_image_identity(self):
+        script = Path(__file__).with_name('linux.sh').resolve()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'build').mkdir()
+            record = root / 'build/csh144-image.json'
+            record.write_text('retained image identity')
+            docker = root / 'docker'
+            docker.write_text('#!/bin/sh\ntouch docker-was-called\n')
+            docker.chmod(0o755)
+            result = subprocess.run(['sh', str(script)], cwd=root,
+                                    env={**os.environ, 'PATH': str(root) + ':' + os.defpath},
+                                    capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(record.read_text(), 'retained image identity')
+            self.assertFalse((root / 'docker-was-called').exists())
+
     def check_statuses(self, statuses, expected, calls):
         with tempfile.TemporaryDirectory() as temporary, \
                 patch.object(validate, 'OUT', Path(temporary)), \

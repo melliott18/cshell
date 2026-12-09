@@ -18,13 +18,26 @@ Investigate the reproduced Linux boundary instability without cshell or ls. Repa
 
 ## Acceptance criteria
 
-- [ ] Establish the cause or precise triggering mechanism with an independent reproducer and retained evidence.
-- [ ] Implement a justified correction without oracle retries, failure allowances or weaker output/status/preservation assertions.
+- [x] Establish the cause or precise triggering mechanism with an independent reproducer and retained evidence.
+- [x] Implement a justified correction without oracle retries, failure allowances or weaker output/status/preservation assertions.
 - [ ] Add regression coverage and complete native and unprivileged Linux focused, predecessor, full selected profile, harness, ownership and strict stock validation with source/provider provenance.
 - [ ] Preserve historical failures and document remaining prerequisite integration gates.
-- [ ] Pass make test-tickets and python3 tools/tickets.py check --live.
+- [x] Pass make test-tickets and python3 tools/tickets.py check --live.
 
 ## Validation
 
 Retain standalone boundary diagnostics, focused regressions, complete filesystem qualification reports and evidence-verifier results under docs/evidence/csh-144. Compare predecessor expectations, provider identities, stock failure identities and all residuals. Run ticket tests and the live identity check before publishing.
 
+
+## Implementation progress
+
+The controlled independent experiment establishes unrelated mount activity as a
+sufficient trigger for intermittent ELOOP on finite chains. A separate kernel
+and strict opening/closing stability probes provide a validation environment
+correction; the Linux kernel and all provider/oracle expectations are unchanged.
+See [diagnosis, reproduction and retained attempts](../evidence/csh-144/README.md).
+
+Fresh native and isolated Linux validation is in progress. Fourteen driver and
+evidence regressions pass; ticket tests and the live check pass with 144
+reservations. Draft [PR #306](https://github.com/melliott18/cshell/pull/306) is
+stacked on CSH-143. Prerequisite integration remains a separate gate.
