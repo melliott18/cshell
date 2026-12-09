@@ -1,0 +1,18 @@
+{
+  "note": "Stderr captured by the command tool, separate from the redirected stdout files.",
+  "failures": [
+    {
+      "action": "Stream the original provider image from Docker Desktop into the disposable VM",
+      "status": 1,
+      "tool_stderr": "Error response from daemon: mkdir /var/lib/docker/tmp/docker-export-3579520503: read-only file system",
+      "importer_log": "vm-image-stream.log"
+    },
+    {
+      "action": "Launch the independent graph probe as UID/GID 10001 from the private Ubuntu home directory",
+      "status": 2,
+      "tool_stderr": "python3: can't open file '/home/ubuntu/compare_graphs.py': [Errno 13] Permission denied",
+      "stdout_record": "isolated-graphs-launch-failure.json",
+      "correction": "Copy only the diagnostic scripts to an accessible task directory before executing the probe"
+    }
+  ]
+}

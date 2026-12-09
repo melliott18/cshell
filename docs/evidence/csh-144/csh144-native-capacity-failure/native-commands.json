@@ -1,0 +1,35 @@
+[
+  {
+    "argv": [
+      "make",
+      "-j4",
+      "cshell",
+      "host-profile",
+      "build/tests/host_utility_helper"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 4.983995041999151,
+    "log": "native-command-0.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_contract_inventory.py"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 0.09294958299142309,
+    "log": "native-command-1.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/test_host_contract_inventory.py"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 0.4199744999932591,
+    "log": "native-command-2.log"
+  }
+]

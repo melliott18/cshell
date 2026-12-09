@@ -1,0 +1,35 @@
+[
+  {
+    "argv": [
+      "make",
+      "-j4",
+      "cshell",
+      "host-profile",
+      "build/tests/host_utility_helper"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 0.9772938339999655,
+    "log": "linux-command-0.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_contract_inventory.py"
+    ],
+    "status": 1,
+    "expected_status": 0,
+    "seconds": 0.03438617999995586,
+    "log": "linux-command-1.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/test_host_contract_inventory.py"
+    ],
+    "status": 1,
+    "expected_status": 0,
+    "seconds": 0.12130752799998845,
+    "log": "linux-command-2.log"
+  }
+]

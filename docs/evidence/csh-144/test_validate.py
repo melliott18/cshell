@@ -11,6 +11,22 @@ import validate
 
 
 class Validation(unittest.TestCase):
+    def test_vm_quiescence_requires_disposable_marker_even_as_root(self):
+        script = Path(__file__).with_name('quiesce-vm.sh').resolve()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, body in (('id', 'echo 0'), ('cat', 'exit 1'),
+                               ('systemctl', 'touch systemctl-was-called')):
+                command = root / name
+                command.write_text('#!/bin/sh\n' + body + '\n')
+                command.chmod(0o755)
+            result = subprocess.run(['bash', str(script)], cwd=root,
+                                    env={**os.environ, 'PATH': str(root) + ':' + os.defpath},
+                                    capture_output=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(b'explicitly marked disposable', result.stderr)
+            self.assertFalse((root / 'systemctl-was-called').exists())
+
     def test_launcher_does_not_replace_retained_image_identity(self):
         script = Path(__file__).with_name('linux.sh').resolve()
         with tempfile.TemporaryDirectory() as temporary:

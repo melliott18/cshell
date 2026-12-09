@@ -50,12 +50,29 @@ def main():
     assert controlled['uname'][2] == before['uname'][2] == after['uname'][2]
     assert supervisor['cleanup'] and supervisor['mount_cycles'] > 0
     assert supervisor['probe_status'] == 1
+    failed = HERE / 'csh144-linux-timer-failure'
+    failed_command = json.loads((failed / 'linux-stability-before.json').read_text())
+    failed_probes = records(failed / 'linux-stability-before.log.gz')
+    assert failed_command['status'] == 1
+    assert failed_probes[-1]['iterations'] == 10000
+    assert failed_probes[-1]['failures'] == len(failed_probes[1:-1]) == 8
+    assert not (failed / 'linux-commands.json').exists()
     probes = {when: stability(HERE, when) for when in ('before', 'after')}
     for label in ('native', 'linux'):
         commands = json.loads((HERE / f'{label}-commands.json').read_text())
         assert len(commands) == 10 and all(r['status'] == r['expected_status'] for r in commands)
+    image = json.loads((HERE / 'rebuilt-image.json').read_text())[0]
+    container = json.loads((HERE / 'linux-container-final.json').read_text())[0]
+    assert container['Image'] == image['Id']
+    assert container['State']['Status'] == 'exited' and container['State']['ExitCode'] == 0
+    assert not container['State']['OOMKilled'] and not container['State']['Error']
+    assert container['HostConfig']['NetworkMode'] == 'none'
+    historical = json.loads((HERE.with_name('csh-143') / 'summary.json').read_text())
+    assert historical['linux']['qualification_passed'] is False
+    assert historical['linux']['totals']['profile']['FAIL'] == 1
     result = verifier.verify(('native', 'linux'), {'native': HERE, 'linux': HERE}, HERE / 'summary.json')
     result['linux']['qualification_passed'] = True
+    result['linux']['image_id'] = image['Id']
     result['linux']['stability'] = probes
     result['linux']['controlled_mount_activity'] = {
         'failures': {k: len(v) for k, v in controlled['failures'].items()}, **supervisor}
@@ -63,7 +80,7 @@ def main():
         'scope': 'unchanged CSH-142 bounded qualification on an isolated Linux kernel',
         'historical_shared_kernel_failures_preserved': True,
         'full_contracts_qualified': False,
-        'remaining_gates': ['CSH-141, CSH-142 and CSH-143 integration'],
+        'remaining_gates': ['CSH-139 through CSH-143 integration'],
         'residual_owner': 'CSH-142'}
     (HERE / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print('CSH-144 bounded qualification passed; prerequisite integration and residual contracts remain open.')

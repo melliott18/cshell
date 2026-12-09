@@ -1,0 +1,15 @@
+[
+  {
+    "argv": [
+      "make",
+      "-j4",
+      "cshell",
+      "host-profile",
+      "build/tests/host_utility_helper"
+    ],
+    "status": 2,
+    "expected_status": 0,
+    "seconds": 0.3142610840004636,
+    "log": "native-command-0.log"
+  }
+]

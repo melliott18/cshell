@@ -1,0 +1,55 @@
+[
+    {
+        "Architecture": "arm64",
+        "Config": {
+            "Cmd": [
+                "make",
+                "-j4",
+                "cshell",
+                "host-profile",
+                "build/tests/host_utility_helper"
+            ],
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "User": "cshell",
+            "WorkingDir": "/work"
+        },
+        "Created": "2026-12-09T08:00:20.59173511-08:00",
+        "Descriptor": {
+            "digest": "sha256:7e91df4fe33547d2080957ed2e256f0f5272f7c88213d71381c8ea80ee4a762b",
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "size": 2965
+        },
+        "Id": "sha256:7e91df4fe33547d2080957ed2e256f0f5272f7c88213d71381c8ea80ee4a762b",
+        "Metadata": {
+            "LastTagTime": "2026-12-09T16:00:23.611208684Z"
+        },
+        "Os": "linux",
+        "Parent": "sha256:552be6b4e7b8fa20054315e35062d3ea71ae7ab96ccce11e222a41406fbe8bea",
+        "RepoDigests": [
+            "cshell-test@sha256:7e91df4fe33547d2080957ed2e256f0f5272f7c88213d71381c8ea80ee4a762b"
+        ],
+        "RepoTags": [
+            "cshell-test:csh144-qualified"
+        ],
+        "RootFS": {
+            "Layers": [
+                "sha256:dffde27e47b1a49c13d02cea2eb7f917ba25136c4d2f25dd4c09c0f74e182322",
+                "sha256:4bbf6aec560307a041b7d87b76d1d604916c8618239643558f9bba628f3fe4fe",
+                "sha256:0c7ebcf5295d6ac482bded18636fdc95bf71f4a4d8be535c66525d61b719e603",
+                "sha256:d3eba9fb6efc66ac1b7ef5bca0f60b73f52d70155f0040bf8b669bf96275ff48",
+                "sha256:19395640e926ec4c883d039428869f4219ce75d4b8a51a7fdaca2a0868476d9e",
+                "sha256:dfdf5dd8350fac97af006f458064147354442b521a2318123e48cc0d0cad442b",
+                "sha256:778ee9395c29dc9b858c33920295d6656506f1036ef8480ba2040c876934a0ca",
+                "sha256:253bbe2e054c3e82b55ed1e536440f5ec2dfc9ec39affd488b88113b88786708",
+                "sha256:71bb3b548d2921763cb0bbd909cfff5789d240b6911b3623266738b6c9c7398e",
+                "sha256:e692867b7f8f8fb26d3cad7600e2e521c957af6ffc90df1dc0c7b907bfdc4ed6",
+                "sha256:fc2d83032d573876f07df3f3b1ead52662ec6955f72908a052086850566cd90f",
+                "sha256:2efa015b7c4e3a38b5b590060cfbe01291f49b83c655ed0dc5b87a6894fed3c2"
+            ],
+            "Type": "layers"
+        },
+        "Size": 239001910
+    }
+]

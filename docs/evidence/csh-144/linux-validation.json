@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/work/docs/evidence/csh-144/suite.py",
+    "linux"
+  ],
+  "status": 0,
+  "seconds": 976.0939970280001,
+  "log": "linux-validation.log"
+}
