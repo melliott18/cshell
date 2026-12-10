@@ -149,6 +149,7 @@ Foundation, front-end implementation, roadmap maintenance, and test infrastructu
 | [CSH-142](CSH-142-ls-link-limits.md) | Qualify ls link-resolution limits and retain filesystem residuals | [CSH-141](CSH-141-ls-cyclic-links.md) | [#301](https://github.com/melliott18/cshell/issues/301) |
 | [CSH-143](CSH-143-validation-completion.md) | Complete CSH-142 Linux validation and retain acceptance blockers | [CSH-142](CSH-142-ls-link-limits.md) | [#303](https://github.com/melliott18/cshell/issues/303) |
 | [CSH-144](CSH-144-link-boundary-validation.md) | Resolve intermittent link-resolution validation failures | [CSH-143](CSH-143-validation-completion.md) | [#305](https://github.com/melliott18/cshell/issues/305) |
+| [CSH-145](CSH-145-ls-recursive-cycles.md) | Qualify ls recursive directory cycles and continuation | [CSH-144](CSH-144-link-boundary-validation.md) | [#307](https://github.com/melliott18/cshell/issues/307) |
 
 ## Child implementation tickets
 

@@ -1,0 +1,110 @@
+[
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-ls-recursive-cycles"
+    ],
+    "status": 0,
+    "log": "native-focused-development.log.gz",
+    "note": "PATH includes build/prerequisites"
+  },
+  {
+    "argv": [
+      "python3",
+      "tests/test_host_filesystem.py",
+      "-k",
+      "recursive_cycles"
+    ],
+    "status": 0,
+    "log": "native-new-harness.log.gz"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-ls-recursive",
+      "test-host-filesystem-ls-cyclic"
+    ],
+    "status": 0,
+    "log": "native-predecessors.log.gz",
+    "note": "PATH includes build/prerequisites"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-inventory",
+      "test-tickets"
+    ],
+    "status": 0,
+    "log": "native-ownership-tickets.log.gz",
+    "note": "PATH includes build/prerequisites"
+  },
+  {
+    "argv": [
+      "python3",
+      "tools/tickets.py",
+      "check",
+      "--live"
+    ],
+    "status": 0,
+    "log": "live-ticket-identities.log.gz"
+  },
+  {
+    "argv": [
+      "python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--ls-recursive-cycles-only",
+      "--path",
+      "/Users/mitchell/Projects/cshell/build/host-profile/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "--record",
+      "build/csh145-validation/native-recursive-cycles.json"
+    ],
+    "status": 0,
+    "log": "native-recursive-cycles.log.gz"
+  },
+  {
+    "argv": [
+      "python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--ls-recursive-cycles-only",
+      "--record",
+      "build/csh145-validation/native-stock-recursive-cycles.json"
+    ],
+    "status": 1,
+    "log": "native-stock-recursive-cycles.log.gz"
+  },
+  {
+    "argv": [
+      "python3",
+      "docs/evidence/csh-144/test_validate.py"
+    ],
+    "status": 0,
+    "log": "predecessor-driver-guards.log.gz"
+  },
+  {
+    "argv": [
+      "python3",
+      "docs/evidence/csh-144/test_verify.py"
+    ],
+    "status": 0,
+    "log": "predecessor-evidence-guards.log.gz"
+  },
+  {
+    "argv": [
+      "python3",
+      "docs/evidence/csh-145/test_verify.py"
+    ],
+    "status": 0,
+    "log": "evidence-negative-controls.log.gz"
+  },
+  {
+    "argv": [
+      "python3",
+      "tests/test_host_filesystem.py"
+    ],
+    "status": 130,
+    "log": "native-harness.log.gz",
+    "note": "Redundant concurrent invocation stopped; complete harness result is retained in native-ownership-tickets.log.gz"
+  }
+]

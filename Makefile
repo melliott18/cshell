@@ -1303,3 +1303,7 @@ test-host-filesystem-ls-cyclic: cshell host-profile
 .PHONY: test-host-filesystem-ls-link-limits
 test-host-filesystem-ls-link-limits: cshell host-profile
 	$(PYTHON) tests/host_filesystem.py ./cshell --ls-link-limits-only --path "$(abspath build/host-profile/bin):$(shell getconf PATH)" --record build/tests/host-filesystem-ls-link-limits.json $(HOST_FILESYSTEM_FLAGS)
+
+.PHONY: test-host-filesystem-ls-recursive-cycles
+test-host-filesystem-ls-recursive-cycles: cshell host-profile
+	$(PYTHON) tests/host_filesystem.py ./cshell --ls-recursive-cycles-only --path "$(abspath build/host-profile/bin):$(shell getconf PATH)" --record build/tests/host-filesystem-ls-recursive-cycles.json $(HOST_FILESYSTEM_FLAGS)
