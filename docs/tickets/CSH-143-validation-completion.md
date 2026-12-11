@@ -1,12 +1,22 @@
 # CSH-143: Complete CSH-142 Linux validation and retain acceptance blockers
 
-- Status: blocked
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-142
 - Branch: `test/CSH-143-validation-completion`
 - Issue: [#303](https://github.com/melliott18/cshell/issues/303)
+
+## Integration — 2026-12-11
+
+Integrated into `main` in [PR #304](https://github.com/melliott18/cshell/pull/304).
+The CSH-139 through CSH-142 implementation stack is integrated. CSH-144 resolves the bounded validation blocker with independent triggering evidence and fresh strict qualification. This completes the validation follow-up without closing the residual contracts owned by CSH-142.
+
+All 21 residual utility contracts and four U-040 conditions remain open under
+[CSH-142](CSH-142-ls-link-limits.md). Closure accepts only this ticket’s bounded
+scope; it does not claim complete POSIX qualification. Earlier implementation
+and blocker statements below describe the retained pre-integration history.
 
 ## Goal
 

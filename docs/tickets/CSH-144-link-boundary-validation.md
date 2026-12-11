@@ -1,12 +1,24 @@
 # CSH-144: Resolve intermittent link-resolution validation failures
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-143
 - Branch: `test/CSH-144-link-boundary-validation`
 - Issue: [#305](https://github.com/melliott18/cshell/issues/305)
+
+## Integration — 2026-12-11
+
+Integrated into `main` in [PR #306](https://github.com/melliott18/cshell/pull/306).
+CSH-143 and the implementation prerequisites are integrated. The independent
+trigger diagnosis, isolated validation procedure and strict native/Linux
+qualification satisfy this bounded validation ticket.
+
+All 21 residual utility contracts and four U-040 conditions remain open under
+[CSH-142](CSH-142-ls-link-limits.md). Closure accepts only this ticket’s bounded
+scope; it does not claim complete POSIX qualification. Earlier implementation
+and blocker statements below describe the retained pre-integration history.
 
 ## Goal
 
