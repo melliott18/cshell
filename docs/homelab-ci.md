@@ -53,10 +53,13 @@ baked-in `/work` source. Restrict this locally provisioned image to the one
 project; it is intentionally not pulled from a registry. Rebuild it after
 reviewed dependency/Dockerfile changes and record its source/image identity.
 
-Start with one concurrent job, 2 CPUs, 2 GiB memory, 256 processes, a 90-minute
+Start with one concurrent job, 2 CPUs, 2 GiB memory, a hard 256-task limit for
+the unprivileged build UID, a 90-minute
 job limit and an 80-minute script limit to leave artifact-upload time. The build
 container runs as UID/GID 10001 and receives no Docker socket or maintenance
-credentials. The runner manager has its own root-owned registration secret.
+credentials. The process limit uses `nproc` and counts other same-UID guest
+processes too; avoid simultaneous manual tests under UID 10001. It is not a
+container cgroup PID quota. The runner manager has its own root-owned registration secret.
 Logs/artifacts expire after seven days; the operator must also disable GitLab's
 keep-latest-artifacts exception and monitor disk use. Retention is not a disk
 quota or independent backup.
@@ -82,7 +85,14 @@ The runner can be paused in GitLab and its dedicated service stopped after
 cancelling/draining jobs. Keep mirror transfers and the existing GitHub workflows
 running. Do not delete shared Docker resources or change mirror branch history.
 
-Current rollout: configuration is prepared and the direct VM regression, PTY
-and harness suites pass. Private enrollment and end-to-end GitLab execution
-remain pending. The first reviewed pipeline is queued with its runner paused. Consult the
-owning ticket for the exact tested commit and latest results.
+Current rollout: the private project runner is active. Two real GitLab pipelines
+have passed, including a full rerun after correcting and verifying the hard
+process limit. The manager restarted cleanly and picked up subsequent work.
+The successful rerun tested `b764b8bf30eeeaefdae2c6e51a94ccf86f547237`, with
+3,950 runtime passes and 113 harness tests (one existing platform skip).
+Source integration is still in [draft PR #311](https://github.com/melliott18/cshell/pull/311);
+automatic default-branch runs begin after that PR is merged and mirrored.
+A separate probe downloaded and verified the successful artifacts over private
+HTTPS, then confirmed failed-test propagation, retained failed JUnit/logs and
+stop-on-failure behavior. Job containers were cleaned up. Consult the owning
+ticket for exact qualification evidence.
