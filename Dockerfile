@@ -36,6 +36,15 @@ RUN if [ -n "$TEST_TARGET" ]; then make "$TEST_TARGET"; fi
 
 CMD ["make", "test"]
 
+# Pre-provisioned GitLab job toolchain. Jobs use a fresh checkout, not /work.
+# Only the runner administrator builds/updates this image; no Docker job socket.
+FROM development AS ci
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+USER cshell
+
 # Pipeline executes this target's CMD without a host-side test wrapper.
 FROM development AS test
 RUN mkdir -p /work/test-results

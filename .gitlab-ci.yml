@@ -1,0 +1,40 @@
+# Supplementary private-mirror CI. GitHub Actions retains the full OS matrix.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH'
+    - when: never
+
+stages: [test]
+
+default:
+  tags: [cshell-homelab]
+  image:
+    name: cshell-ci:bookworm-v1
+    pull_policy: never
+  interruptible: true
+
+linux-regression:
+  stage: test
+  timeout: 90m
+  resource_group: cshell-homelab
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "1"
+    GIT_SUBMODULE_STRATEGY: none
+    RUNNER_SCRIPT_TIMEOUT: 80m
+    RUNNER_AFTER_SCRIPT_TIMEOUT: 5m
+  script:
+    - make -j2
+    - make test-tickets
+    - python3 tests/container_report.py --output test-results
+    - python3 tools/ci/package.py --commit "$CI_COMMIT_SHA" --output dist
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - test-results/
+      - dist/
+    reports:
+      junit: test-results/junit.xml
