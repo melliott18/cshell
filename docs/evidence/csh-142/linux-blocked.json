@@ -1,0 +1,12 @@
+{
+  "status": "blocked-before-container-creation",
+  "command": [
+    "sh",
+    "docs/evidence/csh-142/linux.sh"
+  ],
+  "exit_status": 125,
+  "reason": "Docker overlay2 backing filesystem is read-only",
+  "container_created": false,
+  "linux_tests_executed": false,
+  "impact_of_restart": "Would interrupt unrelated running Docker applications; restart not authorized."
+}

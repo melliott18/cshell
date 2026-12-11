@@ -69,7 +69,8 @@ All four conditions remain open:
 - [x] Add oracle rejection and setup/error/timeout cleanup regressions without changing predecessor expectations, provider pins or strict stock failures.
 - [x] Record native macOS and unprivileged Linux validation, exact source/provider provenance and unsuccessful attempts.
 - [x] Transfer every other residual contract and retained condition without losing environments, reasons or historical evidence.
-- [ ] Before closure, reserve and link a successor and align lifecycle state after prerequisite integration and acceptance.
+- [x] Reserve and link successor [CSH-142](CSH-142-ls-link-limits.md) for all remaining contracts and retained conditions.
+- [ ] Align lifecycle state after prerequisite integration and acceptance.
 
 ## Validation
 
@@ -102,3 +103,9 @@ Implementation is ready for stacked review. Acceptance remains blocked by
 CSH-140 integration; all remaining utility contracts and four conditions stay
 open here. A reserved successor is required before eventual closure. No hosted
 CI or sanitizer result is claimed by this local evidence.
+
+## Successor handoff
+
+[CSH-142](CSH-142-ls-link-limits.md) now owns all 21 individually open utility
+contracts and four retained conditions. The dispositions above retain the CSH-141
+historical scope; acceptance still requires CSH-140 integration.

@@ -28,6 +28,9 @@ CYCLIC_LINKS = {'b-self': 'b-self', 'c-cycle': 'd-cycle',
 
 
 def layout(spec):
+    if spec.get('chain_limits'):
+        from host_filesystem_ls_link_limits import LINKS as chain_links, BROKEN as chain_broken, ROOT as chain_root
+        return spec.get('links', chain_links), chain_broken, chain_root, errno.ELOOP
     if spec.get('failure') == 'ELOOP':
         return CYCLIC_LINKS, ('b-self', 'c-cycle', 'd-cycle'), 'cyclic-list', errno.ELOOP
     return LINKS, BROKEN, ROOT, errno.ENOENT
@@ -82,7 +85,12 @@ def setup(directory, row):
         return None
     if os.getuid() != os.geteuid() or os.geteuid() == 0:
         raise OSError('dangling witnesses require one unprivileged identity')
-    links, broken, root_name, failure = layout(row['ls_dangling'])
+    spec = dict(row['ls_dangling'])
+    if spec.get('chain_limits'):
+        # Provider paths are relative to its resolved cwd. An absolute probe
+        # through Darwin's /var alias would consume an extra symlink hop.
+        directory = directory.resolve(strict=True)
+    links, broken, root_name, failure = layout(spec)
     names = tuple(sorted((*FILES, *links)))
     root = directory / root_name
     root.mkdir()
@@ -90,6 +98,11 @@ def setup(directory, row):
         path = root / name
         path.write_bytes(content)
         path.chmod(0o640)
+    chain = None
+    if spec.get('chain_limits'):
+        from host_filesystem_ls_link_limits import prepare_chain
+        links, chain = prepare_chain(directory)
+        spec['links'] = links
     for name, target in links.items():
         (root / name).symlink_to(target)
     for name in names:
@@ -112,19 +125,23 @@ def setup(directory, row):
         except FileNotFoundError:
             continue
         raise OSError('missing namespace component exists: ' + name)
-    target = (root / 'e-valid').stat()
-    if (target.st_dev, target.st_ino) != (before['z-file']['device'], before['z-file']['inode']):
-        raise OSError('valid-link referent identity mismatch')
-    if target.st_ino == before['e-valid']['inode']:
-        raise OSError('valid-link and referent identity must differ')
+    for name in links.keys() - set(broken):
+        target = (root / name).stat()
+        if (target.st_dev, target.st_ino) != (before['z-file']['device'], before['z-file']['inode']):
+            raise OSError('valid-link referent identity mismatch')
+        if target.st_ino == before[name]['inode']:
+            raise OSError('valid-link and referent identity must differ')
     try:
         owners = {n: pwd.getpwuid(i['uid']).pw_name for n, i in before.items()}
         groups = {n: grp.getgrgid(i['gid']).gr_name for n, i in before.items()}
     except KeyError as error:
         raise OSError('fixture account lookup unavailable') from error
-    return dict(spec=row['ls_dangling'], before=before, probes=probes,
+    environment = dict(spec=spec, before=before, probes=probes,
                 owners=owners, groups=groups, uid=os.getuid(), euid=os.geteuid(),
                 probe='pre-exec lstat identity/type/size/time, stat ' + errno.errorcode[failure] + ', namespace and valid referent identity')
+    if chain is not None:
+        environment['chain'] = chain
+    return environment
 
 
 def output_matches(environment, output):
@@ -137,12 +154,12 @@ def output_matches(environment, output):
     prefix = root_name + '/' if spec['graph'] == 'operands' else ''
     pattern = b''
     if spec['graph'] == 'directory' and spec['form'] != '1':
-        total = sum(before['z-file' if follow and n == 'e-valid' else n]['blocks']
+        total = sum(before['z-file' if follow and n in links and n not in broken else n]['blocks']
                     for n in names if not (follow and n in broken))
         pattern += rb'total +' + str((total + 1) // 2).encode() + b'\n'
     for name in names:
         failed = follow and name in broken
-        info = before['z-file' if follow and name == 'e-valid' else name]
+        info = before['z-file' if follow and name in links and name not in broken else name]
         fields = [rb'\?' if failed else str(info['inode']).encode()]
         if spec['form'] != '1':
             if failed:
@@ -150,7 +167,7 @@ def output_matches(environment, output):
                 # are unavailable. Keep this profile policy separate from POSIX.
                 fields += [rb'l\?{9}', rb'\?', rb'\?', rb'\?', rb'\?', rb'\?']
             else:
-                key = 'z-file' if follow and name == 'e-valid' else name
+                key = 'z-file' if follow and name in links and name not in broken else name
                 owner = str(info['uid']) if spec['form'] == 'n' else environment['owners'][key]
                 group = str(info['gid']) if spec['form'] == 'n' else environment['groups'][key]
                 fields += [re.escape(stat.filemode(info['mode']).encode()) + rb'[+@.]?',
@@ -201,6 +218,8 @@ def diagnostics_match(row, output, provider):
 def verify(directory, environment):
     if environment is None:
         return [], None
+    if 'chain' in environment:
+        directory = directory.resolve(strict=True)
     links, broken, root_name, failure = layout(environment['spec'])
     names = tuple(sorted((*FILES, *links)))
     root = directory / root_name
@@ -218,4 +237,7 @@ def verify(directory, environment):
         missing_probe(root / name, failure)
     if sorted(p.name for p in root.iterdir()) != list(names):
         errors.append('dangling fixture namespace changed')
+    if 'chain' in environment:
+        from host_filesystem_ls_link_limits import verify_chain
+        errors.extend(verify_chain(directory, environment['chain']))
     return errors, after
