@@ -82,6 +82,7 @@ The runner can be paused in GitLab and its dedicated service stopped after
 cancelling/draining jobs. Keep mirror transfers and the existing GitHub workflows
 running. Do not delete shared Docker resources or change mirror branch history.
 
-Current rollout: configuration and local VM validation are being prepared;
-private enrollment and end-to-end GitLab scheduling remain pending. Consult the
+Current rollout: configuration is prepared and the direct VM regression, PTY
+and harness suites pass. Private enrollment and end-to-end GitLab execution
+remain pending. The first reviewed pipeline is queued with its runner paused. Consult the
 owning ticket for the exact tested commit and latest results.
