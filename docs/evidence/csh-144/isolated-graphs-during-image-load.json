@@ -1,0 +1,1 @@
+{"uname": ["Linux", "cshell-csh144", "6.8.0-147-generic", "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026", "aarch64"], "uid": 10001, "iterations": 100000, "seconds": 20.854707163, "failures": {"dotdot": [], "absolute": [[2131, 29, 40]], "local": []}}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/work/docs/evidence/csh-143/diagnose-boundary.py",
+    "--iterations",
+    "10000"
+  ],
+  "status": 0,
+  "seconds": 44.479802075000066,
+  "log": "linux-stability-before.log"
+}

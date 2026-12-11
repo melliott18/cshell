@@ -119,3 +119,4 @@ link-following precedence and continued error output. See [CSH-140 evidence](evi
 
 - [CSH-142 link-resolution-limit evidence](evidence/csh-142/README.md)
 - [CSH-143 validation completion](evidence/csh-143/README.md)
+- [CSH-144 isolated link-boundary validation](evidence/csh-144/README.md)

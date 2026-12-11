@@ -1,0 +1,18 @@
+{
+    "list": [
+        {
+            "ipv4": [
+            ],
+            "name": "CSE130",
+            "release": "Ubuntu 24.04 LTS",
+            "state": "Stopped"
+        },
+        {
+            "ipv4": [
+            ],
+            "name": "primary",
+            "release": "Ubuntu 24.04 LTS",
+            "state": "Stopped"
+        }
+    ]
+}

@@ -2061,3 +2061,12 @@ execution and all three shell modes. See [CSH-140 evidence](evidence/csh-140/REA
 `make test-host-filesystem-ls-cyclic` checks CSH-141 self and mutual symbolic-link cycles, independent ELOOP probes, physical metadata and selected-provider error continuation in all four execution modes. See [CSH-141 evidence](evidence/csh-141/README.md).
 
 `make test-host-filesystem-ls-link-limits` checks CSH-142 measured acyclic symlink resolution boundaries, exact listings and failed-dereference continuation in all four execution modes. See [CSH-142 evidence](evidence/csh-142/README.md).
+
+CSH-143 reproduced intermittent Linux boundary changes without invoking cshell
+or ls. [CSH-144](evidence/csh-144/README.md) demonstrates that unrelated mount
+activity can trigger these errors even across mount namespaces. For qualification,
+use the documented disposable VM with scheduled maintenance stopped and strict
+10,000-chain checks before and after the original suite. The quiescence helper
+requires an explicit disposable-VM marker; do not apply it to a shared host.
+Any failed stability or suite assertion still rejects the attempt. Preserve it
+separately before changing the environment; do not add retries or allowances.

@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-09 16:20:44 UTC",
+  "integration_prs": [
+    {
+      "number": 297,
+      "title": "CSH-139: Qualify ls time selectors and repair sort precedence",
+      "url": "https://github.com/melliott18/cshell/pull/297",
+      "state": "open",
+      "merged": false,
+      "head_sha": "6d1601e83ffa84989699728a6443064ad8c6fc01",
+      "base": "main"
+    },
+    {
+      "number": 298,
+      "title": "CSH-140: Qualify ls dangling-link listings and errors",
+      "url": "https://github.com/melliott18/cshell/pull/298",
+      "state": "open",
+      "merged": false,
+      "head_sha": "40dde06c1c6ba9d2692c33036b9a8e3e21d84f49",
+      "base": "test/CSH-139-ls-time-selectors"
+    },
+    {
+      "number": 300,
+      "title": "CSH-141: Qualify ls cyclic-link listings and errors",
+      "url": "https://github.com/melliott18/cshell/pull/300",
+      "state": "open",
+      "merged": false,
+      "head_sha": "d7285cbed27d5feb0cf703751258497b6fcd852a",
+      "base": "test/CSH-140-ls-dangling-links"
+    },
+    {
+      "number": 302,
+      "title": "CSH-142: Qualify measured ls link-resolution limits",
+      "url": "https://github.com/melliott18/cshell/pull/302",
+      "state": "open",
+      "merged": false,
+      "head_sha": "6be4c99189b84f90fccbdf41db2dd0411c72ae51",
+      "base": "test/CSH-141-ls-cyclic-links"
+    },
+    {
+      "number": 304,
+      "title": "CSH-143: Record Linux validation and link-boundary blocker",
+      "url": "https://github.com/melliott18/cshell/pull/304",
+      "state": "open",
+      "merged": false,
+      "head_sha": "a0aa375d76dbbbb298a99d6db70bfaa7a1b9e569",
+      "base": "test/CSH-142-ls-link-limits"
+    }
+  ]
+}

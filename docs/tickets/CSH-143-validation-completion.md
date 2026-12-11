@@ -19,7 +19,7 @@ Run the unchanged CSH-142 validation on unprivileged Linux, inspect hosted check
 ## Acceptance criteria
 
 - [x] Execute and retain unprivileged Linux focused, predecessor, full selected filesystem, harness, ownership and strict stock audit evidence, including failures.
-- [ ] Resolve the reproduced link-resolution instability before Linux qualification acceptance.
+- [x] Resolve the reproduced link-resolution instability before Linux qualification acceptance (bounded qualification completed in CSH-144).
 - [x] Verify source/provider provenance, unchanged predecessor expectations and failure identities, all residual environments/reasons, and cleanup.
 - [x] Reconcile CSH-142 acceptance gates with actual prerequisite integration and validation outcomes; retain open implementation ownership and all historical evidence.
 - [x] Run ticket tests and the live ticket identity check.
@@ -29,7 +29,7 @@ Run the unchanged CSH-142 validation on unprivileged Linux, inspect hosted check
 Use docs/evidence/csh-142/validate.py and linux.sh with separately retained CSH-143 output; run the evidence verifier, make test-tickets and python3 tools/tickets.py check --live. Record all unsuccessful attempts and distinguish local Linux from hosted CI.
 
 
-## Implementation and blocker
+## Historical implementation and blocker
 
 The unchanged CSH-142 implementation is validated on local unprivileged Linux.
 All 720 new assertions, both 720-assertion predecessor targets, 184 provider
@@ -49,3 +49,17 @@ See [complete evidence, diagnostics and reproduction](../evidence/csh-143/README
 CSH-141 and CSH-142 remain unmerged. This ticket owns validation and the new
 boundary observation; all 21 utility residual contracts/four retained conditions
 remain with CSH-142. No full-contract successor transfer or closure is claimed.
+
+## CSH-144 follow-up
+
+[CSH-144](CSH-144-link-boundary-validation.md) establishes unrelated mount activity
+as a sufficient trigger using an independent controlled reproducer. A disposable
+kernel with scheduled maintenance stopped passes the unchanged strict suite and
+both 10,000-chain stability checks: 21,723 selected assertions and the original
+307-test harness pass without retries or allowances. The original failed records
+above remain byte-preserved; they are not relabeled as passing. Fresh native
+qualification also passes. See [CSH-144 evidence](../evidence/csh-144/README.md).
+
+The validation blocker is resolved for the bounded qualification. This ticket
+remains blocked on integration of the CSH-139 through CSH-142 implementation
+stack, followed by CSH-143/144. Residual contract ownership remains CSH-142.

@@ -1,0 +1,118 @@
+[
+  {
+    "argv": [
+      "make",
+      "-j4",
+      "cshell",
+      "host-profile",
+      "build/tests/host_utility_helper"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 4.6550985840003705,
+    "log": "native-command-0.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_contract_inventory.py"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 0.0520921669958625,
+    "log": "native-command-1.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/test_host_contract_inventory.py"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 0.35360908300208393,
+    "log": "native-command-2.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/test_host_filesystem.py"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 396.37765945799765,
+    "log": "native-command-3.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-ls-link-limits"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 34.45524804099114,
+    "log": "native-command-4.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-ls-dangling",
+      "test-host-filesystem-ls-cyclic"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 41.027147749991855,
+    "log": "native-command-5.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--audit",
+      "--provider-audit",
+      "--path",
+      "/Users/mitchell/Projects/cshell/build/host-profile/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "--record",
+      "build/tests/host-filesystem-profile.json"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 465.42907004099106,
+    "log": "native-command-6.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-provider-audit"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 8.834508708008798,
+    "log": "native-command-7.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-audit"
+    ],
+    "status": 2,
+    "expected_status": 2,
+    "seconds": 342.45529854198685,
+    "log": "native-command-8.log"
+  },
+  {
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--extended-only",
+      "--provider-audit",
+      "--record",
+      "build/tests/host-filesystem-stock-provider-audit.json"
+    ],
+    "status": 1,
+    "expected_status": 1,
+    "seconds": 2.496978666007635,
+    "log": "native-command-9.log"
+  }
+]

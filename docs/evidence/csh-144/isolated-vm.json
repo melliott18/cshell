@@ -1,0 +1,35 @@
+{
+    "errors": [
+    ],
+    "info": {
+        "cshell-csh144": {
+            "cpu_count": "4",
+            "disks": {
+                "sda1": {
+                    "total": "12398279680",
+                    "used": "3854440960"
+                }
+            },
+            "image_hash": "50e24e1fb79e89116e939d90aa7738f7af48c442fa1bc2510131e0b39c50348e",
+            "image_release": "24.04 LTS",
+            "ipv4": [
+                "192.168.69.3",
+                "172.17.0.1"
+            ],
+            "load": [
+                0.94,
+                1.36,
+                0.74
+            ],
+            "memory": {
+                "total": 4090548224,
+                "used": 468410368
+            },
+            "mounts": {
+            },
+            "release": "Ubuntu 24.04.5 LTS",
+            "snapshot_count": "0",
+            "state": "Running"
+        }
+    }
+}
