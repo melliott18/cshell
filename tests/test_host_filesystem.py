@@ -51,6 +51,7 @@ import host_filesystem_ls_times as ls_times
 import host_filesystem_ls_ctime as ls_ctime
 import host_filesystem_ls_time_links as ls_time_links
 import host_filesystem_ls_ctime_links as ls_ctime_links
+import host_filesystem_ls_selectors as ls_selectors
 import host_filesystem_ls_size_links as ls_size_links
 import host_filesystem_ls_size as ls_size
 import host_filesystem_output as output_cases
@@ -1214,6 +1215,115 @@ class FilesystemHarnessTests(unittest.TestCase):
 
     def test_ls_time_links_matrix_and_oracle(self):
         self.check_ls_time_links_matrix_and_oracle(ls_time_links.cases())
+
+    def test_ls_selectors_matrix_and_oracle(self):
+        from datetime import datetime, timezone
+        # Literal clause-derived decisions, independent of the oracle parser.
+        decisions = dict(uSt=('a', 'a'), cSt=('c', 'c'), tuS=('s', 'a'),
+                         tcS=('s', 'c'), tSu=('a', 'a'), tSc=('c', 'c'),
+                         Stu=('a', 'a'), Stc=('c', 'c'), tcSu=('a', 'a'),
+                         tuSc=('c', 'c'), tucS=('s', 'c'), tcuS=('s', 'a'),
+                         Su=('s', 'a'), Sc=('s', 'c'), uS=('s', 'a'), cS=('s', 'c'))
+        rows = list(ls_selectors.cases())
+        self.assertEqual(len(rows), 576)
+        self.assertEqual(len({r['id'] for r in rows}), 576)
+        self.assertEqual({r['ls_selectors']['switches'] for r in rows}, set(decisions))
+        for row in rows:
+            with self.subTest(case=row['id']), tempfile.TemporaryDirectory() as root:
+                env = ls_selectors.setup(Path(root), row)
+                spec = row['ls_selectors']
+                self.assertEqual(''.join(a[1:] for a in row['args'] if a in ('-S', '-t', '-u', '-c')), spec['switches'])
+                key, clock = decisions[spec['switches']]
+                follow = spec['follow'] == 'L' or (spec['follow'] == 'H' and spec['graph'] == 'operands')
+                orders = (dict(s='alpha delta charlie bravo', a='charlie bravo alpha delta', c='bravo charlie alpha delta')
+                          if follow else dict(s='bravo charlie alpha delta', a='alpha delta bravo charlie', c='alpha bravo delta charlie'))
+                names = orders[key].split()
+                if spec['reverse']:
+                    names.reverse()
+                prefix = 'time-links/links/' if spec['graph'] == 'operands' else ''
+                lines, total = [], 0
+                for name in names:
+                    target = dict(alpha='a', bravo='bbbbbbb', charlie='ccc', delta='a')[name]
+                    path = 'targets/' + target if follow else 'links/' + name
+                    info = env['before'][path]
+                    total += info['blocks']
+                    if spec['form'] == '1':
+                        lines.append((prefix + name + '\n').encode())
+                        continue
+                    owner = str(info['uid']) if spec['form'] == 'n' else env['owners'][path]
+                    group = str(info['gid']) if spec['form'] == 'n' else env['groups'][path]
+                    size = (dict(a=19, bbbbbbb=3, ccc=7) if follow else dict(a=12, bbbbbbb=18, ccc=14))[target]
+                    if clock == 'a':
+                        day = (dict(alpha=3, bravo=4, charlie=5, delta=3) if follow else
+                               dict(alpha=5, bravo=4, charlie=3, delta=5))[name]
+                        date = f'Jan {day} 2000'
+                    else:
+                        dt = datetime.fromtimestamp(env['ctimes'][path] // 10**9, timezone.utc)
+                        month = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[dt.month - 1]
+                        date = f'{month} {dt.day} {dt.hour:02}:{dt.minute:02}'
+                    suffix = '' if follow else ' -> ../targets/' + target
+                    lines.append(f"{stat.filemode(info['mode'])} 1 {owner} {group} {size} {date} {prefix}{name}{suffix}\n".encode())
+                heading = (f'total {(total + 1) // 2}\n'.encode()
+                           if spec['graph'] == 'directory' and spec['form'] != '1' else b'')
+                good = heading + b''.join(lines)
+                self.assertTrue(ls_selectors.output_matches(env, good))
+                for bad in (good[:-1], good + lines[0], heading + b''.join(reversed(lines)), good.replace(b'alpha', b'wrong')):
+                    self.assertFalse(ls_selectors.output_matches(env, bad))
+                # Every alternative sort key has a distinct order on both graphs.
+                for alternate in ('tuS', 'tSu', 'tSc'):
+                    if decisions[alternate][0] != key:
+                        wrong = copy.deepcopy(env)
+                        wrong['spec']['switches'] = alternate
+                        self.assertFalse(ls_selectors.output_matches(wrong, good))
+                if spec['form'] != '1':
+                    wrong = copy.deepcopy(env)
+                    # Preserve size order while changing ONLY the printed clock.
+                    if key == 's':
+                        wrong['spec']['switches'] = 'tcS' if clock == 'a' else 'tuS'
+                        self.assertFalse(ls_selectors.output_matches(wrong, good))
+                    for bad in (good.replace(b' 1 ', b' 99 '), good.replace(b' 2000 ', b' 2001 ').replace(b':', b';')):
+                        self.assertFalse(ls_selectors.output_matches(env, bad))
+                self.assertEqual(ls_selectors.verify(Path(root), env)[0], [])
+
+    def test_ls_selectors_run_case_all_modes(self):
+        rows = list(ls_selectors.cases())
+        for i, switches in enumerate(ls_selectors.SWITCHES):
+            # Rotate through output/follow/graph/reversal combinations; the
+            # full profile separately executes the entire matrix through cshell.
+            row = rows[i * 36 + (i * 7) % 36]
+            spec = row['ls_selectors']
+            mismatch = switches in ('tSu', 'tSc', 'tcSu', 'tuSc')
+            mismatch |= sys.platform == 'darwin' and spec['graph'] == 'operands' and spec['follow'] == 'H'
+            for mode in ('direct', 'string', 'file', 'stdin'):
+                with self.subTest(case=row['id'], mode=mode), tempfile.TemporaryDirectory() as root:
+                    record = run_case(Path('/bin/sh'), {'ls': {'path': '/bin/ls'}}, os.defpath, row, mode, Path(root), None)
+                    self.assertEqual(record['verdict'], 'FAIL' if mismatch else 'PASS', record)
+                    self.assertEqual(record['errors'], ['stdout mismatch'] if mismatch else [], record)
+                    self.assertTrue(record['cleanup'])
+                    self.assertEqual(list(Path(root).iterdir()), [])
+
+    def test_ls_selectors_setup_failure_cleanup(self):
+        original = ls_ctime_links.advance
+        calls = []
+        def fail_advance(path, previous):
+            calls.append(str(path))
+            if len(calls) % 2 == 0:
+                raise OSError('injected selector ctime probe failure')
+            return original(path, previous)
+        for mode in ('direct', 'string', 'file', 'stdin'):
+            with tempfile.TemporaryDirectory() as root, \
+                    patch('host_filesystem_ls_ctime_links.advance', side_effect=fail_advance), \
+                    patch('host_filesystem.smoke.capture') as capture:
+                record = run_case(Path('/bin/sh'), {'ls': {'path': '/bin/ls'}}, os.defpath,
+                                  next(ls_selectors.cases()), mode, Path(root), None)
+                self.assertEqual((record['verdict'], record['phase']), ('FAIL', 'setup'))
+                self.assertIn('selector ctime probe failure', record['error'])
+                capture.assert_not_called()
+                self.assertTrue(record['cleanup'])
+                self.assertEqual(list(Path(root).iterdir()), [])
+
+    def test_ls_selectors_exec_failure_and_timeout_cleanup(self):
+        self.check_fixture_exec_failure_and_timeout_clean_all_modes(next(ls_selectors.cases()))
 
     def test_ls_sort_precedence_matrix_and_oracle(self):
         self.check_ls_time_links_matrix_and_oracle(ls_time_links.precedence_cases(), count=144)
@@ -4985,7 +5095,7 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
                 self.assertFalse(stdout_matches(output, output + b'wrong', Path('.'), Path('.'), row))
 
     def test_complete_unique_case_inventory(self):
-        rows = list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases())
+        rows = list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases())
         self.assertEqual({r['utility'] for r in rows}, set(UTILITIES))
         self.assertEqual(len({r['id'] for r in rows}), len(rows))
         self.assertTrue(all('gap' not in r for r in rows))
@@ -5122,6 +5232,8 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
         self.assertEqual(set(entry['csh118_assertions']), {r['id'] for r in ls_sockets.cases()})
         self.assertTrue(set(entry['csh118_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh119_assertions']), {r['id'] for r in ls_visibility.cases()})
+        self.assertEqual(set(entry['csh139_assertions']), {r['id'] for r in ls_selectors.cases()})
+        self.assertTrue(set(entry['csh139_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh138_assertions']), {r['id'] for r in ls_time_links.precedence_cases()})
         self.assertTrue(set(entry['csh138_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh137_assertions']), {r['id'] for r in ls_time_links.nanosecond_cases()})
@@ -5274,7 +5386,7 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
         root = Path(__file__).resolve().parent
         mapping = json.loads((root / 'host_filesystem_contracts.json').read_text())
         self.assertEqual({r['utility'] for r in mapping['utilities']}, set(UTILITIES))
-        ids = {r['id'] for r in list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases())}
+        ids = {r['id'] for r in list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases())}
         for row in mapping['utilities']:
             self.assertFalse(row['full_contract_qualified'])
             self.assertTrue(row['remaining'])

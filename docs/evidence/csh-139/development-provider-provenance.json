@@ -1,0 +1,15 @@
+{
+  "purpose": "Pre-repair development reproduction of tSu using independent kernel metadata; both strict stdout mismatches retained.",
+  "providers": [
+    {
+      "path": "/bin/ls",
+      "sha256": "5a83882945a6d212134c6f417b2af54e90dfdb53e589e99c5bc2deae5c68673b"
+    },
+    {
+      "path": "/Users/mitchell/.codex/worktrees/csh-138/cshell/build/host-ls",
+      "sha256": "14b7cd8bd16fc5235ca72f9160c0b482d1c7e8f43c66428ef4686fe114899a28"
+    }
+  ],
+  "predecessor_evidence": "docs/evidence/csh-138/native-host-filesystem-profile.json.gz",
+  "fixture_module_sha256": "226795ee38b00b2604d28929ec53ce1c5319bea77b9090e98d56ba430776f6b1"
+}

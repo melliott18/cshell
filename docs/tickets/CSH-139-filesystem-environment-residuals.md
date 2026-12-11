@@ -1,11 +1,11 @@
 # CSH-139: Supply remaining filesystem environments after ls sorting-precedence qualification
 
-- Status: ready
+- Status: review
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-137, CSH-138
-- Branch: Assigned when implementation starts
+- Branch: test/CSH-139-ls-time-selectors
 - Issue: [#294](https://github.com/melliott18/cshell/issues/294)
 
 ## Goal
@@ -17,15 +17,21 @@ Preserve every prior assertion, strict stock failure, exact provider/build
 identity and historical evidence. Utility/libc/platform vendors retain
 implementation ownership.
 
-## Next bounded implementation
+## Bounded implementation and residual handoff
 
-Prioritize ls time-selector/sort-key interactions: -u/-c with -S and -t,
-last-option precedence, and the timestamp printed in long output when size
-selects ordering. Establish the precise clause-derived matrix and independent
-size/access/modification/change-time probes before implementation. Include
-C-name ties, reversal, direct execution and all three shell modes. Keep any
-unprovided environment explicitly unqualified with a named successor at handoff.
-This is planned scope, not a claim that these cases already pass.
+This implementation supplies 576 ls cases / 2304 assertions for sixteen
+-u/-c/-S/-t sequences, link/referent selection, C-name ties, reversal,
+short/named/numeric fields and all four execution modes. Independent size,
+atime/mtime/ctime probes establish the oracle. A source patch repairs GNU ls
+selector-after-size sorting; strict stock failures are retained. See
+[CSH-139 evidence](../evidence/csh-139/README.md) for the exact matrix,
+provider patch and validation records.
+
+[CSH-140](CSH-140-filesystem-environment-residuals.md) ([#296](https://github.com/melliott18/cshell/issues/296))
+is reserved as the successor for every remaining contract and retained
+condition below. It remains blocked on integration of this bounded result.
+The per-utility environment/reason records are preserved in its ticket and the
+current ledgers. U-034/U-040 remain partial.
 
 ## Individual open dispositions
 
@@ -129,11 +135,11 @@ All other residuals in the current section map and ledger transfer to CSH-139.
 
 ## Acceptance criteria
 
-- [ ] Supply the next bounded environment and a clause-derived independent oracle; retain each other open contract's environment, reason and successor owner.
-- [ ] Require zero selected-profile allowances, exact provider/build provenance and unchanged predecessor expectations/failure identities.
-- [ ] Record native macOS and unprivileged Linux commands, channels/status, effects, setup errors and cleanup; retain unsuccessful attempts.
-- [ ] Update the section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence or claiming full qualification.
-- [ ] Before closing this ticket, reserve and link its successor through the shared registry, transfer all remaining contracts, and align Markdown and GitHub lifecycle state.
+- [x] Supply the next bounded environment and a clause-derived independent oracle; retain each other open contract's environment, reason and successor owner.
+- [x] Require zero selected-profile allowances, exact provider/build provenance and unchanged predecessor expectations/failure identities.
+- [x] Record native macOS and unprivileged Linux commands, channels/status, effects, setup errors and cleanup; retain unsuccessful attempts.
+- [x] Update the section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence or claiming full qualification.
+- [x] Before closing this ticket, reserve and link its successor through the shared registry, transfer all remaining contracts, and align Markdown and GitHub lifecycle state.
 
 ## Validation
 
@@ -142,7 +148,7 @@ test-host-filesystem-provider-audit test-host-filesystem-residual
 test-host-filesystem-isolated test-host-filesystem-interactive
 test-host-filesystem-decisions test-host-filesystem-metadata
 test-host-filesystem-recursive test-host-filesystem-path-limits test-host-filesystem-cwd
-test-host-filesystem-creation test-host-filesystem-output test-host-filesystem-cwd-logical test-host-filesystem-magic test-host-filesystem-calendar test-host-filesystem-reference test-host-filesystem-datetime test-host-filesystem-timezone test-host-filesystem-day-rules test-host-filesystem-transition-times test-host-filesystem-magic-strings test-host-filesystem-magic-messages test-host-filesystem-magic-types test-host-filesystem-magic-defaults test-host-filesystem-link-bytes test-host-filesystem-omitted-who test-host-filesystem-parent-graphs test-host-filesystem-removal test-host-filesystem-link-graphs test-host-filesystem-link-permissions test-host-filesystem-touch-permissions test-host-filesystem-touch-current test-host-filesystem-touch-objects test-host-filesystem-ls-blocks test-host-filesystem-ls-totals test-host-filesystem-ls-identity test-host-filesystem-ls-sockets test-host-filesystem-ls-visibility test-host-filesystem-ls-recursive test-host-filesystem-ls-operands test-host-filesystem-ls-names test-host-filesystem-ls-output test-host-filesystem-ls-utf8 test-host-filesystem-ls-stream test-host-filesystem-ls-long test-host-filesystem-ls-modes test-host-filesystem-ls-dates test-host-filesystem-ls-times test-host-filesystem-ls-ctime test-host-filesystem-ls-size test-host-filesystem-ls-size-links test-host-filesystem-ls-time-links test-host-filesystem-ls-ctime-links test-host-filesystem-ls-nanosecond-links test-host-filesystem-ls-sort-precedence` on native macOS and Linux as an unprivileged
+test-host-filesystem-creation test-host-filesystem-output test-host-filesystem-cwd-logical test-host-filesystem-magic test-host-filesystem-calendar test-host-filesystem-reference test-host-filesystem-datetime test-host-filesystem-timezone test-host-filesystem-day-rules test-host-filesystem-transition-times test-host-filesystem-magic-strings test-host-filesystem-magic-messages test-host-filesystem-magic-types test-host-filesystem-magic-defaults test-host-filesystem-link-bytes test-host-filesystem-omitted-who test-host-filesystem-parent-graphs test-host-filesystem-removal test-host-filesystem-link-graphs test-host-filesystem-link-permissions test-host-filesystem-touch-permissions test-host-filesystem-touch-current test-host-filesystem-touch-objects test-host-filesystem-ls-blocks test-host-filesystem-ls-totals test-host-filesystem-ls-identity test-host-filesystem-ls-sockets test-host-filesystem-ls-visibility test-host-filesystem-ls-recursive test-host-filesystem-ls-operands test-host-filesystem-ls-names test-host-filesystem-ls-output test-host-filesystem-ls-utf8 test-host-filesystem-ls-stream test-host-filesystem-ls-long test-host-filesystem-ls-modes test-host-filesystem-ls-dates test-host-filesystem-ls-times test-host-filesystem-ls-ctime test-host-filesystem-ls-size test-host-filesystem-ls-size-links test-host-filesystem-ls-time-links test-host-filesystem-ls-ctime-links test-host-filesystem-ls-nanosecond-links test-host-filesystem-ls-sort-precedence test-host-filesystem-ls-time-selectors` on native macOS and Linux as an unprivileged
 fixture identity. Retain separate nonzero stock `make test-host-filesystem-audit`
 and stock `tests/host_filesystem.py --extended-only --provider-audit` records.
 Add bounded setup/failure/timeout cleanup regressions for new environments.
@@ -159,7 +165,7 @@ qualification. Implementations continue on separately validated ticket commits.
 
 CSH-137 was integrated by PR #291 (`9539c95`); CSH-138 was integrated by PR #293
 (`35fe3e3`) after all 30 reported checks passed. Both dependencies are satisfied.
-This ticket is ready for implementation; no CSH-139 behavior has been qualified yet.
+This was the ready-state handoff before the implementation recorded above.
 
 ## Opening/handoff validation — 2026-12-02
 
@@ -170,3 +176,28 @@ with integrated CSH-138 preserves every utility and section assertion list and
 all four condition dispositions; only their current owner changes. Historical
 evidence and behavioral fixtures are untouched. These checks validate the
 handoff, not the planned CSH-139 implementation.
+
+## Implementation validation — 2026-12-03
+
+Ready for review; integration is not claimed. All 576 cases / 2,304 assertions
+pass on both native macOS and unprivileged Docker/Linux, in the full profile
+and dedicated target. Full filesystem profiles pass 19,491/19,563 assertions;
+both 287-test filesystem harnesses and 13-test ownership harnesses pass.
+All 58 Linux targets pass. Native completion uses the unchanged text recipe
+and language tail retry described in the evidence: three sample-observer
+timeouts remain retained with complete cleanup; all recovery recipes pass.
+No expectation, provider, allowance or deadline was changed for recovery.
+
+Stock full/provider audits retain 2,157/16 native and 1,154/eight Linux failures.
+The verifier proves every predecessor expectation and failure identity,
+2,304 new assertions per platform, exact provenance and cleanup, and preserved
+remaining environments/reasons. Sixteen stock short-H outputs coincide despite
+wrong sort/metadata behavior; exact expectations are unchanged and long fields
+still fail. The 24 ticket tests and offline/live identity checks pass with
+140 shared reservations. See [CSH-139 evidence](../evidence/csh-139/README.md)
+for commands, raw records, source hashes, limitations and the successful retry.
+
+CSH-140 / issue #296 owns all 21 residual utility contracts and four retained
+U-040 conditions, and stays blocked until this bounded result integrates.
+U-034/U-040 remain partial; utility/libc/platform vendors retain implementation
+ownership. Historical evidence remains unchanged.

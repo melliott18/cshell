@@ -1287,3 +1287,7 @@ test-host-filesystem-ls-nanosecond-links: cshell host-profile
 .PHONY: test-host-filesystem-ls-sort-precedence
 test-host-filesystem-ls-sort-precedence: cshell host-profile
 	$(PYTHON) tests/host_filesystem.py ./cshell --ls-sort-precedence-only --path "$(abspath build/host-profile/bin):$(shell getconf PATH)" --record build/tests/host-filesystem-ls-sort-precedence.json $(HOST_FILESYSTEM_FLAGS)
+
+.PHONY: test-host-filesystem-ls-time-selectors
+test-host-filesystem-ls-time-selectors: cshell host-profile
+	$(PYTHON) tests/host_filesystem.py ./cshell --ls-time-selectors-only --path "$(abspath build/host-profile/bin):$(shell getconf PATH)" --record build/tests/host-filesystem-ls-time-selectors.json $(HOST_FILESYSTEM_FLAGS)
