@@ -12,6 +12,7 @@ qualification. See the [runtime contract](candidate-runtime.md) and
 | --- | --- | --- |
 | `runtime` (default) | Debian runtime utilities, cshell, and Tini; no compiler, Python, or test sources | cshell reading stdin |
 | `test` | Full application-owned test environment and Pipeline reports | `python3 tests/container_report.py --output /work/test-results` |
+| `ci` | Administrator-provisioned GitLab toolchain with Git; fresh job checkout | `make test` |
 | `development` | Existing toolchain and fixtures for focused development | `make test` |
 
 All targets use UID/GID 10001:10001 for execution. The build uses Linux source

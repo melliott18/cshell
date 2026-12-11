@@ -148,7 +148,8 @@ harness self-tests separately validate the runner with helper programs.
 
 The Docker path requires Docker with a running Linux engine and uses its own
 compiler and Python. Native Linux, native macOS, and Docker checks also run
-in CI. See [Testing](docs/testing.md) for fixture authoring, executable selection,
+in CI. [Supplementary Homelab CI](docs/homelab-ci.md) uses the private GitLab
+mirror and a local Linux runner. See [Testing](docs/testing.md) for fixture authoring, executable selection,
 resource limits, direct Docker commands, and troubleshooting.
 
 ## Where to start
