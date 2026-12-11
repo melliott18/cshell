@@ -1,5 +1,9 @@
 # CSH-142: measured ls link-resolution limits
 
+[CSH-143](../csh-143/README.md) records the subsequent validation follow-up.
+The attempts and blockers below describe this original submission and remain
+preserved as historical evidence.
+
 This branch is stacked on CSH-141 commit `d7285cb`. Acceptance requires its
 integration. The new target supplies 180 cases / 720 assertions per platform;
 all 21 residual contracts and four retained U-040 conditions remain open.

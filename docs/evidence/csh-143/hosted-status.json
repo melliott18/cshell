@@ -1,0 +1,140 @@
+{
+  "checked_at": "2026-12-08",
+  "source_commit": "6be4c99189b84f90fccbdf41db2dd0411c72ae51",
+  "push": {
+    "workflow_runs": [
+      {
+        "id": 47952373606,
+        "name": "Tests",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 760,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952373606/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952373606/logs",
+        "workflow_id": 365490293
+      },
+      {
+        "id": 47952373610,
+        "name": "Ticket integrity",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 111,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952373610/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952373610/logs",
+        "workflow_id": 374113789
+      }
+    ]
+  },
+  "pull_request": {
+    "workflow_runs": [
+      {
+        "id": 47952442259,
+        "name": "Tests",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 761,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952442259/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952442259/logs",
+        "workflow_id": 365490293
+      },
+      {
+        "id": 47952441984,
+        "name": "Host text qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 71,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441984/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441984/logs",
+        "workflow_id": 370637029
+      },
+      {
+        "id": 47952441905,
+        "name": "Formatted-output environments",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 52,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441905/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441905/logs",
+        "workflow_id": 374039760
+      },
+      {
+        "id": 47952441962,
+        "name": "Terminal qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 55,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441962/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441962/logs",
+        "workflow_id": 370705255
+      },
+      {
+        "id": 47952441924,
+        "name": "Filesystem qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 124,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441924/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441924/logs",
+        "workflow_id": 370618739
+      },
+      {
+        "id": 47952442077,
+        "name": "Permission qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 50,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952442077/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952442077/logs",
+        "workflow_id": 370589063
+      },
+      {
+        "id": 47952441922,
+        "name": "Ticket integrity",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 112,
+        "jobs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441922/jobs",
+        "logs_url": "https://api.github.com/repos/melliott18/cshell/actions/runs/47952441922/logs",
+        "workflow_id": 374113789
+      }
+    ]
+  },
+  "prerequisite": {
+    "url": "https://github.com/melliott18/cshell/pull/300",
+    "number": 300,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "CSH-141 adds 180 cyclic-link cases / 720 assertions per platform. Self-links and mutual cycles cross operand/directory listings, physical/-H/-L selection and precedence, inode and long formats, indicators and reversal. Independent kernel probes require ELOOP; checks require exact metadata, diagnostics, continuation, preserved objects and cleanup. The shared CSH-140 oracle retains every predecessor case definition. Error-row rendering and continuation remain explicit selected-provider policies.\n\nValidation:\n\n- All 720 new assertions pass on native macOS and unprivileged Linux. Complete selected filesystem profiles pass 20,931 and 21,003 assertions, with zero failures or allowances.\n- All required recipes complete. Each 299-test harness initially passed 298 tests; its one inherited timeout-fixture test passed unchanged on retry. Original errors, nonzero statuses and skipped-recipe recovery are retained. No deadline or expectation was relaxed.\n- The combined verifier preserves predecessor expectations and failure identities, source/provider provenance, helper hashes and cleanup. Strict stock full/provider failures remain 3,021/16 native and 1,154/eight Linux; the 432 added native differences are the new cyclic-link policy checks.\n- Ownership checks, 24 ticket tests and live identity checks pass with 141 reservations. Temporary validation containers and the recovery image are removed.\n\nStacked on #298; acceptance requires CSH-140 integration. Refs #299. CSH-141 retains all 21 residual utility contracts and four conditions, with a successor required before closure. No shell/provider C changes, sanitizer qualification or hosted CI result is claimed.\n\n[Evidence, boundaries and reproduction](https://github.com/melliott18/cshell/blob/test/CSH-141-ls-cyclic-links/docs/evidence/csh-141/README.md).",
+    "title": "CSH-141: Qualify ls cyclic-link listings and errors",
+    "base": "test/CSH-140-ls-dangling-links",
+    "base_sha": "40dde06c1c6ba9d2692c33036b9a8e3e21d84f49",
+    "head": "test/CSH-141-ls-cyclic-links",
+    "head_sha": "d7285cbed27d5feb0cf703751258497b6fcd852a",
+    "head_repo_id": 620546067,
+    "head_repo_full_name": "melliott18/cshell",
+    "merge_commit_sha": "b480268884f98ed98a3e4f43796f0b3f36b95456",
+    "user": {
+      "login": "melliott18",
+      "name": "melliott18",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/45785117?v=4",
+      "id": 45785117
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-06T23:25:15Z",
+    "updated_at": "2026-12-06T23:25:15Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 241,
+    "additions": 9253,
+    "deletions": 253,
+    "display_url": "https://github.com/melliott18/cshell/pull/300",
+    "display_title": "CSH-141: Qualify ls cyclic-link listings and errors"
+  }
+}

@@ -65,7 +65,7 @@ All four conditions remain open:
 
 - [x] Measure adjacent success/ELOOP depths independently, with exact metadata, fields, diagnostics, continuation, preservation and cleanup in all four execution modes.
 - [x] Add oracle rejection, ancestor-alias, setup/probe/mutation and timeout cleanup regressions; preserve predecessor cases and provider pins.
-- [ ] Record native macOS and unprivileged Linux validation, source/provider provenance and unsuccessful attempts.
+- [x] Record native macOS and unprivileged Linux validation, source/provider provenance and unsuccessful attempts.
 - [x] Transfer all other contracts and four retained conditions without losing environments, reasons or historical evidence.
 - [ ] Before closure, link a reserved successor and align lifecycle state after prerequisite integration and acceptance.
 
@@ -106,3 +106,18 @@ integration and Linux validation: Docker rejected container creation because
 its overlay2 backing filesystem is read-only. Unrelated running applications
 were not restarted. No Linux, hosted CI or sanitizer result is claimed here.
 All other residuals remain open; reserve a successor before eventual closure.
+
+## CSH-143 validation follow-up
+
+[CSH-143](CSH-143-validation-completion.md) / [#303](https://github.com/melliott18/cshell/issues/303)
+executes the outstanding Linux validation and retains its results separately.
+The earlier Docker-launch blocker is cleared. Linux passes all 720 focused
+assertions, both predecessor targets and the selected-provider audit, but the
+full profile retains one inconsistent chain-resolution probe. A standalone
+10,000-chain diagnostic reproduces 32 failure records without cshell or ls.
+Qualification remains blocked by this CSH-143-owned observation and prerequisite
+integration. The original failures above remain historical evidence.
+
+CSH-143 is a validation follow-up, not a full residual implementation successor.
+All 21 utility contracts and four conditions retain CSH-142 ownership; the
+successor/closure acceptance gate remains unchecked.

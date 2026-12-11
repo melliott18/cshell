@@ -1,0 +1,118 @@
+[
+  {
+    "argv": [
+      "make",
+      "-j4",
+      "cshell",
+      "host-profile",
+      "build/tests/host_utility_helper"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 48.539454189,
+    "log": "linux-command-0.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_contract_inventory.py"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 0.05951670799998965,
+    "log": "linux-command-1.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/test_host_contract_inventory.py"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 0.40480208299999276,
+    "log": "linux-command-2.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/test_host_filesystem.py"
+    ],
+    "status": 1,
+    "expected_status": 0,
+    "seconds": 328.698342315,
+    "log": "linux-command-3.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-ls-link-limits"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 6.639645710999957,
+    "log": "linux-command-4.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-ls-dangling",
+      "test-host-filesystem-ls-cyclic"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 9.531971587000044,
+    "log": "linux-command-5.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--audit",
+      "--provider-audit",
+      "--path",
+      "/work/build/host-profile/bin:/bin:/usr/bin",
+      "--record",
+      "build/tests/host-filesystem-profile.json"
+    ],
+    "status": 1,
+    "expected_status": 0,
+    "seconds": 159.04174103000003,
+    "log": "linux-command-6.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-provider-audit"
+    ],
+    "status": 0,
+    "expected_status": 0,
+    "seconds": 2.315644875999965,
+    "log": "linux-command-7.log"
+  },
+  {
+    "argv": [
+      "make",
+      "test-host-filesystem-audit"
+    ],
+    "status": 2,
+    "expected_status": 2,
+    "seconds": 212.81201605499996,
+    "log": "linux-command-8.log"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "tests/host_filesystem.py",
+      "./cshell",
+      "--extended-only",
+      "--provider-audit",
+      "--record",
+      "build/tests/host-filesystem-stock-provider-audit.json"
+    ],
+    "status": 1,
+    "expected_status": 1,
+    "seconds": 1.588659501000052,
+    "log": "linux-command-9.log"
+  }
+]

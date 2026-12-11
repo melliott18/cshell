@@ -39,7 +39,13 @@ def transfer(value):
     return 'CSH-142' if value == 'CSH-141' else value
 
 
-def verify(platforms):
+def verify(platforms, evidence_dirs=None, summary_path=None, unqualified_profile_failures=None):
+    """Check evidence integrity; explicitly retained failures remain unqualified.
+
+    The default CLI still requires the original acceptance conditions. A caller
+    auditing known failed evidence must expose unqualified_profile_failures and
+    return a failing qualification status, as the CSH-143 wrapper does.
+    """
     baseline = json.loads((HERE / 'baseline.json').read_text())
     for name, digest in baseline['unchanged_files'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
@@ -71,43 +77,47 @@ def verify(platforms):
     assert hashlib.sha256((HERE.with_name('csh-139') / 'ls.html').read_bytes()).hexdigest() == ls['source_sha256']
     result = {}
     for label in platforms:
-        commands = json.loads((HERE / f'{label}-commands.json').read_text())
+        evidence = (evidence_dirs or {}).get(label, HERE)
+        retained_failures = (unqualified_profile_failures or {}).get(label)
+        commands = json.loads((evidence / f'{label}-commands.json').read_text())
         assert len(commands) == 10
         assert all(r['status'] == r['expected_status'] for i, r in enumerate(commands) if i not in (3, 6)), commands
         recovered = commands[3]['status'] != 0
         recovery = None
         if recovered:
-            recovery = json.loads((HERE / f'{label}-harness-recovery.json').read_text())
+            recovery = json.loads((evidence / f'{label}-harness-recovery.json').read_text())
             assert recovery['status'] == 0 and recovery['original_status'] == commands[3]['status']
             harness_name = recovery['log'] + '.gz'
         else:
             harness_name = f'{label}-command-3.log.gz'
-        harness = gzip.decompress((HERE / harness_name).read_bytes()).decode()
+        harness = gzip.decompress((evidence / harness_name).read_bytes()).decode()
         assert 'Ran 307 tests in ' in harness and '\nOK\n' in harness and 'FAILED' not in harness
-        assert 'Ran 13 tests in ' in gzip.decompress((HERE / f'{label}-command-2.log.gz').read_bytes()).decode()
+        assert 'Ran 13 tests in ' in gzip.decompress((evidence / f'{label}-command-2.log.gz').read_bytes()).decode()
         files = source_identity()['files']
         for header in ('host-test-provider.h', 'host-newgrp-provider.h'):
-            files['build/' + header] = hashlib.sha256(gzip.decompress((HERE / f'{label}-{header}.gz').read_bytes())).hexdigest()
+            files['build/' + header] = hashlib.sha256(gzip.decompress((evidence / f'{label}-{header}.gz').read_bytes())).hexdigest()
         source_hash = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
         if recovery is not None:
             assert recovery['source_identity']['sha256'] == source_hash
         clock_recovery = None
         replay = {}
-        if commands[6]['status'] != 0:
+        if retained_failures:
+            assert commands[6]['status'] == 1
+        elif commands[6]['status'] != 0:
             assert label == 'native' and commands[6]['status'] == 1
-            clock_recovery = json.loads((HERE / 'native-clock-recovery.json').read_text())
+            clock_recovery = json.loads((evidence / 'native-clock-recovery.json').read_text())
             assert clock_recovery['status'] == 0 and clock_recovery['source_identity']['sha256'] == source_hash
-            clock_report = read(HERE / 'native-host-filesystem-touch-current.json.gz')
+            clock_report = read(evidence / 'native-host-filesystem-touch-current.json.gz')
             assert clock_report['source_identity']['sha256'] == source_hash
             assert clock_report['totals'] == {'PASS': 240, 'FAIL': 0}
             assert all(r['cleanup'] and not r['errors'] for r in clock_report['cases'])
             replay = {(r['id'], r['mode']): r for r in clock_report['cases']}
         reports = {}
         for suffix in ('profile', 'ls-link-limits', 'ls-dangling', 'ls-cyclic', 'provider-audit', 'audit', 'stock-provider-audit'):
-            report = read(HERE / f'{label}-host-filesystem-{suffix}.json.gz')
+            report = read(evidence / f'{label}-host-filesystem-{suffix}.json.gz')
             assert report['source_identity']['sha256'] == source_hash, (label, suffix)
             assert all(r['cleanup'] for r in report['cases']), (label, suffix)
-            if suffix not in ('audit', 'stock-provider-audit') and not (suffix == 'profile' and clock_recovery):
+            if suffix not in ('audit', 'stock-provider-audit') and not (suffix == 'profile' and (clock_recovery or retained_failures)):
                 assert report['totals']['FAIL'] == 0
             assert not report['full_contracts_qualified'] and report['uid'] != 0
             reports[suffix] = report
@@ -123,7 +133,9 @@ def verify(platforms):
         assert focused['totals'] == {'PASS': 720, 'FAIL': 0}
         assert keys(current) - keys(old) == keys(focused) == expected
         failures = [r for r in current['cases'] if r['verdict'] == 'FAIL']
-        if clock_recovery:
+        if retained_failures:
+            assert [(r['id'], r['mode'], r['errors']) for r in failures] == retained_failures
+        elif clock_recovery:
             assert [(r['id'], r['mode'], r['errors']) for r in failures] == [('touch/current-existing-777-access', 'file', ['touch clock interval moved or is invalid'])]
             clock = failures[0]['touch_current_observed']
             assert clock['end']['realtime_ns'] < clock['start']['realtime_ns']
@@ -140,7 +152,7 @@ def verify(platforms):
                 assert stable(other) == stable(recovered_row)
                 other = recovered_row
             assert stable(row) == stable(other) and row['verdict'] == other['verdict'], row['id']
-        manifest = read(HERE / f'{label}-manifest.json.gz')
+        manifest = read(evidence / f'{label}-manifest.json.gz')
         for name, provider in manifest['executables'].items():
             if name in current['providers']:
                 assert provider['sha256'] == current['providers'][name]['sha256'], name
@@ -194,11 +206,15 @@ def verify(platforms):
             stock[suffix] = dict(totals=after['totals'], new_failure_identities=sorted(added))
         if label == 'linux':
             assert current['uid'] == current['gid'] == 10001
-            assert set(json.loads((HERE / 'linux-capacity.json').read_text()).values()) == {512 * 1024 * 1024}
+            assert set(json.loads((evidence / 'linux-capacity.json').read_text()).values()) == {512 * 1024 * 1024}
         result[label] = dict(clock_replay_passed=bool(clock_recovery), harness_recovery_passed=bool(recovery), totals={k: v['totals'] for k, v in reports.items()}, measured_limits=sorted(limits),
                              source_sha256=source_hash, provider_sha256=focused['providers']['ls']['sha256'], stock=stock)
-    (HERE / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
+        if retained_failures:
+            result[label]['unqualified_profile_failures'] = retained_failures
+    (summary_path or HERE / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({k: dict(totals=v['totals'], measured_limits=v['measured_limits']) for k, v in result.items()}, indent=2))
+
+    return result
 
 
 if __name__ == '__main__':
