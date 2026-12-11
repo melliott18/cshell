@@ -34,9 +34,9 @@ versus referent identity independently of the provider. See the
 Error-row placeholders, failed-operand omission and continued error output are
 explicit selected-provider policies; they are not POSIX-prescribed output
 bytes. Other errors, graphs, cycles, locales and resources remain open. All
-21 residual contracts and four retained conditions remain owned here. A
-successor must be reserved and linked before eventual closure, after the
-prerequisite and bounded implementation have been accepted.
+21 residual contracts and four retained conditions now transfer to the reserved
+[CSH-141 successor](CSH-141-ls-cyclic-links.md). Closure still requires
+prerequisite integration and acceptance of this bounded implementation.
 
 ## Individual open dispositions
 
@@ -124,6 +124,14 @@ pass. See [complete evidence](../evidence/csh-140/README.md) for commands,
 platforms, policy boundaries and unsuccessful attempts.
 
 Implementation is ready for stacked review; acceptance remains blocked by
-CSH-139 integration. The ticket remains open, owns every residual and cannot
-close before a reserved successor handoff. Hosted CI and sanitizer validation
+CSH-139 integration. The ticket remains open; the reserved CSH-141 successor now owns every
+residual. Prerequisite integration and acceptance are still required for closure. Hosted CI and sanitizer validation
 are not claimed by this local evidence.
+
+## CSH-141 successor handoff
+
+[CSH-141](CSH-141-ls-cyclic-links.md), reserved as [#299](https://github.com/melliott18/cshell/issues/299),
+now owns all remaining utility contracts and four retained conditions. It adds
+bounded cyclic-link witnesses on a stacked branch. The handoff does not close
+CSH-140 or satisfy its CSH-139 integration prerequisite; historical evidence and
+all original requirements remain intact.
