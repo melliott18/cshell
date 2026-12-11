@@ -1,12 +1,23 @@
 # CSH-140: Supply remaining filesystem environments after ls time-selector qualification
 
-- Status: blocked
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-139
 - Branch: `test/CSH-140-ls-dangling-links`
 - Issue: [#296](https://github.com/melliott18/cshell/issues/296)
+
+## Integration — 2026-12-11
+
+Integrated into `main` in [PR #298](https://github.com/melliott18/cshell/pull/298).
+CSH-139 is integrated and the reserved CSH-141 successor is integrated. The
+dangling-link qualification and residual handoff are accepted.
+
+All 21 residual utility contracts and four U-040 conditions remain open under
+[CSH-142](CSH-142-ls-link-limits.md). Closure accepts only this ticket’s bounded
+scope; it does not claim complete POSIX qualification. Earlier implementation
+and blocker statements below describe the retained pre-integration history.
 
 ## Goal
 
@@ -84,7 +95,7 @@ All four conditions remain open:
 - [x] Require zero selected-profile allowances, exact provider/build provenance and unchanged predecessor expectations/failure identities.
 - [x] Record native macOS and unprivileged Linux commands, channels/status, effects, setup errors and cleanup; retain unsuccessful attempts.
 - [x] Update the section map, ownership manifest and U-034/U-040 evidence without rewriting historical evidence or claiming full qualification.
-- [ ] Before closing, reserve and link a successor through the shared registry, transfer all remaining contracts, and align Markdown and GitHub lifecycle state.
+- [x] Before closing, reserve and link a successor through the shared registry, transfer all remaining contracts, and align Markdown and GitHub lifecycle state.
 
 ## Validation
 

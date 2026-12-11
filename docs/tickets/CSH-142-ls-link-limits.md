@@ -8,6 +8,21 @@
 - Branch: `test/CSH-142-ls-link-limits`
 - Issue: [#301](https://github.com/melliott18/cshell/issues/301)
 
+## Integration and remaining closure gate — 2026-12-11
+
+The bounded link-resolution implementation is integrated into `main` in
+[PR #302](https://github.com/melliott18/cshell/pull/302), along with CSH-141.
+CSH-143/144 complete the Linux validation follow-up and resolve the bounded
+qualification blocker through independent trigger diagnosis and isolated strict
+validation. The original unsuccessful evidence remains unchanged.
+
+This ticket remains blocked on its successor/closure acceptance gate: all 21
+residual utility contracts and four U-040 conditions still belong here. Neither
+CSH-143/144 validation nor CSH-145 recursive-cycle coverage transfers the full
+remaining scope. No successor is allocated by this integration update. Earlier
+statements below about unmerged prerequisites and validation blockers are
+historical; the residual ownership and unchecked successor gate remain current.
+
 ## Goal
 
 Extend CSH-141 with measured acyclic link-resolution boundaries and retain all

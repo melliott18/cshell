@@ -1,12 +1,24 @@
 # CSH-139: Supply remaining filesystem environments after ls sorting-precedence qualification
 
-- Status: review
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-137, CSH-138
 - Branch: test/CSH-139-ls-time-selectors
 - Issue: [#294](https://github.com/melliott18/cshell/issues/294)
+
+## Integration — 2026-12-11
+
+Integrated into `main` in [PR #297](https://github.com/melliott18/cshell/pull/297).
+CSH-139 and its prerequisites are integrated. The bounded time-selector
+qualification is accepted; the residual handoff through CSH-140 and CSH-141
+remains preserved.
+
+All 21 residual utility contracts and four U-040 conditions remain open under
+[CSH-142](CSH-142-ls-link-limits.md). Closure accepts only this ticket’s bounded
+scope; it does not claim complete POSIX qualification. Earlier implementation
+and blocker statements below describe the retained pre-integration history.
 
 ## Goal
 

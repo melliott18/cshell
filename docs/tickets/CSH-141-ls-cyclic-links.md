@@ -1,12 +1,23 @@
 # CSH-141: Qualify ls cyclic-link failures and retain filesystem residuals
 
-- Status: blocked
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-140
 - Branch: `test/CSH-141-ls-cyclic-links`
 - Issue: [#299](https://github.com/melliott18/cshell/issues/299)
+
+## Integration — 2026-12-11
+
+Integrated into `main` in [PR #300](https://github.com/melliott18/cshell/pull/300).
+CSH-140 is integrated and the reserved CSH-142 successor is integrated. The
+cyclic-link qualification and residual handoff are accepted.
+
+All 21 residual utility contracts and four U-040 conditions remain open under
+[CSH-142](CSH-142-ls-link-limits.md). Closure accepts only this ticket’s bounded
+scope; it does not claim complete POSIX qualification. Earlier implementation
+and blocker statements below describe the retained pre-integration history.
 
 ## Goal
 
@@ -70,7 +81,7 @@ All four conditions remain open:
 - [x] Record native macOS and unprivileged Linux validation, exact source/provider provenance and unsuccessful attempts.
 - [x] Transfer every other residual contract and retained condition without losing environments, reasons or historical evidence.
 - [x] Reserve and link successor [CSH-142](CSH-142-ls-link-limits.md) for all remaining contracts and retained conditions.
-- [ ] Align lifecycle state after prerequisite integration and acceptance.
+- [x] Align lifecycle state after prerequisite integration and acceptance.
 
 ## Validation
 
