@@ -252,3 +252,5 @@ execution and all three shell modes. See [CSH-140 evidence](docs/evidence/csh-14
 `make test-host-filesystem-ls-cyclic` checks CSH-141 self and mutual symbolic-link cycles, independent ELOOP probes, physical metadata and selected-provider error continuation in all four execution modes. See [CSH-141 evidence](docs/evidence/csh-141/README.md).
 
 `make test-host-filesystem-ls-link-limits` checks CSH-142 measured acyclic symlink resolution boundaries, exact listings and failed-dereference continuation in all four execution modes. See [CSH-142 evidence](docs/evidence/csh-142/README.md).
+
+`make test-host-filesystem-ls-recursive-cycles` checks CSH-145 bounded recursive directory cycles, harmless aliases, selected-provider continuation and cleanup in all four execution modes. See [CSH-145 evidence](docs/evidence/csh-145/README.md).

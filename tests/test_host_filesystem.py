@@ -39,6 +39,7 @@ import host_filesystem_ls_identity as ls_identity
 import host_filesystem_ls_sockets as ls_sockets
 import host_filesystem_ls_visibility as ls_visibility
 import host_filesystem_ls_recursive as ls_recursive
+import host_filesystem_ls_recursive_cycles as ls_recursive_cycles
 import host_filesystem_ls_operands as ls_operands
 import host_filesystem_ls_names as ls_names
 import host_filesystem_ls_output as ls_output
@@ -3231,6 +3232,132 @@ class FilesystemHarnessTests(unittest.TestCase):
                 self.assertTrue(record['cleanup'])
                 self.assertEqual(list(Path(root).iterdir()), [])
 
+    @staticmethod
+    def recursive_cycle_output(env):
+        return b'\n'.join(name.encode() + b':\n' + b''.join(
+            (str(e['inode']).encode() + b' ' if e['inode'] is not None else b'') +
+            e['name'].encode() + b'\n' for e in section['entries'])
+            for name, section in env['sections'].items())
+
+    def test_ls_recursive_cycles_matrix_and_independent_probes(self):
+        rows = list(ls_recursive_cycles.cases())
+        self.assertEqual(len(rows), 120)
+        self.assertEqual(len({r['id'] for r in rows}), 120)
+        for row in rows:
+            with self.subTest(case=row['id']), tempfile.TemporaryDirectory() as tmp:
+                env = ls_recursive_cycles.setup(Path(tmp), row)
+                spec = row['ls_recursive_cycles']
+                follow = spec['follow'] in ('L', 'HL')
+                paths = ['tree', 'tree/branch', 'tree/z-branch', 'z-later']
+                if follow:
+                    paths += ['tree/a-alias', 'tree/b-alias']
+                self.assertEqual(set(env['sections']), {'recursive-cycles/' + p for p in paths})
+                before = env['before']
+                for name in ('tree/self', 'tree/.hidden-loop', 'tree/branch/up'):
+                    self.assertEqual(env['probes'][name]['inode'], before['tree']['inode'])
+                    self.assertNotEqual(before[name]['inode'], before['tree']['inode'])
+                self.assertEqual(before['tree/a-alias/.']['inode'], before['tree/b-alias/.']['inode'])
+                self.assertEqual(before['tree/a-alias/.']['inode'], before['tree/z-branch']['inode'])
+                names = ['a-alias', 'b-alias', 'branch', 'file', 'self', 'z-branch']
+                if spec['selection'] != 'default':
+                    names += ['.hidden-loop']
+                if spec['selection'] == 'a':
+                    names += ['.', '..']
+                names.sort(reverse=spec['reverse'])
+                rendered = []
+                for n in names:
+                    suffix = ''
+                    is_link = n in ('a-alias', 'b-alias', 'self', '.hidden-loop')
+                    is_dir = n in ('.', '..', 'branch', 'z-branch') or follow and is_link
+                    if spec['rendering'] in ('F', 'p') and is_dir:
+                        suffix = '/'
+                    elif spec['rendering'] == 'F' and is_link:
+                        suffix = '@'
+                    rendered.append(n + suffix)
+                self.assertEqual([e['name'] for e in env['sections']['recursive-cycles/tree']['entries']], rendered)
+                output = self.recursive_cycle_output(env)
+                self.assertTrue(ls_recursive_cycles.output_matches(env, output))
+                self.assertEqual(ls_recursive_cycles.verify(Path(tmp), env)[0], [])
+
+    def test_ls_recursive_cycles_reject_incomplete_or_extra_output(self):
+        row = next(r for r in ls_recursive_cycles.cases() if r['id'].endswith('L-a-0-inode'))
+        with tempfile.TemporaryDirectory() as tmp:
+            env = ls_recursive_cycles.setup(Path(tmp), row)
+            output = self.recursive_cycle_output(env)
+            blocks = output.split(b'\n\n')
+            for bad in (b'\n\n'.join(blocks[:-1]), output + b'\n\n' + blocks[0] + b'\n',
+                        output.replace(b'/a-alias:', b'/self:'), output.split(b':\n', 1)[1],
+                        output.replace(b' leaf\n', b' other\n'),
+                        output.replace(str(env['before']['tree']['inode']).encode() + b' ', b'0 '),
+                        output + b'garbage\n'):
+                self.assertFalse(ls_recursive_cycles.output_matches(env, bad), bad)
+
+    def test_ls_recursive_cycles_diagnostics_require_exact_cycle_set(self):
+        row = next(r for r in ls_recursive_cycles.cases() if r['id'].endswith('L-a-0-plain'))
+        paths = ['recursive-cycles/tree/self', 'recursive-cycles/tree/branch/up',
+                 'recursive-cycles/tree/.hidden-loop']
+        lines = [b'ls: ' + p.encode() + b': not listing already-listed directory\n' for p in paths]
+        good = b''.join(lines)
+        self.assertTrue(ls_recursive_cycles.diagnostics_match(row, good, '/bin/ls'))
+        self.assertTrue(ls_recursive_cycles.diagnostics_match(row, b''.join(reversed(lines)), '/bin/ls'))
+        for bad in (b'', b''.join(lines[:-1]), good + lines[0],
+                    good.replace(b'/self:', b'/a-alias:'), good.replace(b'not listing', b'cannot stat'),
+                    good.replace(b'ls:', b'other:'), good + b'junk\n'):
+            self.assertFalse(ls_recursive_cycles.diagnostics_match(row, bad, '/bin/ls'))
+        physical = next(ls_recursive_cycles.cases())
+        self.assertTrue(ls_recursive_cycles.diagnostics_match(physical, b'', '/bin/ls'))
+        self.assertFalse(ls_recursive_cycles.diagnostics_match(physical, good, '/bin/ls'))
+
+    def test_ls_recursive_cycles_run_case_rejects_channel_status_and_mutation_errors(self):
+        row = next(r for r in ls_recursive_cycles.cases() if r['id'].endswith('L-a-0-inode'))
+        for fault in (None, 'stdout', 'stderr', 'status', 'bytes', 'mode', 'link', 'entries'):
+            for mode in ('direct', 'string', 'file', 'stdin'):
+                def capture(binary, invocation, cwd, *args, **kwargs):
+                    root = cwd / ls_recursive_cycles.ROOT
+                    before = ls_recursive_cycles.measurements(root, ls_recursive_cycles.NAMES)
+                    env = dict(sections=ls_recursive_cycles.expected_sections(before, row['ls_recursive_cycles']))
+                    output = self.recursive_cycle_output(env)
+                    diagnostics = b''.join(b'ls: ' + p.encode() + b': not listing already-listed directory\n'
+                                           for p in ls_recursive_cycles.cycle_paths(row['ls_recursive_cycles']))
+                    if fault == 'bytes':
+                        (root / 'guard').write_bytes(b'changed')
+                    elif fault == 'mode':
+                        (root / 'tree/branch/leaf').chmod(0o400)
+                    elif fault == 'link':
+                        (root / 'tree/self').unlink()
+                        (root / 'tree/self').symlink_to('branch/..')
+                    elif fault == 'entries':
+                        (root / 'z-later/extra').write_bytes(b'extra')
+                    return (0 if fault == 'status' else 2,
+                            dict(stdout=output + (b'bad' if fault == 'stdout' else b''),
+                                 stderr=b'' if fault == 'stderr' else diagnostics), [])
+                with self.subTest(fault=fault, mode=mode), tempfile.TemporaryDirectory() as tmp, \
+                        patch('host_filesystem.smoke.capture', side_effect=capture):
+                    record = run_case(Path('/bin/sh'), {'ls': {'path': '/bin/ls'}},
+                                      os.defpath, row, mode, Path(tmp), None)
+                    self.assertEqual(record['verdict'], 'PASS' if fault is None else 'FAIL', record)
+                    self.assertTrue(record['cleanup'])
+                    self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_ls_recursive_cycles_partial_setup_and_bad_probe_cleanup(self):
+        row = next(ls_recursive_cycles.cases())
+        for failure in ('link', 'probe'):
+            for mode in ('direct', 'string', 'file', 'stdin'):
+                target = ('host_filesystem_ls_recursive_cycles.os.symlink' if failure == 'link'
+                          else 'host_filesystem_ls_recursive_cycles.measurements')
+                with self.subTest(failure=failure, mode=mode), tempfile.TemporaryDirectory() as tmp, \
+                        patch(target, side_effect=OSError('injected failure')), \
+                        patch('host_filesystem.smoke.capture') as capture:
+                    record = run_case(Path('/bin/sh'), {'ls': {'path': '/bin/ls'}},
+                                      os.defpath, row, mode, Path(tmp), None)
+                    self.assertEqual((record['verdict'], record['phase']), ('FAIL', 'setup'))
+                    capture.assert_not_called()
+                    self.assertTrue(record['cleanup'])
+                    self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_ls_recursive_cycles_exec_failure_and_timeout_cleanup(self):
+        self.check_fixture_exec_failure_and_timeout_clean_all_modes(next(ls_recursive_cycles.cases()))
+
     def test_ls_recursive_matrix_and_all_modes(self):
         rows = list(ls_recursive.cases())
         self.assertEqual(len(rows), 48)
@@ -5586,7 +5713,7 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
                 self.assertFalse(stdout_matches(output, output + b'wrong', Path('.'), Path('.'), row))
 
     def test_complete_unique_case_inventory(self):
-        rows = list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases()) + list(ls_dangling.cases()) + list(ls_dangling.cyclic_cases()) + list(ls_link_limits.cases())
+        rows = list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases()) + list(ls_dangling.cases()) + list(ls_dangling.cyclic_cases()) + list(ls_link_limits.cases()) + list(ls_recursive_cycles.cases())
         self.assertEqual({r['utility'] for r in rows}, set(UTILITIES))
         self.assertEqual(len({r['id'] for r in rows}), len(rows))
         self.assertTrue(all('gap' not in r for r in rows))
@@ -5722,6 +5849,8 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
         self.assertTrue(set(entry['csh117_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh118_assertions']), {r['id'] for r in ls_sockets.cases()})
         self.assertTrue(set(entry['csh118_assertions']) <= set(entry['assertions']))
+        self.assertEqual(set(entry['csh145_assertions']), {r['id'] for r in ls_recursive_cycles.cases()})
+        self.assertTrue(set(entry['csh145_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh119_assertions']), {r['id'] for r in ls_visibility.cases()})
         self.assertEqual(set(entry['csh141_assertions']), {r['id'] for r in ls_dangling.cyclic_cases()})
         self.assertTrue(set(entry['csh141_assertions']) <= set(entry['assertions']))
@@ -5881,7 +6010,7 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
         root = Path(__file__).resolve().parent
         mapping = json.loads((root / 'host_filesystem_contracts.json').read_text())
         self.assertEqual({r['utility'] for r in mapping['utilities']}, set(UTILITIES))
-        ids = {r['id'] for r in list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases()) + list(ls_dangling.cases()) + list(ls_dangling.cyclic_cases()) + list(ls_link_limits.cases())}
+        ids = {r['id'] for r in list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases()) + list(ls_dangling.cases()) + list(ls_dangling.cyclic_cases()) + list(ls_link_limits.cases()) + list(ls_recursive_cycles.cases())}
         for row in mapping['utilities']:
             self.assertFalse(row['full_contract_qualified'])
             self.assertTrue(row['remaining'])

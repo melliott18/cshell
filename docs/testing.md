@@ -2070,3 +2070,7 @@ use the documented disposable VM with scheduled maintenance stopped and strict
 requires an explicit disposable-VM marker; do not apply it to a shared host.
 Any failed stability or suite assertion still rejects the attempt. Preserve it
 separately before changing the environment; do not add retries or allowances.
+
+### Recursive directory-cycle witnesses
+
+`make test-host-filesystem-ls-recursive-cycles` runs CSH-145's 120 cases in direct execution, command-string, script-file and stdin modes. Pre-exec stat/lstat probes distinguish ancestor cycles from harmless aliases; the strict oracle checks exact sections, C ordering, metadata, selected GNU diagnostics and continuation, nonzero cycle status, fixture preservation and cleanup. Run `python3 tests/test_host_filesystem.py -k recursive_cycles` for negative controls, and the complete filesystem harness for regression coverage. See [scope and evidence](evidence/csh-145/README.md).
