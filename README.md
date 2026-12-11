@@ -244,3 +244,7 @@ three shell modes. See [CSH-138 evidence](docs/evidence/csh-138/README.md).
 `make test-host-filesystem-ls-time-selectors` checks CSH-139 time-selector/sort-key
 interactions on links and referents in all four execution modes. See
 [CSH-139 evidence](docs/evidence/csh-139/README.md).
+
+`make test-host-filesystem-ls-dangling` checks independently probed dangling
+symlinks, link-following precedence, diagnostics and continuation in direct
+execution and all three shell modes. See [CSH-140 evidence](docs/evidence/csh-140/README.md).

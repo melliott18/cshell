@@ -52,6 +52,7 @@ import host_filesystem_ls_ctime as ls_ctime
 import host_filesystem_ls_time_links as ls_time_links
 import host_filesystem_ls_ctime_links as ls_ctime_links
 import host_filesystem_ls_selectors as ls_selectors
+import host_filesystem_ls_dangling as ls_dangling
 import host_filesystem_ls_size_links as ls_size_links
 import host_filesystem_ls_size as ls_size
 import host_filesystem_output as output_cases
@@ -1215,6 +1216,150 @@ class FilesystemHarnessTests(unittest.TestCase):
 
     def test_ls_time_links_matrix_and_oracle(self):
         self.check_ls_time_links_matrix_and_oracle(ls_time_links.cases())
+
+    def test_ls_dangling_matrix_and_independent_oracle(self):
+        rows = list(ls_dangling.cases())
+        self.assertEqual(len(rows), 180)
+        self.assertEqual(len({r['id'] for r in rows}), 180)
+        for row in rows:
+            with self.subTest(case=row['id']), tempfile.TemporaryDirectory() as root:
+                env = ls_dangling.setup(Path(root), row)
+                spec = row['ls_dangling']
+                follow = (spec['follow'] in ('L', 'HL') or
+                          spec['graph'] == 'operands' and spec['follow'] != 'physical')
+                self.assertEqual(row['status'], 'nonzero' if follow else 0)
+                self.assertEqual({n: p['stat_errno'] for n, p in env['probes'].items()},
+                                 dict.fromkeys(('b-missing', 'c-chain', 'd-prefix'), errno.ENOENT))
+                names = ['a-file', 'b-missing', 'c-chain', 'd-prefix', 'e-valid', 'z-file']
+                broken = {'b-missing', 'c-chain', 'd-prefix'}
+                if follow and spec['graph'] == 'operands':
+                    names = ['a-file', 'e-valid', 'z-file']
+                if spec['reverse']:
+                    names.reverse()
+                lines, total = [], 0
+                prefix = 'dangling-list/' if spec['graph'] == 'operands' else ''
+                for name in names:
+                    failed = follow and name in broken
+                    key = 'z-file' if follow and name == 'e-valid' else name
+                    info = env['before'][key]
+                    fields = ['?' if failed else str(info['inode'])]
+                    if not failed:
+                        total += info['blocks']
+                    if spec['form'] != '1':
+                        if failed:
+                            fields += ['l?????????', '?', '?', '?', '?', '?']
+                        else:
+                            owner = str(info['uid']) if spec['form'] == 'n' else env['owners'][key]
+                            group = str(info['gid']) if spec['form'] == 'n' else env['groups'][key]
+                            size = {'a-file': 6, 'b-missing': 6, 'c-chain': 9,
+                                    'd-prefix': 18, 'e-valid': 6, 'z-file': 10}[key]
+                            fields += [stat.filemode(info['mode']), '1', owner, group, str(size), 'Jan 2 2000']
+                    display = prefix + name
+                    if name in ls_dangling.LINKS and not follow:
+                        if spec['style'] == 'F':
+                            display += '@'
+                        if spec['form'] != '1':
+                            display += ' -> ' + ls_dangling.LINKS[name]
+                    elif failed and spec['style'] == 'F' and spec['form'] == '1':
+                        display += '@'
+                    lines.append((' '.join(fields + [display]) + '\n').encode())
+                heading = (f'total {(total + 1) // 2}\n'.encode()
+                           if spec['graph'] == 'directory' and spec['form'] != '1' else b'')
+                good = heading + b''.join(lines)
+                self.assertTrue(ls_dangling.output_matches(env, good), good)
+                # Missing the final regular operand is a continuation failure.
+                for bad in (good[:-1], good + lines[0], heading + b''.join(reversed(lines)),
+                            good.replace(b'z-file', b'wrong'), heading + b''.join(lines[:-1]),
+                            good.replace(str(env['before']['a-file']['inode']).encode(), b'0', 1)):
+                    self.assertFalse(ls_dangling.output_matches(env, bad), bad)
+                if spec['form'] != '1':
+                    for bad in (good.replace(b'Jan 2 2000', b'Jan 3 2000'),
+                                good.replace(b' 10 Jan', b' 11 Jan'),
+                                good.replace(b'l?????????', b'lrwxrwxrwx')):
+                        if bad != good:
+                            self.assertFalse(ls_dangling.output_matches(env, bad), bad)
+                    if not follow and spec['style'] == 'F':
+                        self.assertTrue(ls_dangling.output_matches(env, good.replace(b'@ ->', b' ->')))
+                        self.assertFalse(ls_dangling.output_matches(env, good.replace(b' -> absent\n', b' -> absent/\n')))
+                self.assertEqual(ls_dangling.verify(Path(root), env)[0], [])
+
+    def test_ls_dangling_diagnostics_require_each_broken_path(self):
+        row = next(r for r in ls_dangling.cases() if r['ls_dangling']['follow'] == 'H')
+        lines = [f"ls: cannot access 'dangling-list/{n}': No such file or directory\n".encode()
+                 for n in ('b-missing', 'c-chain', 'd-prefix')]
+        good = b''.join(lines)
+        for output in (good, b''.join(reversed(lines)), good.replace(b'ls:', b'/bin/ls:')):
+            self.assertTrue(ls_dangling.diagnostics_match(row, output, '/bin/ls'))
+        for output in (b'', good[:-1], good + lines[0], b''.join(lines[:2]),
+                       good.replace(b'c-chain', b'b-missing'), good.replace(b'No such file or directory', b'Permission denied'),
+                       good.replace(b'd-prefix', b'unrelated'), good + b'extra\n'):
+            self.assertFalse(ls_dangling.diagnostics_match(row, output, '/bin/ls'))
+
+    def test_ls_dangling_run_case_all_modes(self):
+        # The full profile executes every case on cshell; these portable
+        # physical forms exercise harness routing without requiring GNU ls.
+        for row in (r for r in ls_dangling.cases()
+                    if r['ls_dangling']['follow'] == 'physical' and r['ls_dangling']['style'] == 'plain'):
+            for mode in ('direct', 'string', 'file', 'stdin'):
+                with self.subTest(case=row['id'], mode=mode), tempfile.TemporaryDirectory() as root:
+                    record = run_case(Path('/bin/sh'), {'ls': {'path': '/bin/ls'}}, os.defpath,
+                                      row, mode, Path(root), None)
+                    self.assertEqual(record['verdict'], 'PASS', record)
+                    self.assertEqual(record['ls_dangling_environment']['before'], record['ls_dangling_observed'])
+                    self.assertTrue(record['cleanup'])
+                    self.assertEqual(list(Path(root).iterdir()), [])
+
+    def test_ls_dangling_detects_mutations(self):
+        for fault in ('bytes', 'mode', 'time', 'link', 'referent', 'entries'):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as root:
+                root = Path(root)
+                env = ls_dangling.setup(root, next(ls_dangling.cases()))
+                graph = root / 'dangling-list'
+                if fault == 'bytes':
+                    (graph / 'a-file').write_bytes(b'broken')
+                elif fault == 'mode':
+                    (graph / 'a-file').chmod(0o600)
+                elif fault == 'time':
+                    os.utime(graph / 'a-file', ns=(metadata.STAMP, metadata.STAMP + 1000000000))
+                elif fault == 'link':
+                    (graph / 'b-missing').unlink()
+                    (graph / 'b-missing').symlink_to('other-missing')
+                elif fault == 'referent':
+                    (graph / 'absent').write_bytes(b'created')
+                else:
+                    (graph / 'extra').write_bytes(b'')
+                if fault == 'referent':
+                    with self.assertRaises(OSError):
+                        ls_dangling.verify(root, env)
+                else:
+                    self.assertTrue(ls_dangling.verify(root, env)[0])
+
+    def test_ls_dangling_partial_setup_and_probe_failure_cleanup(self):
+        original = Path.symlink_to
+        def fail_link(path, *args, **kwargs):
+            if path.name == 'd-prefix':
+                raise OSError('injected dangling partial setup failure')
+            return original(path, *args, **kwargs)
+        for mode in ('direct', 'string', 'file', 'stdin'):
+            for target, effect in (('pathlib.Path.symlink_to', fail_link),
+                                   ('host_filesystem_ls_dangling.missing_probe', OSError('injected ENOENT probe failure'))):
+                with tempfile.TemporaryDirectory() as root, patch(target, side_effect=effect, autospec=True), \
+                        patch('host_filesystem.smoke.capture') as capture:
+                    record = run_case(Path('/bin/sh'), {'ls': {'path': '/bin/ls'}}, os.defpath,
+                                      next(ls_dangling.cases()), mode, Path(root), None)
+                    self.assertEqual((record['verdict'], record['phase']), ('FAIL', 'setup'))
+                    capture.assert_not_called()
+                    self.assertTrue(record['cleanup'])
+                    self.assertEqual(list(Path(root).iterdir()), [])
+        with tempfile.TemporaryDirectory() as root:
+            with self.assertRaises(OSError):
+                ls_dangling.missing_probe(Path(root))
+            with patch.object(Path, 'stat', side_effect=PermissionError(errno.EACCES, 'denied')):
+                with self.assertRaises(PermissionError):
+                    ls_dangling.missing_probe(Path(root) / 'missing')
+
+    def test_ls_dangling_exec_failure_and_timeout_cleanup(self):
+        self.check_fixture_exec_failure_and_timeout_clean_all_modes(next(ls_dangling.cases()))
 
     def test_ls_selectors_matrix_and_oracle(self):
         from datetime import datetime, timezone
@@ -5095,7 +5240,7 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
                 self.assertFalse(stdout_matches(output, output + b'wrong', Path('.'), Path('.'), row))
 
     def test_complete_unique_case_inventory(self):
-        rows = list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases())
+        rows = list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases()) + list(ls_dangling.cases())
         self.assertEqual({r['utility'] for r in rows}, set(UTILITIES))
         self.assertEqual(len({r['id'] for r in rows}), len(rows))
         self.assertTrue(all('gap' not in r for r in rows))
@@ -5232,6 +5377,8 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
         self.assertEqual(set(entry['csh118_assertions']), {r['id'] for r in ls_sockets.cases()})
         self.assertTrue(set(entry['csh118_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh119_assertions']), {r['id'] for r in ls_visibility.cases()})
+        self.assertEqual(set(entry['csh140_assertions']), {r['id'] for r in ls_dangling.cases()})
+        self.assertTrue(set(entry['csh140_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh139_assertions']), {r['id'] for r in ls_selectors.cases()})
         self.assertTrue(set(entry['csh139_assertions']) <= set(entry['assertions']))
         self.assertEqual(set(entry['csh138_assertions']), {r['id'] for r in ls_time_links.precedence_cases()})
@@ -5386,7 +5533,7 @@ with patch(target,side_effect=value): runpy.run_path(wrapper,run_name='__main__'
         root = Path(__file__).resolve().parent
         mapping = json.loads((root / 'host_filesystem_contracts.json').read_text())
         self.assertEqual({r['utility'] for r in mapping['utilities']}, set(UTILITIES))
-        ids = {r['id'] for r in list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases())}
+        ids = {r['id'] for r in list(cases()) + list(audit_cases()) + list(terminal_cases()) + list(extended_cases("Linux")) + list(remaining_cases()) + list(residual_cases()) + list(isolated.cases()) + list(interactive.cases()) + list(decisions.cases()) + list(metadata.cases()) + list(recursive.cases()) + list(path_limits.cases()) + list(cwd_cases.cases()) + list(creation.cases()) + list(output_cases.cases("Linux")) + list(cwd_cases.logical_cases()) + list(magic_cases.cases()) + list(calendar_cases.cases()) + list(reference_cases.cases()) + list(datetime_cases.cases()) + list(timezone_cases.cases()) + list(day_rules.cases()) + list(transition_times.cases()) + list(magic_strings.cases()) + list(magic_messages.cases()) + list(magic_types.cases()) + list(magic_defaults.cases()) + list(link_bytes.cases()) + list(creation.omitted_who_cases()) + list(creation.parent_graph_cases()) + list(removal.cases()) + list(link_graphs.cases()) + list(link_permissions.cases()) + list(touch_permissions.cases()) + list(touch_current.cases()) + list(touch_objects.cases()) + list(ls_blocks.cases()) + list(ls_totals.cases()) + list(ls_identity.cases()) + list(ls_sockets.cases()) + list(ls_visibility.cases()) + list(ls_recursive.cases()) + list(ls_operands.cases()) + list(ls_names.cases()) + list(ls_output.cases("Linux")) + list(ls_utf8.cases()) + list(ls_stream.cases()) + list(ls_long.cases()) + list(ls_modes.cases()) + list(ls_dates.cases()) + list(ls_times.cases()) + list(ls_ctime.cases()) + list(ls_size.cases()) + list(ls_size_links.cases()) + list(ls_time_links.cases()) + list(ls_ctime_links.cases()) + list(ls_time_links.nanosecond_cases()) + list(ls_time_links.precedence_cases()) + list(ls_selectors.cases()) + list(ls_dangling.cases())}
         for row in mapping['utilities']:
             self.assertFalse(row['full_contract_qualified'])
             self.assertTrue(row['remaining'])

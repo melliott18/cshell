@@ -1,0 +1,9 @@
+{
+  "removed_containers": [
+    "cshell-csh140-validation",
+    "cshell-csh140-recovery",
+    "cshell-csh140-completion"
+  ],
+  "removed_image": "cshell-test:csh-140-recovery",
+  "native_fixture_root_empty": true
+}

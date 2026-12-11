@@ -1,0 +1,2286 @@
+{
+  "native": {
+    "reports": {
+      "native-host-filesystem-ls-ctime-links.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-times.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "native-host-filesystem-day-rules.json.gz": {
+        "PASS": 512,
+        "FAIL": 0
+      },
+      "native-host-filesystem-touch-permissions.json.gz": {
+        "PASS": 80,
+        "FAIL": 0
+      },
+      "native-host-filesystem-audit.json.gz": {
+        "PASS": 17602,
+        "FAIL": 2589
+      },
+      "native-host-filesystem-ls-names.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "native-host-filesystem-cwd.json.gz": {
+        "PASS": 32,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-ctime.json.gz": {
+        "PASS": 128,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-modes.json.gz": {
+        "PASS": 512,
+        "FAIL": 0
+      },
+      "native-host-filesystem-allocation.json.gz": {
+        "PASS": 256,
+        "FAIL": 0
+      },
+      "native-host-filesystem-touch-current.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-dates.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "native-host-filesystem-calendar.json.gz": {
+        "PASS": 160,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-size-links.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "native-host-filesystem-touch-objects.json.gz": {
+        "PASS": 112,
+        "FAIL": 0
+      },
+      "native-host-filesystem-omitted-who.json.gz": {
+        "PASS": 288,
+        "FAIL": 0
+      },
+      "native-host-filesystem-residual.json.gz": {
+        "PASS": 104,
+        "FAIL": 0
+      },
+      "native-host-filesystem-link-graphs.json.gz": {
+        "PASS": 116,
+        "FAIL": 0
+      },
+      "native-host-filesystem-path-limits.json.gz": {
+        "PASS": 32,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-totals.json.gz": {
+        "PASS": 128,
+        "FAIL": 0
+      },
+      "native-host-filesystem-link-permissions.json.gz": {
+        "PASS": 84,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-blocks.json.gz": {
+        "PASS": 80,
+        "FAIL": 0
+      },
+      "native-host-languages-profile-results.json.gz": {
+        "PASS": 1089,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-long.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-identity.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-time-links.json.gz": {
+        "PASS": 288,
+        "FAIL": 0
+      },
+      "native-host-filesystem-creation.json.gz": {
+        "PASS": 104,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-sort-precedence.json.gz": {
+        "PASS": 576,
+        "FAIL": 0
+      },
+      "native-host-filesystem-metadata.json.gz": {
+        "PASS": 64,
+        "FAIL": 0
+      },
+      "native-host-filesystem-cwd-logical.json.gz": {
+        "PASS": 48,
+        "FAIL": 0
+      },
+      "native-host-filesystem-magic-strings.json.gz": {
+        "PASS": 364,
+        "FAIL": 0
+      },
+      "native-host-filesystem-isolated.json.gz": {
+        "PASS": 112,
+        "FAIL": 0
+      },
+      "native-host-filesystem-transition-times.json.gz": {
+        "PASS": 384,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-recursive.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "native-host-filesystem-magic-messages.json.gz": {
+        "PASS": 432,
+        "FAIL": 0
+      },
+      "native-host-filesystem-profile.json.gz": {
+        "PASS": 20211,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-stream.json.gz": {
+        "PASS": 400,
+        "FAIL": 0
+      },
+      "native-host-filesystem-removal.json.gz": {
+        "PASS": 76,
+        "FAIL": 0
+      },
+      "native-host-filesystem-recursive.json.gz": {
+        "PASS": 30,
+        "FAIL": 0
+      },
+      "native-host-profile-results.json.gz": {
+        "passed": 1162,
+        "failed": 0,
+        "gaps": 0
+      },
+      "native-host-filesystem-ls-sockets.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "native-host-filesystem-reference.json.gz": {
+        "PASS": 112,
+        "FAIL": 0
+      },
+      "native-host-filesystem-magic-types.json.gz": {
+        "PASS": 1440,
+        "FAIL": 0
+      },
+      "native-host-filesystem-datetime.json.gz": {
+        "PASS": 256,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-size.json.gz": {
+        "PASS": 216,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-visibility.json.gz": {
+        "PASS": 96,
+        "FAIL": 0
+      },
+      "native-host-filesystem-output.json.gz": {
+        "PASS": 32,
+        "FAIL": 0
+      },
+      "native-host-filesystem-parent-graphs.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-utf8.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "native-host-filesystem-decisions.json.gz": {
+        "PASS": 68,
+        "FAIL": 0
+      },
+      "native-host-filesystem-magic-defaults.json.gz": {
+        "PASS": 1120,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-operands.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-time-selectors.json.gz": {
+        "PASS": 2304,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-nanosecond-links.json.gz": {
+        "PASS": 288,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-output.json.gz": {
+        "PASS": 64,
+        "FAIL": 0
+      },
+      "native-host-filesystem-timezone.json.gz": {
+        "PASS": 416,
+        "FAIL": 0
+      },
+      "native-host-filesystem-provider-audit.json.gz": {
+        "PASS": 168,
+        "FAIL": 0
+      },
+      "native-host-filesystem-interactive.json.gz": {
+        "PASS": 39,
+        "FAIL": 0
+      },
+      "native-host-filesystem-ls-dangling.json.gz": {
+        "PASS": 720,
+        "FAIL": 0
+      },
+      "native-host-filesystem-stock-provider-audit.json.gz": {
+        "PASS": 152,
+        "FAIL": 16
+      },
+      "native-host-filesystem-link-bytes.json.gz": {
+        "PASS": 4352,
+        "FAIL": 0
+      },
+      "native-host-filesystem-magic.json.gz": {
+        "PASS": 184,
+        "FAIL": 0
+      }
+    },
+    "required_command_passed": true,
+    "required_recipes_completed": true,
+    "harness_retry": false,
+    "tmpfs_helper_rebuild": false,
+    "stock": {
+      "audit": {
+        "totals": {
+          "PASS": 17602,
+          "FAIL": 2589
+        },
+        "new_failure_identities": [
+          [
+            "ls/dangling-directory-HL-1-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-1-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-1-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-1-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-1-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-1-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-1-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-1-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-1-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-1-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-l-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-l-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-l-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-n-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-n-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-HL-n-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-1-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-1-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-1-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-l-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-l-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-l-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-n-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-n-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-directory-L-n-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-1-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-1-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-1-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-l-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-l-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-l-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-n-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-n-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-H-n-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-1-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-1-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-1-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-l-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-l-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-l-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-n-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-n-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-HL-n-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-1-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-1-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-1-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-l-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-l-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-l-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-n-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-n-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-L-n-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-1-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-1-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-1-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-l-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-l-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-l-plain-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-n-F-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-n-p-1",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-0",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-0",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-0",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-0",
+            "string"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-1",
+            "direct"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-1",
+            "file"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-1",
+            "stdin"
+          ],
+          [
+            "ls/dangling-operands-LH-n-plain-1",
+            "string"
+          ]
+        ]
+      },
+      "stock-provider-audit": {
+        "totals": {
+          "PASS": 152,
+          "FAIL": 16
+        },
+        "new_failure_identities": []
+      }
+    },
+    "provider_sha256": "acfea62d07580bad00ca78013e78a7c0e47e2e8a6fd7e2152d27274a54c186a4",
+    "source_sha256": "744312d766950e33be9881491f2f706a205f7832eaad48e82b8d07d3e1e94e03"
+  },
+  "linux": {
+    "reports": {
+      "linux-host-filesystem-ls-size-links.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-utf8.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-touch-objects.json.gz": {
+        "PASS": 112,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-calendar.json.gz": {
+        "PASS": 160,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-touch-permissions.json.gz": {
+        "PASS": 80,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-dates.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-cwd.json.gz": {
+        "PASS": 32,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-path-limits.json.gz": {
+        "PASS": 32,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-touch-current.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-modes.json.gz": {
+        "PASS": 512,
+        "FAIL": 0
+      },
+      "linux-host-profile-results.json.gz": {
+        "passed": 1162,
+        "failed": 0,
+        "gaps": 0
+      },
+      "linux-host-filesystem-residual.json.gz": {
+        "PASS": 104,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-totals.json.gz": {
+        "PASS": 128,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-times.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-sort-precedence.json.gz": {
+        "PASS": 576,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-blocks.json.gz": {
+        "PASS": 80,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-identity.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-ctime.json.gz": {
+        "PASS": 128,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-magic-messages.json.gz": {
+        "PASS": 432,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-link-bytes.json.gz": {
+        "PASS": 4352,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-names.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "linux-host-text-results.json.gz": {
+        "pass": 866,
+        "fail": 0,
+        "unavailable": 2
+      },
+      "linux-host-filesystem-link-permissions.json.gz": {
+        "PASS": 84,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-time-links.json.gz": {
+        "PASS": 288,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-magic-defaults.json.gz": {
+        "PASS": 1120,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-stock-provider-audit.json.gz": {
+        "PASS": 176,
+        "FAIL": 8
+      },
+      "linux-host-filesystem-output.json.gz": {
+        "PASS": 56,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-link-graphs.json.gz": {
+        "PASS": 116,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-removal.json.gz": {
+        "PASS": 76,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-profile.json.gz": {
+        "PASS": 20283,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-sockets.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-omitted-who.json.gz": {
+        "PASS": 288,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-provider-audit.json.gz": {
+        "PASS": 184,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-day-rules.json.gz": {
+        "PASS": 512,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-magic.json.gz": {
+        "PASS": 184,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-size.json.gz": {
+        "PASS": 216,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-transition-times.json.gz": {
+        "PASS": 384,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-ctime-links.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-audit.json.gz": {
+        "PASS": 19105,
+        "FAIL": 1154
+      },
+      "linux-host-filesystem-parent-graphs.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-visibility.json.gz": {
+        "PASS": 96,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-operands.json.gz": {
+        "PASS": 144,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-datetime.json.gz": {
+        "PASS": 256,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-dangling.json.gz": {
+        "PASS": 720,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-creation.json.gz": {
+        "PASS": 104,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-output.json.gz": {
+        "PASS": 96,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-interactive.json.gz": {
+        "PASS": 39,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-isolated.json.gz": {
+        "PASS": 112,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-magic-strings.json.gz": {
+        "PASS": 364,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-long.json.gz": {
+        "PASS": 240,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-decisions.json.gz": {
+        "PASS": 68,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-metadata.json.gz": {
+        "PASS": 64,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-nanosecond-links.json.gz": {
+        "PASS": 288,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-recursive.json.gz": {
+        "PASS": 30,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-reference.json.gz": {
+        "PASS": 112,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-cwd-logical.json.gz": {
+        "PASS": 48,
+        "FAIL": 0
+      },
+      "linux-host-languages-profile-results.json.gz": {
+        "PASS": 1089,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-timezone.json.gz": {
+        "PASS": 416,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-time-selectors.json.gz": {
+        "PASS": 2304,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-stream.json.gz": {
+        "PASS": 400,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-ls-recursive.json.gz": {
+        "PASS": 192,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-allocation.json.gz": {
+        "PASS": 200,
+        "FAIL": 0
+      },
+      "linux-host-filesystem-magic-types.json.gz": {
+        "PASS": 1440,
+        "FAIL": 0
+      }
+    },
+    "required_command_passed": false,
+    "required_recipes_completed": true,
+    "harness_retry": true,
+    "tmpfs_helper_rebuild": true,
+    "stock": {
+      "audit": {
+        "totals": {
+          "PASS": 19105,
+          "FAIL": 1154
+        },
+        "new_failure_identities": []
+      },
+      "stock-provider-audit": {
+        "totals": {
+          "PASS": 176,
+          "FAIL": 8
+        },
+        "new_failure_identities": []
+      }
+    },
+    "provider_sha256": "785010c043d7c8dbceeef1eecb54e35b968bc73a300a5641de55f507af76a5e9",
+    "source_sha256": "3eaa6c5638fe0d62f1afeae1419681bda66483966102c827ffd407c17e13ed31"
+  }
+}
