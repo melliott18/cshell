@@ -1,12 +1,28 @@
 # CSH-146: Add supplementary Homelab GitLab CI
 
-- Status: review
+- Status: done
 - Type: chore
 - Kind: implementation
 - Parent: None
 - Depends on: CSH-082
 - Branch: `chore/CSH-146-homelab-ci`
 - Issue: [#310](https://github.com/melliott18/cshell/issues/310)
+
+## Integration — December 11, 2026
+
+[PR #311](https://github.com/melliott18/cshell/pull/311) merged into `main` at
+`587d00b2b86ae32b4510ffda5f98197c33caf277` after all 26 PR-head checks passed.
+[Git Mirror #3](https://github.com/melliott18/git-mirror/pull/3) and
+[Homelab #55](https://github.com/melliott18/homelab/pull/55) also merged.
+
+The first hourly transfer after integration ran at 16:00 Pacific. It advanced
+`main` from `693569e` to `587d00b` and automatically created a single GitLab
+push pipeline (#4). Runner 1 started `linux-regression` at 16:00:10 and the
+pipeline succeeded at 16:12:17. All three JUnit suites passed (499.6 seconds):
+3,950 runtime passes, 33 PTY passes and 113 harness tests with one platform skip.
+The downloaded development package matches the merge SHA and the recomputed
+binary SHA-256 `402640ee75cc879ebbcd00f2a0f909bef885afc1450f3a3551489945c6059976`.
+Job containers were removed. Earlier preparation and review notes below are historical.
 
 ## Goal
 
@@ -107,5 +123,4 @@ not an application regression. The successful and failed job containers were
 cleaned up, and the runner remains active. Raw evidence and private URLs belong
 to Homelab; the reusable probe belongs to Git Mirror.
 
-All acceptance criteria are verified. Status remains `review` until upstream
-integration; automatic main-branch execution is not claimed before that merge.
+All acceptance criteria were verified before integration. The integration record above confirms the automatic main-branch run.
