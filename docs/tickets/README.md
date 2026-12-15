@@ -32,7 +32,6 @@ retained below only as a superseded historical milestone.
 | Ticket | Deliverable | Depends on | GitHub |
 | --- | --- | --- | --- |
 | [CSH-082](CSH-082-container-readiness.md) | Prepare test/runtime images and Pipeline reports | CSH-039 | [#169](https://github.com/melliott18/cshell/issues/169) |
-
 | [CSH-146](CSH-146-homelab-ci.md) | Supplementary Homelab GitLab CI and development artifacts | CSH-082 | [#310](https://github.com/melliott18/cshell/issues/310) |
 
 ## Standalone work

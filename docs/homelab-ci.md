@@ -90,8 +90,8 @@ have passed, including a full rerun after correcting and verifying the hard
 process limit. The manager restarted cleanly and picked up subsequent work.
 The successful rerun tested `b764b8bf30eeeaefdae2c6e51a94ccf86f547237`, with
 3,950 runtime passes and 113 harness tests (one existing platform skip).
-Source integration is still in [draft PR #311](https://github.com/melliott18/cshell/pull/311);
-automatic default-branch runs begin after that PR is merged and mirrored.
+[PR #311](https://github.com/melliott18/cshell/pull/311) merged. The first hourly
+mirror after integration automatically triggered a successful `main` pipeline.
 A separate probe downloaded and verified the successful artifacts over private
 HTTPS, then confirmed failed-test propagation, retained failed JUnit/logs and
 stop-on-failure behavior. Job containers were cleaned up. Consult the owning
