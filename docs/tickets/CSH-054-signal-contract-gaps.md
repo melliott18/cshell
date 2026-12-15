@@ -1,6 +1,6 @@
 # CSH-054: Complete residual jobs and signal contracts
 
-- Status: ready
+- Status: done
 - Type: fix
 - Kind: implementation
 - Parent: None
@@ -8,7 +8,18 @@
 - Branch: fix/CSH-054-signal-contracts
 - Issue: [#90](https://github.com/melliott18/cshell/issues/90)
 
-## Reopened: hosted exit-operand timeouts
+## Closure — 2026-12-15
+
+The [three-run investigation](../evidence/csh-054/resume/README.md) records
+each original checkout, failure and reopening condition. On each historical
+tree, controlling the order of Ctrl-C and foreground continuation reproduced
+the observed output growth without changing the final status. The integrated
+shell passed both schedules and the ordinary PTY and terminal fault tests.
+The original differing bytes were truncated, so attribution remains uncertain.
+This closes the transcript follow-up by individual disposition. CSH-136
+previously completed the independent exit-operand work.
+
+## Historical reopening for hosted exit-operand timeouts
 
 The [CSH-057 final hosted audit](../evidence/csh-057-final-verification/README.md)
 retains 17 ASan/UBSan `signal contracts: exit operands` batch timeouts in
@@ -46,10 +57,10 @@ case and 600-second suite deadlines remain unchanged. The local delay model
 demonstrates aggregation pressure without claiming the underlying hosted
 scheduler/ASan cause. See the [acceptance record](acceptance-review-2026-11-28.md)
 and [controlled evidence](../evidence/csh-136/signal-budget/README.md).
-This scoped disposition completes the exit-operand follow-up; separate historical
-transcript observations below keep this ticket open.
+This completed the exit-operand follow-up. The transcript observations below
+were investigated separately.
 
-## Still open: historical background-resume transcripts
+## Historical background-resume transcripts
 
 Issue #90's [September 26 report](https://github.com/melliott18/cshell/issues/90#issuecomment-5847148114)
 and [duplicate-run report](https://github.com/melliott18/cshell/issues/90#issuecomment-5847221145)
@@ -60,11 +71,11 @@ The original failure diagnostic exposes only output prefixes; the complete
 extra text is unavailable in that diagnostic.
 
 Later CSH-057 and CSH-069 repairs/dispositions name different observations.
-They do not establish a common cause or close these exact reports. Passing
-current tests and the independent exit-operand repair do not discharge this
-remaining obligation. See the [retained review and original excerpt](../evidence/csh-136/signal-budget/historical-transcript-review.md).
+Those records alone could not establish a common cause. The December
+investigation above addresses these exact runs separately. See the
+[retained review and original excerpt](../evidence/csh-136/signal-budget/historical-transcript-review.md).
 
-- [ ] Diagnose or explicitly disposition the three historical transcript
+- [x] Diagnose or explicitly disposition the three historical transcript
   observations above with matching evidence, preserving their separate identities.
 
 ## Goal

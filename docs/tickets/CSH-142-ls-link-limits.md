@@ -1,6 +1,6 @@
 # CSH-142: Qualify ls link-resolution limits and retain filesystem residuals
 
-- Status: blocked
+- Status: done
 - Type: test
 - Kind: implementation
 - Parent: None
@@ -8,20 +8,20 @@
 - Branch: `test/CSH-142-ls-link-limits`
 - Issue: [#301](https://github.com/melliott18/cshell/issues/301)
 
-## Integration and remaining closure gate — 2026-12-11
+## Accepted scope and successor handoff — 2026-12-15
 
-The bounded link-resolution implementation is integrated into `main` in
-[PR #302](https://github.com/melliott18/cshell/pull/302), along with CSH-141.
-CSH-143/144 complete the Linux validation follow-up and resolve the bounded
-qualification blocker through independent trigger diagnosis and isolated strict
-validation. The original unsuccessful evidence remains unchanged.
+[PR #302](https://github.com/melliott18/cshell/pull/302) integrated the measured link
+limits after CSH-141. [CSH-143](CSH-143-validation-completion.md) retained the
+Linux failures and [CSH-144](CSH-144-link-boundary-validation.md) established a
+mount-activity trigger and passed the strict isolated validation. CSH-145 added
+bounded recursive-cycle coverage. The stack is integrated through PR #308.
 
-This ticket remains blocked on its successor/closure acceptance gate: all 21
-residual utility contracts and four U-040 conditions still belong here. Neither
-CSH-143/144 validation nor CSH-145 recursive-cycle coverage transfers the full
-remaining scope. No successor is allocated by this integration update. Earlier
-statements below about unmerged prerequisites and validation blockers are
-historical; the residual ownership and unchecked successor gate remain current.
+[CSH-147](CSH-147-filesystem-environment-residuals.md) /
+[#313](https://github.com/melliott18/cshell/issues/313) takes all 21 remaining
+utility contracts and the four U-040 conditions below. The current inventory,
+section map and residual ledger identify that owner. U-034/U-040 remain partial.
+The original scope, failed attempts and blockers below describe the work before
+integration and handoff.
 
 ## Goal
 
@@ -82,7 +82,7 @@ All four conditions remain open:
 - [x] Add oracle rejection, ancestor-alias, setup/probe/mutation and timeout cleanup regressions; preserve predecessor cases and provider pins.
 - [x] Record native macOS and unprivileged Linux validation, source/provider provenance and unsuccessful attempts.
 - [x] Transfer all other contracts and four retained conditions without losing environments, reasons or historical evidence.
-- [ ] Before closure, link a reserved successor and align lifecycle state after prerequisite integration and acceptance.
+- [x] Before closure, link a reserved successor and align lifecycle state after prerequisite integration and acceptance.
 
 ## Validation
 
@@ -95,7 +95,7 @@ zero selected allowances, preserved predecessor expectations/failure identities,
 independent probes, provenance and cleanup. No privileged filesystem, capacity,
 mount, arbitrary graph or full-contract qualification is claimed.
 
-## Implementation validation record
+## Historical implementation validation record
 
 Native macOS passes all 720 new assertions, both 720-assertion predecessor
 focused targets, 168 selected provider assertions, the 13-test ownership harness
@@ -134,5 +134,5 @@ Qualification remains blocked by this CSH-143-owned observation and prerequisite
 integration. The original failures above remain historical evidence.
 
 CSH-143 is a validation follow-up, not a full residual implementation successor.
-All 21 utility contracts and four conditions retain CSH-142 ownership; the
-successor/closure acceptance gate remains unchecked.
+At the time of CSH-143, CSH-142 still owned 21 contracts and four conditions.
+The subsequent CSH-147 handoff above completes the successor requirement.

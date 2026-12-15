@@ -1,0 +1,47 @@
+[
+  {
+    "run": 36220761709,
+    "job": 108345457709,
+    "sha256": "2ed3ef50d6da106b55257c079b74028500a8e2e046a837645a8e419fde25371f",
+    "excerpt": [
+      "2026-09-26T05:27:54.8481340Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+      "2026-09-26T05:27:54.8540170Z 3a850d48eea45efbfef60049bf99734adecd03ee",
+      "2026-09-26T05:28:39.2174810Z PASS: repeated background resumes preserve prompt and terminal",
+      "2026-09-26T05:28:56.6674210Z clang  -D_POSIX_C_SOURCE=200809L -Iinclude -std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -c src/main.c -o build/main.o",
+      "2026-09-26T05:30:58.3314670Z PASS: Ctrl-Z jobs bg fg Ctrl-C",
+      "2026-09-26T05:31:00.8493550Z FAIL: repeated background resumes preserve prompt and terminal",
+      "2026-09-26T05:31:00.8601170Z   output: expected b'$ ready\\n[1]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [1]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[2]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [2]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[3]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [3]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[4]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [4]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[5]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [5]+ Running /Users' (7216 bytes), got b'$ ready\\n[1]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [1]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[2]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [2]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[3]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [3]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[4]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [4]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[5]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [5]+ Running /Users' (7328 captured bytes)",
+      "2026-09-26T05:31:01.0575760Z PASS: pipeline stop resume group and wait"
+    ]
+  },
+  {
+    "run": 36248784353,
+    "job": 108422789637,
+    "sha256": "a87265f89e9ed7d204415d431e75567a3af0428875c9bceb3a1f43821f0556c5",
+    "excerpt": [
+      "2026-09-26T14:34:02.3754180Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+      "2026-09-26T14:34:02.3850080Z 1cb4964779dca7bfa1c919bd1228f3eb938f9f6b",
+      "2026-09-26T14:35:00.2735470Z PASS: repeated background resumes preserve prompt and terminal",
+      "2026-09-26T14:35:21.5297690Z clang  -D_POSIX_C_SOURCE=200809L -Iinclude -std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -c src/main.c -o build/main.o",
+      "2026-09-26T14:38:08.0350070Z PASS: Ctrl-Z jobs bg fg Ctrl-C",
+      "2026-09-26T14:38:10.7483330Z FAIL: repeated background resumes preserve prompt and terminal",
+      "2026-09-26T14:38:10.7501780Z   output: expected b'$ ready\\n[1]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [1]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[2]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [2]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[3]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [3]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[4]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [4]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[5]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [5]+ Running /Users' (7216 bytes), got b'$ ready\\n[1]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [1]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[2]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [2]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[3]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [3]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[4]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [4]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[5]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [5]+ Running /Users' (7328 captured bytes)",
+      "2026-09-26T14:38:10.9688980Z PASS: pipeline stop resume group and wait"
+    ]
+  },
+  {
+    "run": 36249343939,
+    "job": 108424325911,
+    "sha256": "4be9169232ccb823a35415e7f2d94bb3669c00c92d879179e3671c756f97dd03",
+    "excerpt": [
+      "2026-09-26T14:41:38.4052620Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+      "2026-09-26T14:41:38.4122370Z ccbd1b091f759489e8b00d4677a90e2604f81068",
+      "2026-09-26T14:42:43.7727670Z PASS: repeated background resumes preserve prompt and terminal",
+      "2026-09-26T14:43:07.5074280Z clang  -D_POSIX_C_SOURCE=200809L -Iinclude -std=c99 -Wall -Wextra -Wpedantic -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -c src/main.c -o build/main.o",
+      "2026-09-26T14:46:23.6265370Z PASS: Ctrl-Z jobs bg fg Ctrl-C",
+      "2026-09-26T14:46:26.9509580Z FAIL: repeated background resumes preserve prompt and terminal",
+      "2026-09-26T14:46:26.9616570Z   output: expected b'$ ready\\n[1]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [1]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[2]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [2]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[3]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [3]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[4]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [4]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[5]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [5]+ Running /Users' (7216 bytes), got b'$ ready\\n[1]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [1]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[2]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [2]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[3]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [3]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[4]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [4]+ Running /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ ready\\n[5]+ Stopped /Users/runner/work/cshell/cshell/build/tests/jobs_helper hold\\n$ [5]+ Running /Users' (7440 captured bytes)",
+      "2026-09-26T14:46:27.2132610Z PASS: pipeline stop resume group and wait"
+    ]
+  }
+]

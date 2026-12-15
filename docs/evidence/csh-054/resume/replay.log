@@ -1,0 +1,43 @@
+macOS-14.8.7-arm64-arm-64bit
+3a850d4 forced cycles: 16
+status 130 expected 7216 captured 7328 prefix matches True
++cshell: fg: cannot foreground job
++[16]  Done(130) <checkout>/build/tests/jobs_helper hold
+strict verdict: FAIL
+3a850d4 forced cycles: 16,24
+status 130 expected 7216 captured 7440 prefix matches True
++cshell: fg: cannot foreground job
++[16]  Done(130) <checkout>/build/tests/jobs_helper hold
++cshell: fg: cannot foreground job
++[24]  Done(130) <checkout>/build/tests/jobs_helper hold
+strict verdict: FAIL
+1cb4964 forced cycles: 16
+status 130 expected 7216 captured 7328 prefix matches True
++cshell: fg: cannot foreground job
++[16]  Done(130) <checkout>/build/tests/jobs_helper hold
+strict verdict: FAIL
+1cb4964 forced cycles: 16,24
+status 130 expected 7216 captured 7440 prefix matches True
++cshell: fg: cannot foreground job
++[16]  Done(130) <checkout>/build/tests/jobs_helper hold
++cshell: fg: cannot foreground job
++[24]  Done(130) <checkout>/build/tests/jobs_helper hold
+strict verdict: FAIL
+e94af3f forced cycles: 16
+status 130 expected 7216 captured 7328 prefix matches True
++cshell: fg: cannot foreground job
++[16]  Done(130) <checkout>/build/tests/jobs_helper hold
+strict verdict: FAIL
+e94af3f forced cycles: 16,24
+status 130 expected 7216 captured 7440 prefix matches True
++cshell: fg: cannot foreground job
++[16]  Done(130) <checkout>/build/tests/jobs_helper hold
++cshell: fg: cannot foreground job
++[24]  Done(130) <checkout>/build/tests/jobs_helper hold
+strict verdict: FAIL
+09796b0 forced cycles: 16
+status 130 expected 7280 captured 7280 prefix matches True
+strict verdict: PASS
+09796b0 forced cycles: 16,24
+status 130 expected 7280 captured 7280 prefix matches True
+strict verdict: PASS
