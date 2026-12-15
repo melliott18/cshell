@@ -302,6 +302,11 @@ bound. Harness self-tests independently check timeout/failure cleanup.
 
 ## CSH-054 corrections and residual ownership
 
+The [December 15 replay](evidence/csh-054/resume/README.md) reproduces the
+three historical background-resume signatures on their original source trees.
+Both forced orderings pass on the integrated shell. The original logs retain
+only prefixes, so the disposition preserves uncertainty about their cause.
+
 [CSH-054](tickets/CSH-054-signal-contract-gaps.md) fixes interactive TERM,
 case-independent kill names, and omitted `exit` status inside trap actions.
 It selects actual SIG_IGN for QUIT/TERM and the D-007 stop policy. During a
