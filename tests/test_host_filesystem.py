@@ -4705,6 +4705,32 @@ class FilesystemHarnessTests(unittest.TestCase):
                 self.assertEqual(list(Path(root).iterdir()), [])
                 self.assertEqual(row, original)
 
+    def assert_provider_reaped(self, pid):
+        # The shell leader may exit before init reaps its killed child.
+        # A zombie still has a PID; require disappearance, not just SIGKILL.
+        deadline = time.monotonic() + 2
+        while True:
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                return
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                self.fail(f'timed-out provider PID {pid} was not reaped within 2s')
+            time.sleep(min(.02, remaining))
+
+    def test_provider_reaping_allows_delayed_disappearance(self):
+        with patch('os.kill', side_effect=[None, ProcessLookupError()]):
+            self.assert_provider_reaped(123)
+
+    def test_provider_reaping_rejects_persistent_pid_and_probe_errors(self):
+        with patch('os.kill'), patch('time.monotonic', side_effect=[0, 2]):
+            with self.assertRaisesRegex(AssertionError, 'PID 123 was not reaped'):
+                self.assert_provider_reaped(123)
+        with patch('os.kill', side_effect=PermissionError()):
+            with self.assertRaises(PermissionError):
+                self.assert_provider_reaped(123)
+
     def test_parent_graph_timeout_restores_restrictive_tree(self):
         row = next(r for r in creation.parent_graph_cases()
                    if r['id'] == 'mkdir/parent-graph-777-empty-shared')
@@ -4728,8 +4754,7 @@ class FilesystemHarnessTests(unittest.TestCase):
                 self.assertTrue(any('timeout' in e for e in record['errors']))
                 self.assertTrue(record['cleanup'], record)
                 self.assertEqual(list(root.iterdir()), [provider])
-                with self.assertRaises(ProcessLookupError):
-                    os.kill(record['creation_environment']['pid'], 0)
+                self.assert_provider_reaped(record['creation_environment']['pid'])
 
     def test_parent_graph_partial_setup_does_not_dispatch(self):
         original = creation.setup
@@ -4944,14 +4969,7 @@ with patch('os.umask', side_effect=umask) if fault == 'wrong-mask' else patch('o
                 self.assertTrue(any('timeout' in e for e in record['errors']), record)
                 self.assertTrue(record['cleanup'])
                 pid = int(bytes.fromhex(record['actual']['stdout']['hex']))
-                deadline = time.monotonic() + 2
-                while True:
-                    try:
-                        os.kill(pid, 0)
-                    except ProcessLookupError:
-                        break
-                    self.assertLess(time.monotonic(), deadline, 'timed-out provider was not reaped')
-                    time.sleep(.02)
+                self.assert_provider_reaped(pid)
                 self.assertEqual(list(root.iterdir()), [provider])
 
     def test_cwd_namespace_cases_and_immutable_spec(self):

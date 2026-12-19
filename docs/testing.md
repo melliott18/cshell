@@ -501,6 +501,12 @@ verifies that no live session members remain. CSH-054 adds controlled slow and
 failed snapshot regressions, and uses a wakeup pipe in the Python terminal
 signal helper so a buffered read cannot delay its signal observation.
 
+The filesystem creation and parent-graph timeout tests also check that the
+provider PID disappears. When the provider is a child of the shell, the system
+may still be reaping it after the shell exits. These tests allow up to two
+seconds for that separate check. A PID that remains visible, even as a zombie,
+fails the test. See [CSH-148](tickets/CSH-148-parent-graph-cleanup.md).
+
 PTY session discovery uses `/proc` on Linux and bounded `libproc` metadata
 plus process-session queries on macOS. The Darwin helper enumerates PIDs with
 `proc_listpids`, checks session ownership before reading short BSD status, and
