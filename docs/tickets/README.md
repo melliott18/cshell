@@ -152,6 +152,7 @@ Foundation, front-end implementation, roadmap maintenance, and test infrastructu
 | [CSH-144](CSH-144-link-boundary-validation.md) | Resolve intermittent link-resolution validation failures | [CSH-143](CSH-143-validation-completion.md) | [#305](https://github.com/melliott18/cshell/issues/305) |
 | [CSH-145](CSH-145-ls-recursive-cycles.md) | Qualify ls recursive directory cycles and continuation | [CSH-144](CSH-144-link-boundary-validation.md) | [#307](https://github.com/melliott18/cshell/issues/307) |
 | [CSH-147](CSH-147-filesystem-environment-residuals.md) | Qualify remaining filesystem environments after link and recursive-cycle coverage | [CSH-142](CSH-142-ls-link-limits.md), [CSH-145](CSH-145-ls-recursive-cycles.md) | [#313](https://github.com/melliott18/cshell/issues/313) |
+| [CSH-148](CSH-148-parent-graph-cleanup.md) | Wait for parent-graph timeout provider cleanup | None | [#315](https://github.com/melliott18/cshell/issues/315) |
 
 ## Child implementation tickets
 
